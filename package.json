@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "dev": "concurrently --names \"BACK,FRONT\" --prefix-colors \"yellow,cyan\" \"cd backend && uvicorn main:app --reload\" \"cd frontend && npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
