@@ -1,0 +1,95 @@
+slug: middle-east-energy
+title: Conflict, sanctions and energy supply
+short_title: Conflict & energy supply
+regions: [ME, RU]
+status: active
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Analysis text drafted with AI assistance; live readings are computed from official data at build time. Geopolitical outcomes are not given numeric probabilities."}
+at_a_glance: >-
+  A large share of the world's oil and gas comes from the Middle East and Russia. Wars, attacks on facilities
+  and sanctions can disrupt supply and push energy prices up quickly, which raises inflation and squeezes
+  household budgets worldwide. This theme follows sanctions actions and energy prices, and what past energy
+  shocks did to economies and markets.
+why_it_matters: >-
+  Energy costs feed directly into inflation and indirectly into almost everything else. Energy importers
+  (euro area, UK, Japan, India) are hurt more than exporters.
+investor_view: >-
+  Supply shocks usually lift oil, energy stocks and sometimes gold, and hurt airlines, chemicals and consumer
+  stocks. Bond reactions depend on whether markets fear inflation (yields up) or recession (yields down).
+research_view: >-
+  Energy intensity of GDP is far lower than in the 1970s and central banks have explicit inflation targets,
+  so historical magnitudes overstate today's sensitivity. We give no numeric probabilities for conflict
+  outcomes; oil-price forecasts use a statistical baseline only.
+mechanisms:
+  - {id: energy_supply_shock, role: primary}
+  - {id: conflict_escalation, role: primary}
+  - {id: sanctions_blockade, role: primary}
+  - {id: high_inflation, role: secondary}
+  - {id: commodity_price_shock, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+indicators:
+  - {series: brent, why: "Brent crude is the global oil benchmark."}
+  - {series: gold, why: "A traditional haven during geopolitical stress (derived statistics only)."}
+  - {series: us_10y, why: "Shows whether markets fear inflation or recession."}
+spreads: []
+match:
+  categories: [energy_commodities, geopolitics]
+  keywords_any: [oil, crude, opec, "natural gas", lng, iran, russia, sanctions, "red sea", "middle east", energy, designat]
+event_study:
+  label: Energy supply shocks
+  note: Supply disruptions or conflicts directly affecting energy markets.
+  assets: [brent, spx, stoxx600, gold, us_10y]
+  episodes:
+    - {date: 1990-08-02, label: "Iraq invades Kuwait"}
+    - {date: 2019-09-16, label: "Attack on Saudi Abqaiq facilities"}
+    - {date: 2022-02-24, label: "Russia's full-scale invasion of Ukraine"}
+    - {date: 2023-10-09, label: "Outbreak of the Israel–Hamas war"}
+factor_model:
+  factors: [brent, us_10y, eurusd]
+  assets: [spx, stoxx600, ftse]
+scenarios:
+  bull:
+    name: De-escalation and ample supply
+    likelihood: plausible
+    chain:
+      - {text: "Ceasefires or diplomatic progress reduce supply risk", type: assumption}
+      - {text: "Spare capacity and non-OPEC supply cap prices", type: assumption}
+      - {text: "Energy prices ease, helping disinflation", type: assumption}
+    shocks: {brent: -20, us_10y: -15, eurusd: 1}
+    macro: Lower inflation, better real incomes in importing economies.
+    sectors_benefit: [Airlines, Chemicals, Consumer discretionary]
+    sectors_exposed: [Oil producers]
+    signposts: [brent falling]
+    horizon: 90d
+  base:
+    name: Elevated risk premium
+    likelihood: plausible
+    chain:
+      - {text: "Tension persists without major supply loss", type: assumption}
+      - {text: "Oil carries a risk premium but no sustained spike", type: assumption}
+    shocks: {brent: 0, us_10y: 0, eurusd: 0}
+    macro: Inflation risk tilted up; no recession signal from energy alone.
+    sectors_benefit: [Energy, Defence]
+    sectors_exposed: [Airlines]
+    signposts: [brent volatile but range-bound]
+    horizon: 90d
+  bear:
+    name: Major supply disruption
+    likelihood: less likely but material
+    chain:
+      - {text: "A conflict or sanctions cut a significant share of supply", type: assumption}
+      - {text: "Oil and gas prices spike", type: historical, ref: oil-shocks-stagflation}
+      - {text: "Headline inflation rises; central banks face a growth–inflation trade-off", type: historical, ref: oil-shocks-stagflation}
+      - {text: "Real incomes fall in importing economies", type: historical, ref: oil-shocks-stagflation}
+    shocks: {brent: 40, us_10y: 20, eurusd: -3}
+    macro: Stagflationary pressure, especially in Europe and Asia.
+    sectors_benefit: [Energy producers, Defence]
+    sectors_exposed: [Airlines, Chemicals, Consumer stocks, Energy-intensive industry]
+    signposts: [brent rising sharply, us_10y rising with brent]
+    horizon: 90d
+qualitative_outlook:
+  - {question: "Will a major closure of the Strait of Hormuz occur within 12 months?", horizon: 12m, assessment: "unlikely but not negligible", reason: "Threatened in past crises but not carried out at scale; no defensible numeric probability from our data."}

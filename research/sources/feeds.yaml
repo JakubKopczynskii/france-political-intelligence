@@ -1,0 +1,42 @@
+# News feeds used by Today's Intelligence.
+# Policy: official public-sector sources first. Their releases are published facts
+# ("official_release"). Commercial publishers are only shown as headline + link
+# (see data_sources.yaml), and only via the optional GDELT discovery index.
+# Every feed below was checked to respond on 2026-12-12.
+feeds:
+  - id: ecb-press
+    publisher: European Central Bank
+    url: https://www.ecb.europa.eu/rss/press.html
+    source_id: ecb-press
+    regions: [EU]
+    kind: official
+  - id: boe-news
+    publisher: Bank of England
+    url: https://www.bankofengland.co.uk/rss/news
+    source_id: boe-website
+    regions: [UK]
+    kind: official
+  - id: fed-press
+    publisher: Federal Reserve Board
+    url: https://www.federalreserve.gov/feeds/press_all.xml
+    source_id: fed-website
+    regions: [US]
+    kind: official
+  - id: hmt
+    publisher: HM Treasury
+    url: https://www.gov.uk/government/organisations/hm-treasury.atom
+    source_id: gov-uk
+    regions: [UK]
+    kind: official
+  - id: dbt
+    publisher: UK Department for Business and Trade
+    url: https://www.gov.uk/government/organisations/department-for-business-and-trade.atom
+    source_id: gov-uk
+    regions: [UK]
+    kind: official
+  - id: ofac
+    publisher: US Treasury (OFAC)
+    url: https://home.treasury.gov/system/files/126/ofac.xml
+    source_id: us-treasury
+    regions: [US]
+    kind: official

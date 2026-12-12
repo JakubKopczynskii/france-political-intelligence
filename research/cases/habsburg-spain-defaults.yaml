@@ -1,0 +1,114 @@
+slug: habsburg-spain-defaults
+title: Philip II's Spain and serial sovereign defaults
+period:
+  start: {year: 1557, precision: year}
+  end: {year: 1598, precision: year}
+  display: "1557–1598 (defaults or bankruptcies in 1557, 1560, 1575 and 1596)"
+era: early_modern
+regions: [Spain, Genoa, Low Countries]
+affected_economies: [Castile, Genoese bankers, Habsburg territories]
+mechanisms:
+  - {id: sovereign_default, role: primary}
+  - {id: war_finance, role: primary}
+  - {id: debt_overhang, role: secondary}
+attributes:
+  monetary_regime: commodity_money
+  monetary_sovereignty: full
+  debt_currency: foreign
+  creditor_base: foreign
+  financial_depth: medium
+summary: >-
+  Philip II ran the most powerful empire of his age and still stopped paying his bankers four times. The
+  surprise, according to recent research, is that lending continued: Genoese bankers lent as a syndicate,
+  priced in the risk of default and earned good returns overall. Defaults were renegotiations rather than
+  disasters. The lesson: repeated sovereign defaults can coexist with continued access to credit when
+  lenders are organised and expect future business.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      Castile financed wars in the Low Countries, the Mediterranean and against England with short-term loans
+      (asientos), mainly from Genoese bankers, backed by tax revenues and American silver.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  initial_conditions:
+    text: >-
+      Silver remittances from the Americas grew strongly, raising both revenue and the Crown's borrowing.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  causes:
+    text: >-
+      Military spending exceeded revenue; short-term debt rolled over at high interest.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  triggers:
+    text: >-
+      Cash-flow shortfalls, often linked to delayed silver fleets or new campaigns, led the Crown to suspend
+      payments on short-term debt.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  responses:
+    text: >-
+      Each suspension ended in a settlement (medio general) converting short-term loans into long-term bonds
+      (juros) on negotiated terms.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  monetary_fiscal:
+    text: >-
+      Drelichman and Voth reconstruct Castile's revenues and debts and argue that the debt was broadly
+      sustainable on average, with defaults acting as excusable responses to bad revenue shocks.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  market_consequences:
+    text: >-
+      Lenders charged rates that compensated for default risk, and their portfolios were profitable overall
+      despite the suspensions.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  social_effects:
+    text: >-
+      The tax burden on Castile was heavy, and military pay arrears contributed to mutinies in Flanders,
+      including the sack of Antwerp in 1576.
+    evidence: medium
+    citations: [drelichman-voth-2014]
+  winners_losers:
+    text: >-
+      Genoese bankers profited on average; Castilian taxpayers and unpaid troops bore the costs.
+    evidence: medium
+    citations: [drelichman-voth-2014]
+  short_term_outcome:
+    text: >-
+      Lending resumed after each settlement.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  long_term_outcome:
+    text: >-
+      Castile's finances deteriorated further in the 17th century, with further defaults and coinage
+      manipulation under Philip III and Philip IV.
+    evidence: medium
+    citations: [drelichman-voth-2014, reinhart-rogoff-2009]
+  spillovers:
+    text: >-
+      Suspensions disrupted credit in Antwerp and Genoa; Spanish silver flows shaped European money supplies.
+    evidence: medium
+    citations: [drelichman-voth-2014]
+  subsequent_decades:
+    text: >-
+      Spain remained a serial defaulter into the 19th century.
+    evidence: high
+    citations: [reinhart-rogoff-2009]
+  lessons:
+    text: >-
+      Default is not always a sign of insolvency; it can be a contingency built into lending. Concentrated,
+      coordinated creditors can discipline a borrower more than dispersed bondholders.
+    evidence: high
+    citations: [drelichman-voth-2014]
+  limitations:
+    text: >-
+      Debt was effectively in metal and owed largely to foreign bankers, so the mechanics differ from a modern
+      state that borrows in a currency it issues.
+    evidence: high
+    citations: [drelichman-voth-2014]
+key_facts:
+  - {label: "Payment suspensions under Philip II", value: "1557, 1560, 1575, 1596", citation: drelichman-voth-2014}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

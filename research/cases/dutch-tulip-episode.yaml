@@ -1,0 +1,106 @@
+slug: dutch-tulip-episode
+title: The Dutch tulip episode (and why it was smaller than the legend)
+period:
+  start: {year: 1636, precision: year}
+  end: {year: 1637, month: 2, precision: month}
+  display: "1636 – February 1637"
+era: early_modern
+regions: [Dutch Republic]
+affected_economies: [Dutch Republic, mainly Haarlem and other trading towns]
+mechanisms:
+  - {id: asset_speculation, role: primary}
+attributes:
+  monetary_regime: commodity_money
+  monetary_sovereignty: full
+  debt_currency: minimal
+  creditor_base: domestic
+  financial_depth: medium
+summary: >-
+  Prices of rare tulip bulbs rose steeply in the winter of 1636–37 and collapsed in February 1637. The popular
+  story of a nation ruined by tulips is largely a later myth. Historical research finds the trade was
+  concentrated among merchants and artisans, many contracts were never settled, and there is little evidence
+  of wider economic damage. It is a reminder to check whether a famous "bubble" actually had macroeconomic
+  consequences before using it as an analogue.
+evidence_overall: medium
+sections:
+  context:
+    text: >-
+      The Dutch Republic was Europe's leading commercial economy, with deep commodity and equity trading.
+      Rare tulip varieties were status goods.
+    evidence: high
+    citations: [goldgar-2007]
+  initial_conditions:
+    text: >-
+      Bulb trading moved from specialists to a wider circle of buyers in taverns, often using forward
+      contracts with little money changing hands.
+    evidence: high
+    citations: [goldgar-2007, garber-1989]
+  causes:
+    text: >-
+      Expectations of further price rises, novelty, and a forward-contract structure that required little
+      upfront payment.
+    evidence: medium
+    citations: [goldgar-2007]
+  triggers:
+    text: >-
+      Buyers stopped showing up at a Haarlem auction in early February 1637, and prices collapsed.
+    evidence: medium
+    citations: [goldgar-2007]
+  responses:
+    text: >-
+      Authorities and courts declined to enforce many contracts; settlements were negotiated at small
+      fractions of contract value.
+    evidence: high
+    citations: [goldgar-2007]
+  monetary_fiscal:
+    text: No significant monetary or fiscal dimension has been documented.
+    evidence: medium
+    citations: [goldgar-2007]
+  market_consequences:
+    text: >-
+      Bulb prices fell sharply. Garber argues that prices for common bulbs and the later decline of rare
+      bulbs are partly consistent with normal patterns for novel varieties.
+    evidence: medium
+    citations: [garber-1989, goldgar-2007]
+  social_effects:
+    text: >-
+      Goldgar found no evidence of widespread bankruptcies or economic distress; the episode mainly damaged
+      trust and reputations among participants.
+    evidence: medium
+    citations: [goldgar-2007]
+  winners_losers:
+    text: Losses fell on a limited set of buyers and sellers with unsettled contracts.
+    evidence: medium
+    citations: [goldgar-2007]
+  short_term_outcome:
+    text: The bulb market collapsed and contracts were largely unwound.
+    evidence: high
+    citations: [goldgar-2007]
+  long_term_outcome:
+    text: The Dutch economy continued to flourish; the episode became a moral fable through later pamphlets.
+    evidence: high
+    citations: [goldgar-2007]
+  spillovers:
+    text: None documented.
+    evidence: medium
+    citations: [goldgar-2007]
+  subsequent_decades:
+    text: >-
+      The story was popularised in the 19th century by writers such as Charles Mackay, in a form historians
+      now consider exaggerated.
+    evidence: high
+    citations: [goldgar-2007]
+  lessons:
+    text: >-
+      Speculative manias without leverage in the banking system or links to public finance tend to burn out
+      with limited economic damage. Popular histories can overstate crises.
+    evidence: medium
+    citations: [goldgar-2007, garber-1989]
+  limitations:
+    text: >-
+      Price records are sparse and come from a small number of sources, including satirical pamphlets.
+    evidence: high
+    citations: [goldgar-2007]
+key_facts:
+  - {label: "Collapse", value: "early February 1637", citation: goldgar-2007}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

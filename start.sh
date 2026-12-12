@@ -24,10 +24,10 @@ fi
 # Create data directory
 mkdir -p data
 
-# Create .env if not exists
-if [ ! -f .env ]; then
-    cp .env.example .env
-    echo "Created .env from .env.example (review and configure)"
+# Create backend/.env if not exists (secrets live only there; it is gitignored)
+if [ ! -f backend/.env ]; then
+    cp .env.example backend/.env
+    echo "Created backend/.env from .env.example (review and configure)"
 fi
 
 # Create frontend .env.local
@@ -36,7 +36,7 @@ if [ ! -f frontend/.env.local ]; then
 fi
 
 # Install Python dependencies if needed
-if ! python3 -c "import fastapi" 2>/dev/null; then
+if ! python3 -c "import fastapi, yfinance, yaml" 2>/dev/null; then
     echo "Installing Python dependencies..."
     pip3 install -r backend/requirements.txt
 fi

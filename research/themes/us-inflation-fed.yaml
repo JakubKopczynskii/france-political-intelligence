@@ -1,0 +1,94 @@
+slug: us-inflation-fed
+title: US inflation, the Federal Reserve and recession risk
+short_title: Fed, inflation & recession risk
+regions: [US]
+status: active
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Analysis text drafted with AI assistance; live readings are computed from official data at build time."}
+at_a_glance: >-
+  The Federal Reserve sets US interest rates, which influence borrowing costs around the world. When inflation
+  runs above its 2% goal, the Fed keeps rates high, which can slow the economy. One of the most reliable
+  warning signs of a US recession has been the "inverted yield curve": short-term rates above long-term rates.
+  This theme tracks Fed decisions, the yield curve and our model of recession odds.
+why_it_matters: >-
+  US rates set the global cost of money: they move the dollar, emerging-market borrowing costs and valuations
+  of stocks and bonds everywhere.
+investor_view: >-
+  Hawkish surprises (higher-than-expected inflation or rate guidance) typically lift yields and the dollar and
+  hit growth stocks; recession fears push long yields down and favour defensive sectors.
+research_view: >-
+  The recession forecast on this page is a probit model on the 10-year minus 3-month Treasury spread, the
+  specification popularised by Estrella and Mishkin, re-estimated on data since 1982. Only about five
+  recessions are in the sample, so uncertainty is high. The model ignores everything except the yield curve.
+mechanisms:
+  - {id: monetary_tightening_shock, role: primary}
+  - {id: high_inflation, role: primary}
+  - {id: credit_bubble, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+indicators:
+  - {series: us_10y, why: "Long-term borrowing cost; reflects growth and inflation expectations."}
+  - {series: us_3m, why: "Tracks the Fed's policy rate closely."}
+  - {series: us_2y, why: "Reflects expected policy over the next two years."}
+spreads:
+  - {id: us_10y_3m, label: "US 10-year minus 3-month spread", a: us_10y, b: us_3m, why: "The recession model's input; negative values (inversion) have preceded past recessions."}
+match:
+  regions: [US]
+  categories: [monetary_policy, inflation, growth, labour, banking_stability]
+  keywords_any: [fomc, "federal reserve", "monetary policy", inflation, "interest rate", "economic projections", "federal funds", recession, "financial stability", "capital framework"]
+event_study:
+  label: Hawkish inflation and policy surprises
+  note: Days when inflation data or Fed communication surprised markets in the hawkish direction.
+  assets: [spx, us_10y, us_2y, eurusd, gold]
+  episodes:
+    - {date: 2022-06-10, label: "US CPI surprise (May 2022 data)"}
+    - {date: 2022-08-26, label: "Fed Chair's Jackson Hole speech"}
+    - {date: 2022-09-13, label: "US CPI surprise (August 2022 data)"}
+factor_model:
+  factors: [us_10y, brent, eurusd]
+  assets: [spx, gold]
+scenarios:
+  bull:
+    name: Soft landing
+    likelihood: plausible
+    chain:
+      - {text: "Inflation slows towards 2% without a rise in unemployment", type: assumption}
+      - {text: "The Fed cuts gradually", type: assumption}
+      - {text: "Yield curve normalises without recession", type: assumption}
+    shocks: {us_10y: -40, brent: 0, eurusd: 2}
+    macro: Steady growth and falling inflation.
+    sectors_benefit: [Technology, Small caps, Housing]
+    sectors_exposed: []
+    signposts: [us_10y_3m positive and rising, us_2y falling]
+    horizon: 12m
+  base:
+    name: Higher for longer
+    likelihood: plausible
+    chain:
+      - {text: "Inflation stays above target", type: assumption}
+      - {text: "Policy rates stay high; long yields remain elevated", type: observed, series: us_10y}
+    shocks: {us_10y: 0, brent: 0, eurusd: 0}
+    macro: Slower growth, pressure on rate-sensitive sectors.
+    sectors_benefit: [Banks, Value stocks]
+    sectors_exposed: [Real estate, Long-duration growth stocks]
+    signposts: [us_3m stable]
+    horizon: 12m
+  bear:
+    name: Inflation re-acceleration or recession
+    likelihood: less likely but material
+    chain:
+      - {text: "Inflation re-accelerates (e.g. from an energy or tariff shock)", type: assumption}
+      - {text: "The Fed tightens further", type: historical, ref: oil-shocks-stagflation}
+      - {text: "Yield curve inverts; credit conditions tighten", type: assumption}
+      - {text: "Recession raises unemployment", type: historical, ref: oil-shocks-stagflation}
+    shocks: {us_10y: 60, brent: 20, eurusd: -3}
+    macro: Recession risk rises; equities and credit under pressure.
+    sectors_benefit: [Energy, Cash and short-dated bonds]
+    sectors_exposed: [Growth stocks, Consumer discretionary, Small caps]
+    signposts: [us_10y_3m negative, rising us_2y]
+    horizon: 12m
+qualitative_outlook:
+  - {question: "Will the US lose its position as issuer of the main reserve currency within 5 years?", horizon: 5y, assessment: "very unlikely", reason: "Reserve-currency transitions historically took decades (sterling to dollar). No defensible numeric probability."}

@@ -1,0 +1,104 @@
+slug: asian-financial-crisis
+title: The Asian financial crisis, 1997–98
+period:
+  start: {year: 1997, month: 7, day: 2, precision: day}
+  end: {year: 1998, precision: year}
+  display: "July 1997 – 1998"
+era: contemporary
+regions: [Thailand, Indonesia, South Korea, Malaysia, Philippines]
+affected_economies: [Thailand, Indonesia, South Korea, Malaysia, Philippines]
+mechanisms:
+  - {id: capital_flight, role: primary}
+  - {id: fixed_rate_break, role: primary}
+  - {id: banking_panic, role: primary}
+  - {id: external_bailout, role: secondary}
+  - {id: credit_bubble, role: secondary}
+  - {id: property_bust, role: secondary}
+attributes:
+  monetary_regime: fixed_peg
+  monetary_sovereignty: constrained
+  debt_currency: foreign
+  creditor_base: foreign
+  financial_depth: medium
+summary: >-
+  Fast-growing Asian economies had borrowed heavily in dollars, often short-term, while keeping their
+  currencies pegged. When Thailand's peg broke in July 1997, foreign lenders pulled out across the region,
+  currencies collapsed and dollar debts became unpayable. IMF rescue programmes came with tough conditions.
+  The crisis shows how foreign-currency debt and pegs turn a loss of confidence into a solvency crisis.
+evidence_overall: high
+sections:
+  context:
+    text: Strong growth, open capital accounts and dollar-linked exchange rates attracted foreign lending.
+    evidence: high
+    citations: [radelet-sachs-1998]
+  initial_conditions:
+    text: >-
+      Large short-term foreign-currency borrowing by banks and companies, with weak supervision and property
+      booms in some countries.
+    evidence: high
+    citations: [radelet-sachs-1998]
+  causes:
+    text: >-
+      Radelet and Sachs stress a self-fulfilling panic by foreign creditors in economies that were illiquid,
+      not necessarily insolvent.
+    evidence: high
+    citations: [radelet-sachs-1998]
+  triggers:
+    text: Thailand floated the baht on 2 July 1997 after exhausting reserves defending its peg.
+    evidence: high
+    citations: [radelet-sachs-1998]
+  responses:
+    text: >-
+      IMF-led programmes for Thailand, Indonesia and Korea with fiscal tightening and bank closures; Malaysia
+      imposed capital controls in 1998.
+    evidence: high
+    citations: [imf-ieo-2003, radelet-sachs-1998]
+  monetary_fiscal:
+    text: Interest rates were raised sharply to defend currencies.
+    evidence: high
+    citations: [imf-ieo-2003]
+  market_consequences:
+    text: Currencies and equity markets fell steeply; the Indonesian rupiah lost most of its value.
+    evidence: high
+    citations: [radelet-sachs-1998]
+  social_effects:
+    text: Sharp rise in poverty and unemployment, and political upheaval in Indonesia.
+    evidence: high
+    citations: [imf-ieo-2003]
+  winners_losers:
+    text: Foreign-currency borrowers and local banks lost; exporters later benefited from cheaper currencies.
+    evidence: medium
+    citations: [radelet-sachs-1998]
+  short_term_outcome:
+    text: Deep recessions in 1998 in the affected economies.
+    evidence: high
+    citations: [imf-ieo-2003]
+  long_term_outcome:
+    text: >-
+      Most economies recovered by 1999–2000; the region accumulated large foreign-exchange reserves as
+      self-insurance.
+    evidence: high
+    citations: [imf-ieo-2003]
+  spillovers:
+    text: Contagion to Russia (1998) and Brazil (1999) and the near-failure of the LTCM hedge fund.
+    evidence: high
+    citations: [imf-ieo-2003]
+  subsequent_decades:
+    text: Asian reserve accumulation contributed to the global savings imbalances of the 2000s.
+    evidence: medium
+    citations: [reinhart-rogoff-2009]
+  lessons:
+    text: >-
+      Pegs plus short-term foreign-currency debt are fragile; the design of rescue conditions matters for
+      confidence.
+    evidence: high
+    citations: [radelet-sachs-1998, imf-ieo-2003]
+  limitations:
+    text: >-
+      Most large economies today float their currencies and borrow mainly in their own currency, which
+      changes the mechanics.
+    evidence: high
+    citations: [imf-ieo-2003]
+key_facts:
+  - {label: "Thai baht floated", value: "2 July 1997", citation: radelet-sachs-1998}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}
