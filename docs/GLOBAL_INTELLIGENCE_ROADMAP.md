@@ -6,6 +6,15 @@ Prioritisation rule: **(user value × reliability) ÷ effort**, with one overrid
 
 ---
 
+## Implementation status (13 December 2026, branch `claude/global-intelligence-mvp`)
+
+| Phase | Status |
+|---|---|
+| 2. Core MVP | Built: data providers (25 series), official-feed news pipeline, 6 themes, market board, event study and factor model, static frontend with all six areas and three layers, responsive navigation. |
+| 3. Historical and prediction systems | Built: 17 cases (AI-assisted drafts, not yet owner-reviewed), mechanism matching, append-only hash-chained registry, 4 forecast models, automatic resolution, scoring and calibration. |
+| 4. Public proof of concept | Prepared, not enabled: static export works; the scheduled update and Pages deploy workflow is in `docs/deploy/` awaiting owner approval. |
+| 5. Later | Not started. |
+
 ## Phase 2: Core MVP, one complete vertical slice first
 
 ### 2.0 Foundations and fixes (1 session)
