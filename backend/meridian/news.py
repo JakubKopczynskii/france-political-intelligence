@@ -99,13 +99,13 @@ KEY_EVENT_PATTERNS = [
     "fomc statement", "monetary policy decision", "monetary policy decisions", "bank rate", "monetary policy report",
     "monetary policy summary", "economic projections", "financial stability report", "budget", "fiscal event",
     "interest rate decision", "rate decision", "spending review", "gdp first estimate", "consumer price inflation",
-    "tariff", "sanctions on", "export controls",
+    "tariffs on", "new tariffs", "tariff increase", "sanctions on", "new export controls",
 ]
 ROUTINE_PATTERNS = [
     "enforcement action", "civil monetary penalty", "appoints", "appointed", "statutory guidance", "guidance:",
     "consultation", "factsheet", "a guide", "mutual ownership", "termination of", "approval of application",
     "vacancy", "job advert", "foi release", "corporate report", "transparency data", "official statistics:",
-    "minutes of the", "speech", "reference documents",
+    "minutes of the", "speech", "reference documents", "duty suspensions", "appealing a", "penalties for",
 ]
 
 SIGNIFICANCE_DOC = (

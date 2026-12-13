@@ -1,267 +1,67 @@
-'use client'
+import Link from 'next/link'
+import { readData } from '@/lib/meridian/data'
+import type { ForecastIndex, Intelligence, Manifest, Markets, ThemeCard } from '@/lib/meridian/types'
+import { Section, Empty } from '@/components/meridian/ui'
+import { ForecastRow, SeriesTile, StoryRow, ThemeTile } from '@/components/meridian/cards'
+import { fmtDateTime } from '@/lib/meridian/format'
 
-import { useEffect, useState } from 'react'
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from 'recharts'
-import { api } from '@/lib/api'
-import type { Event, HealthResponse, Portfolio, Scenario } from '@/lib/types'
-import { Header } from '@/components/layout/Header'
+const KEY_SERIES = ['us_10y', 'uk_10y', 'ea_10y_aaa', 'brent', 'eurusd', 'gbpusd', 'spx', 'gold']
 
-function Spinner() {
-  return (
-    <div
-      className="sys-spin"
-      style={{
-        width: 14,
-        height: 14,
-        borderRadius: '50%',
-        border: '1px solid #262626',
-        borderTopColor: '#929292',
-      }}
-    />
-  )
-}
-
-function StatRow({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div
-      className="flex items-center justify-between py-3"
-      style={{ borderBottom: '1px solid #262626' }}
-    >
-      <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>
-        {label}
-      </span>
-      <span className="font-mono text-[13px] font-medium" style={{ color: '#F5F5F5' }}>
-        {value}
-      </span>
-    </div>
-  )
-}
-
-export default function OverviewPage() {
-  const [health, setHealth] = useState<HealthResponse | null>(null)
-  const [scenarios, setScenarios] = useState<Scenario[]>([])
-  const [events, setEvents] = useState<Event[]>([])
-  const [portfolio, setPortfolio] = useState<Portfolio | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    setLoading(true)
-    Promise.all([
-      api.health().catch(() => null),
-      api.getScenarios().catch(() => [] as Scenario[]),
-      api.getEvents({ limit: 5 }).catch(() => [] as Event[]),
-      api.getDemoPortfolio().catch(() => null),
-    ])
-      .then(([h, s, e, p]) => {
-        setHealth(h)
-        setScenarios(s)
-        setEvents(e)
-        setPortfolio(p)
-        setError(null)
-      })
-      .catch((err: unknown) => setError(String(err)))
-      .finally(() => setLoading(false))
-  }, [])
-
-  const connected = health !== null
-  const probSum = scenarios.reduce((acc, s) => acc + s.probability, 0)
-
-  const sectorData = portfolio?.holdings.reduce<Record<string, number>>(
-    (acc, h) => {
-      const sec = h.sector ?? 'Unknown'
-      acc[sec] = (acc[sec] ?? 0) + h.weight
-      return acc
-    },
-    {}
-  ) ?? {}
-
-  const sectorChart = Object.entries(sectorData)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 7)
-    .map(([sector, weight]) => ({ sector, weight: Math.round(weight * 100) }))
+export default function Overview() {
+  const manifest = readData<Manifest>('manifest.json')
+  const intel = readData<Intelligence>('intelligence.json')
+  const themes = readData<{ themes: ThemeCard[] }>('themes/index.json')?.themes ?? []
+  const forecasts = readData<ForecastIndex>('forecasts/index.json')
+  const markets = readData<Markets>('markets.json')
+  const now = manifest ? new Date(manifest.generated_at).getTime() : Date.now()
+  const themeTitles = Object.fromEntries(themes.map(t => [t.slug, t.short_title]))
+  const open = (forecasts?.forecasts ?? []).filter(f => f.status === 'open')
+  const series = KEY_SERIES.map(id => markets?.series.find(s => s.id === id)).filter(Boolean)
 
   return (
-    <div className="flex flex-col h-full">
-      <Header
-        title="Overview"
-        lastRefresh={health?.last_refresh}
-        isConnected={connected}
-        showDemoLabel={health?.demo_mode ?? true}
-      />
+    <div className="mx-auto max-w-[1280px] px-4 pt-6 md:px-6 md:pt-10">
+      <div className="mb-8 md:mb-12">
+        <div className="sys-label mb-2">{manifest ? `Updated ${fmtDateTime(manifest.generated_at)}` : 'No data yet'}</div>
+        <h1 className="max-w-3xl text-[26px] font-medium leading-tight md:text-[36px]">
+          What is happening in the world economy, what history suggests, and how confident anyone should be.
+        </h1>
+        <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-sys-muted">
+          Official sources first. Every probability shows its method and baseline, and is recorded publicly before the outcome is known.
+          Historical parallels describe shared mechanisms, not destinies.
+        </p>
+      </div>
 
-      <div className="flex-1 p-6 overflow-auto">
-        {error && (
-          <div
-            className="mb-6 px-4 py-3 font-mono text-[11px]"
-            style={{ color: '#FF3B30', border: '1px solid #2a1a1a', borderRadius: '2px' }}
-          >
-            BACKEND ERROR — {error}
-          </div>
-        )}
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
+        <div>
+          <Section kicker="Today's Intelligence" title="Most significant developments" right={<Link href="/intelligence" className="hover:text-sys-text">All items →</Link>}>
+            {intel?.stories.length ? intel.stories.slice(0, 6).map(s => <StoryRow key={s.id} s={s} categories={intel.categories} themeTitles={themeTitles} now={now} />)
+              : <Empty>No items in the last 14 days from the monitored official feeds.</Empty>}
+          </Section>
 
-        {loading ? (
-          <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
-            <Spinner />
-            <span className="font-mono text-[11px] tracking-widest uppercase">SCANNING</span>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left column */}
-            <div className="lg:col-span-1">
-              <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-                SYSTEM STATUS
-              </div>
-              <div>
-                <StatRow label="ARTICLES" value={health?.article_count ?? 0} />
-                <StatRow label="EVENTS" value={health?.event_count ?? 0} />
-                <StatRow label="SCENARIOS" value={scenarios.length} />
-                <StatRow
-                  label="PORTFOLIO"
-                  value={portfolio ? `€${(portfolio.total_value / 1000).toFixed(0)}k` : '—'}
-                />
-                <StatRow label="HOLDINGS" value={portfolio?.holdings.length ?? 0} />
-              </div>
-
-              {scenarios.length > 0 && Math.abs(probSum - 1) > 0.01 && (
-                <div
-                  className="mt-4 px-3 py-2 font-mono text-[10px]"
-                  style={{ color: '#FF3B30', border: '1px solid #2a1a1a' }}
-                >
-                  PROB SUM = {(probSum * 100).toFixed(1)}% — MUST BE 100%
-                </div>
-              )}
-
-              <div className="mt-8">
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-                  POLITICAL SCENARIOS
-                </div>
-                {scenarios.map((s) => (
-                  <div
-                    key={s.id}
-                    className="py-3 flex items-baseline justify-between"
-                    style={{ borderBottom: '1px solid #262626' }}
-                  >
-                    <span className="text-[12px]" style={{ color: '#929292' }}>
-                      {s.display_name}
-                    </span>
-                    <span className="font-mono text-[13px] font-medium" style={{ color: '#F5F5F5' }}>
-                      {(s.probability * 100).toFixed(0)}%
-                    </span>
-                  </div>
-                ))}
-                {scenarios.length > 0 && (
-                  <div className="pt-2">
-                    <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
-                      ILLUSTRATIVE ANALYST INPUT
-                    </span>
-                  </div>
-                )}
-              </div>
+          <Section kicker="Themes" title="What we are tracking" right={<Link href="/themes" className="hover:text-sys-text">All themes →</Link>}>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {themes.map(t => <ThemeTile key={t.slug} t={t} />)}
             </div>
+          </Section>
+        </div>
 
-            {/* Right columns */}
-            <div className="lg:col-span-2 flex flex-col gap-8">
-              {/* Sector exposure */}
-              <div>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-4" style={{ color: '#606060' }}>
-                  PORTFOLIO SECTOR EXPOSURE
-                </div>
-                {sectorChart.length === 0 ? (
-                  <div className="font-mono text-[11px] py-4" style={{ color: '#3a3a3a' }}>
-                    NO PORTFOLIO LOADED
-                  </div>
-                ) : (
-                  <div style={{ height: 160 }}>
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={sectorChart} layout="vertical" margin={{ left: 0, right: 8 }}>
-                        <XAxis
-                          type="number"
-                          tick={{ fill: '#606060', fontSize: 10, fontFamily: 'Geist Mono' }}
-                          unit="%"
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <YAxis
-                          type="category"
-                          dataKey="sector"
-                          tick={{ fill: '#929292', fontSize: 10, fontFamily: 'Geist Mono' }}
-                          width={110}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <Tooltip
-                          contentStyle={{
-                            background: '#101010',
-                            border: '1px solid #262626',
-                            borderRadius: 2,
-                            fontSize: 11,
-                            fontFamily: 'Geist Mono',
-                            color: '#F5F5F5',
-                          }}
-                          cursor={{ fill: '#151515' }}
-                          formatter={(v: unknown) => [`${v as number}%`, 'WEIGHT']}
-                        />
-                        <Bar dataKey="weight" radius={0} maxBarSize={8}>
-                          {sectorChart.map((_, i) => (
-                            <Cell
-                              key={i}
-                              fill={i === 0 ? '#F5F5F5' : '#262626'}
-                            />
-                          ))}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                )}
-              </div>
-
-              {/* Latest events */}
-              <div>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-                  LATEST EVENTS
-                </div>
-                {events.length === 0 ? (
-                  <div className="font-mono text-[11px] py-4" style={{ color: '#3a3a3a' }}>
-                    NO EVENTS — REFRESH FEEDS
-                  </div>
-                ) : (
-                  <div>
-                    {events.slice(0, 5).map((e) => (
-                      <div
-                        key={e.id}
-                        className="py-3"
-                        style={{ borderBottom: '1px solid #262626' }}
-                      >
-                        <div className="text-[13px]" style={{ color: '#F5F5F5' }}>
-                          {e.headline}
-                        </div>
-                        <div className="flex items-center gap-3 mt-1">
-                          <span className="font-mono text-[10px]" style={{ color: '#606060' }}>
-                            {e.source_name}
-                          </span>
-                          {e.is_synthetic && (
-                            <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
-                              SYNTHETIC
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+        <aside>
+          <Section kicker="Probability Radar" title="Open forecasts" right={<Link href="/radar" className="hover:text-sys-text">Radar →</Link>}>
+            <div className="grid gap-3">
+              {open.length ? open.map(f => <ForecastRow key={f.forecast_id} f={f} />) : <Empty>No open forecasts.</Empty>}
             </div>
-          </div>
-        )}
+            <p className="mt-3 text-[12px] leading-relaxed text-sys-dim">
+              Probability is not confidence: each forecast also states how much its method can be trusted. Fewer than 30 resolved forecasts means the track record says little yet.
+            </p>
+          </Section>
+
+          <Section kicker="Markets" title="Key prices" right={<Link href="/markets" className="hover:text-sys-text">Market impact →</Link>}>
+            <div className="grid grid-cols-2 gap-2">
+              {series.map(s => <SeriesTile key={s!.id} s={s!} compact />)}
+            </div>
+            <p className="mt-2 text-[11px] text-sys-dim">{markets?.notes.derived_only}</p>
+          </Section>
+        </aside>
       </div>
     </div>
   )

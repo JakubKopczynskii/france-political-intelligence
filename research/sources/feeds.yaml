@@ -2,7 +2,8 @@
 # Policy: official public-sector sources first. Their releases are published facts
 # ("official_release"). Commercial publishers are only shown as headline + link
 # (see data_sources.yaml), and only via the optional GDELT discovery index.
-# Every feed below was checked to respond on 2026-12-12.
+# Every feed below was checked to respond on 2026-12-12. GOV.UK feeds use the
+# news-and-communications stream so routine guidance pages are excluded (2026-12-13).
 feeds:
   - id: ecb-press
     publisher: European Central Bank
@@ -24,13 +25,13 @@ feeds:
     kind: official
   - id: hmt
     publisher: HM Treasury
-    url: https://www.gov.uk/government/organisations/hm-treasury.atom
+    url: https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=hm-treasury
     source_id: gov-uk
     regions: [UK]
     kind: official
   - id: dbt
     publisher: UK Department for Business and Trade
-    url: https://www.gov.uk/government/organisations/department-for-business-and-trade.atom
+    url: https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-business-and-trade
     source_id: gov-uk
     regions: [UK]
     kind: official

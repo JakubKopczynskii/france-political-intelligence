@@ -36,8 +36,8 @@ indicators:
 spreads: []
 match:
   categories: [trade, geopolitics]
-  keywords_any: [tariff, "trade deal", "trade agreement", "export controls", customs, "trade remedies", "steel", sanctions, "supply chain", "trade measure"]
-  keywords_none: ["vat treatment"]
+  keywords_any: [tariff, "trade war", "trade deal", "export controls", "trade remedies", "anti-dumping", "countervailing", "retaliat", "section 232", "section 301", "trade measure", "supply chain"]
+  keywords_none: ["vat treatment", "duty suspension", "reference documents", "appealing a", "civil monetary penalty"]
 event_study:
   label: Tariff-escalation announcements
   note: Announcement dates; base is the last close before the date. Windows also contain unrelated news.

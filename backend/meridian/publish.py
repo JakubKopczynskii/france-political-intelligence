@@ -154,13 +154,14 @@ def build_forecasts(update: bool, today: date) -> tuple[list[dict], dict]:
     history: dict[str, list[dict]] = {}
     for r in snaps:
         history.setdefault(r["forecast_id"], []).append(
-            {"snapshot": r["snapshot"], "created_at": r["created_at"], "probability": r["probability"]})
+            {"snapshot": r["snapshot"], "created_at": r["created_at"], "probability": r["probability"],
+             "hash": r["hash"]})
     latest = []
     for fid, r in registry.latest_by_id(snaps).items():
         first = history[fid][0]
         item = {**r, "history": history[fid], "first_probability": first["probability"],
                 "first_created_at": first["created_at"], "resolution": res.get(fid),
-                "status": "resolved" if fid in res else (
+                "status": ("annulled" if res[fid]["outcome"] == "annulled" else "resolved") if fid in res else (
                     "closed" if today > date.fromisoformat(r["forecast_close"]) else "open")}
         latest.append(item)
         write(f"forecasts/{fid}.json", item)
