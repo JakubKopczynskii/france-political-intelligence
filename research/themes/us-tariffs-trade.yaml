@@ -1,0 +1,93 @@
+slug: us-tariffs-trade
+title: Tariffs, trade conflict and supply chains
+short_title: Tariffs & trade conflict
+regions: [US, CN, UK, EU]
+status: active
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Analysis text drafted with AI assistance; live readings are computed from official data at build time."}
+at_a_glance: >-
+  Tariffs are taxes on imports. Raising them protects some domestic producers but raises costs for consumers
+  and firms that use imported parts, and usually triggers retaliation. Since 2018 trade policy has become a
+  major source of market volatility, especially between the US and China. This theme follows official trade
+  and sanctions announcements and what past trade wars suggest about their effects.
+why_it_matters: >-
+  Tariffs can raise prices, squeeze margins, redirect supply chains and weaken growth in export-dependent
+  economies. Their effects build over months, but announcements move markets immediately.
+investor_view: >-
+  Sensitive areas include exporters to the tariffing country, global manufacturers with complex supply chains,
+  semiconductors and autos, and currencies of trade-exposed economies (the Chinese yuan in particular).
+research_view: >-
+  The historical record (Smoot-Hawley) suggests tariffs worsen but rarely cause downturns; retaliation and
+  uncertainty matter as much as the tariff rate. Evidence on modern supply chains is still accumulating.
+mechanisms:
+  - {id: tariff_escalation, role: primary}
+  - {id: trade_disruption, role: primary}
+  - {id: sanctions_blockade, role: secondary}
+  - {id: hegemonic_transition, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+indicators:
+  - {series: usdcny, why: "The yuan is the main pressure valve for US–China trade tension."}
+  - {series: us_10y, why: "Growth and inflation expectations in the US."}
+  - {series: eurusd, why: "Euro reaction to transatlantic trade risk."}
+spreads: []
+match:
+  categories: [trade, geopolitics]
+  keywords_any: [tariff, "trade war", "trade deal", "export controls", "trade remedies", "anti-dumping", "countervailing", "retaliat", "section 232", "section 301", "trade measure", "supply chain"]
+  keywords_none: ["vat treatment", "duty suspension", "reference documents", "appealing a", "civil monetary penalty"]
+event_study:
+  label: Tariff-escalation announcements
+  note: Announcement dates; base is the last close before the date. Windows also contain unrelated news.
+  assets: [spx, stoxx600, hsi, usdcny, us_10y]
+  episodes:
+    - {date: 2018-03-01, label: "US steel and aluminium tariffs announced"}
+    - {date: 2019-05-06, label: "US threatens higher tariffs on Chinese goods"}
+    - {date: 2019-08-01, label: "US announces tariffs on further Chinese imports"}
+    - {date: 2025-04-03, label: "Broad US \"reciprocal\" tariffs announced"}
+factor_model:
+  factors: [us_10y, brent, usdcny]
+  assets: [spx, stoxx600, hsi]
+scenarios:
+  bull:
+    name: De-escalation
+    likelihood: plausible
+    chain:
+      - {text: "Negotiated deals reduce or suspend tariffs", type: assumption}
+      - {text: "Uncertainty falls; trade-exposed equities recover", type: assumption}
+    shocks: {us_10y: 10, brent: 5, usdcny: -2}
+    macro: Better outlook for global goods trade and manufacturing.
+    sectors_benefit: [Autos, Semiconductors, Industrials, Shipping]
+    sectors_exposed: []
+    signposts: [usdcny falling]
+    horizon: 90d
+  base:
+    name: Managed tension
+    likelihood: plausible
+    chain:
+      - {text: "Tariffs stay elevated with targeted exemptions", type: assumption}
+      - {text: "Supply chains continue to shift gradually", type: assumption}
+    shocks: {us_10y: 0, brent: 0, usdcny: 0}
+    macro: Modest drag on trade growth; some price pressure on goods.
+    sectors_benefit: [Domestic producers in protected sectors]
+    sectors_exposed: [Importers, Retailers]
+    signposts: [usdcny range-bound]
+    horizon: 12m
+  bear:
+    name: Escalation and retaliation
+    likelihood: less likely but material
+    chain:
+      - {text: "New broad tariffs announced", type: assumption}
+      - {text: "Partners retaliate", type: historical, ref: smoot-hawley-1930}
+      - {text: "Equities fall, trade-exposed currencies weaken", type: historical, ref: smoot-hawley-1930}
+      - {text: "Growth slows; goods inflation rises temporarily", type: assumption}
+    shocks: {us_10y: -15, brent: -10, usdcny: 3}
+    macro: Slower world trade and investment; stagflationary pressure in tariff-imposing economies.
+    sectors_benefit: [Domestic-focused protected industries]
+    sectors_exposed: [Exporters, Autos, Semiconductors, Retailers]
+    signposts: [usdcny rising, official tariff announcements]
+    horizon: 90d
+qualitative_outlook:
+  - {question: "Will average US tariff rates return to their 2017 level within 5 years?", horizon: 5y, assessment: "uncertain", reason: "Depends on elections and legal challenges; no defensible base rate exists."}

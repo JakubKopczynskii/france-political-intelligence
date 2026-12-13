@@ -1,0 +1,106 @@
+slug: euro-spreads-france
+title: Euro-area sovereign spreads and French politics
+short_title: Euro spreads & France
+regions: [EU]
+status: active
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Analysis text drafted with AI assistance; live readings are computed from official data at build time. Includes the project's original France 2027 election module."}
+at_a_glance: >-
+  Euro-area countries share a currency but borrow separately. When investors worry about one country's
+  politics or debts, its borrowing costs rise relative to Germany's — the "spread". France, the euro area's
+  second-largest economy, has been the focus since its 2024 political crisis, and its 2027 presidential
+  election is the next major test. This theme tracks spreads and links to the project's French election model.
+why_it_matters: >-
+  Euro members cannot print the currency their debt is in, so a loss of confidence can become self-reinforcing,
+  as in 2010–12. Wider spreads raise funding costs for governments, banks and companies in the affected country
+  and can test the European Central Bank's willingness to intervene.
+investor_view: >-
+  Spread widening typically hits domestic banks first (they hold their government's bonds), then
+  domestic-focused stocks; exporters and German bonds can benefit as havens. The France module estimates
+  CAC 40 impacts by election outcome from how the same stocks reacted in 2017–2025 political shocks.
+research_view: >-
+  Spreads use ECB monthly 10-year yields (convergence-criterion series), which lag daily markets. The key
+  structural difference from the UK: no national monetary sovereignty, partly offset since 2012 by ECB
+  backstops (OMT, TPI) that come with conditions.
+mechanisms:
+  - {id: bond_market_revolt, role: primary}
+  - {id: institutional_credibility, role: primary}
+  - {id: debt_overhang, role: primary}
+  - {id: sovereign_default, role: secondary}
+  - {id: lender_of_last_resort, role: secondary}
+attributes:
+  monetary_regime: currency_union
+  monetary_sovereignty: none
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+indicators:
+  - {series: fr_10y, why: "French government borrowing cost (monthly)."}
+  - {series: de_10y, why: "Germany is the euro-area benchmark."}
+  - {series: it_10y, why: "Italy is the traditional bellwether for euro stress."}
+  - {series: ea_10y_aaa, why: "Daily AAA euro-area curve: the risk-free benchmark."}
+  - {series: eurusd, why: "The euro weakens when break-up fears rise."}
+spreads:
+  - {id: fr_de_10y, label: "France minus Germany 10-year spread", a: fr_10y, b: de_10y, why: "The market's price of French political and fiscal risk."}
+  - {id: it_de_10y, label: "Italy minus Germany 10-year spread", a: it_10y, b: de_10y, why: "Contagion gauge for the euro periphery."}
+match:
+  regions: [EU]
+  categories: [fiscal_debt, monetary_policy, currency_sovereign, inflation]
+  keywords_any: [france, french, spread, "sovereign", "monetary policy", "governing council", lagarde, "interest rate", budget, italy, "debt"]
+event_study:
+  label: Euro-area political and sovereign stress
+  note: Stress episodes only (no relief events). Windows also contain unrelated news.
+  assets: [cac, dax, eurusd, ea_10y_aaa]
+  episodes:
+    - {date: 2011-11-09, label: "Italian 10-year yield above 7%"}
+    - {date: 2018-05-29, label: "Italian government-formation crisis"}
+    - {date: 2024-06-10, label: "French National Assembly dissolved"}
+    - {date: 2024-12-04, label: "Barnier government censured"}
+    - {date: 2025-09-08, label: "Bayrou government loses confidence vote"}
+factor_model:
+  factors: [ea_10y_aaa, us_10y, brent]
+  assets: [cac, dax, eurusd]
+scenarios:
+  bull:
+    name: Political stabilisation
+    likelihood: plausible
+    chain:
+      - {text: "A stable governing majority and a credible budget path", type: assumption}
+      - {text: "French spread narrows towards pre-2024 levels", type: assumption}
+      - {text: "French banks and domestic stocks re-rate", type: historical, ref: euro-sovereign-crisis}
+    shocks: {ea_10y_aaa: -25, us_10y: 0, brent: 0}
+    macro: Lower financing costs, firmer investment.
+    sectors_benefit: [French banks, Domestic cyclicals]
+    sectors_exposed: []
+    signposts: [fr_de_10y narrowing]
+    horizon: 12m
+  base:
+    name: Persistent premium
+    likelihood: plausible
+    chain:
+      - {text: "Fragmented politics continue up to the 2027 election", type: assumption}
+      - {text: "Spread stays wide but stable; ECB does not need to act", type: assumption}
+    shocks: {ea_10y_aaa: 0, us_10y: 0, brent: 0}
+    macro: Gradual fiscal consolidation, modest growth.
+    sectors_benefit: [Exporters]
+    sectors_exposed: [French banks]
+    signposts: [fr_de_10y range-bound]
+    horizon: 12m
+  bear:
+    name: Sovereign stress episode
+    likelihood: less likely but material
+    chain:
+      - {text: "A political shock (government collapse, contested budget, election outcome) hits confidence", type: assumption}
+      - {text: "French spread widens sharply; contagion to Italy", type: historical, ref: euro-sovereign-crisis}
+      - {text: "Bank shares fall as sovereign-bank loop re-emerges", type: historical, ref: euro-sovereign-crisis}
+      - {text: "ECB considers conditional intervention", type: historical, ref: euro-sovereign-crisis}
+    shocks: {ea_10y_aaa: 25, us_10y: 0, brent: 0}
+    macro: Tighter credit, lower investment, fiscal tightening under market pressure.
+    sectors_benefit: [German Bunds (as havens)]
+    sectors_exposed: [French banks, French domestic stocks, Italian banks]
+    signposts: [fr_de_10y widening, it_de_10y widening, eurusd falling]
+    horizon: 90d
+qualitative_outlook:
+  - {question: "Will a euro-area member leave the euro within 5 years?", horizon: 5y, assessment: "very unlikely", reason: "No member has left; legal exit routes are unclear and the costs very high. Treated as a tail risk without a defensible numeric probability."}
+links:
+  - {label: "France 2027 presidential model", href: "/france/election"}
+  - {label: "CAC 40 scenario impacts", href: "/france/scenarios"}

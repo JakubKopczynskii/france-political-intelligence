@@ -1,0 +1,81 @@
+# PREPARED, NOT ENABLED. To enable (owner decision): copy to .github/workflows/update-and-deploy.yml,
+# then in the repository settings set Pages -> Source -> "GitHub Actions".
+# Cost: £0 for a public repository (GitHub Actions minutes and GitHub Pages are free for public repos).
+name: Update data and deploy site
+
+on:
+  schedule:
+    - cron: "17 6 * * 1-5"     # weekdays 06:17 UTC, after US and UK overnight releases
+  workflow_dispatch:
+
+permissions:
+  contents: write     # to commit new forecast snapshots and published data
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/http_cache
+          key: http-cache-${{ github.run_id }}
+          restore-keys: http-cache-
+      - run: pip install -r backend/requirements.txt
+      - name: Fetch, model, register forecasts, publish JSON
+        working-directory: backend
+        run: python -m meridian.publish
+      - name: Verify registry is still valid and append-only
+        working-directory: backend
+        run: |
+          python scripts/check_registry.py HEAD
+          python -m pytest -q
+          python scripts/scan_secrets.py
+      - name: Commit registry and published data
+        run: |
+          git config user.name "meridian-bot"
+          git config user.email "meridian-bot@users.noreply.github.com"
+          git add forecasts frontend/public/data
+          git diff --cached --quiet || git commit -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build:static
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+      - id: deployment
+        uses: actions/deploy-pages@v4

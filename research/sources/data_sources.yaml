@@ -1,0 +1,167 @@
+# Data-source register. Every external input to the platform is listed here.
+# redistribution:
+#   full          raw values / text may be shown with attribution
+#   headline_link only headline, publisher, time and a link to the original
+#   derived_only  only statistics computed from the data (returns, changes, percentiles)
+# terms_status: "checked" = terms read by the maintainers; "to_verify" = must be re-read
+#   before the public launch (Phase 4). Do not treat "to_verify" as permission.
+sources:
+  - id: fed-h15
+    provider: Board of Governors of the Federal Reserve System
+    data_type: US Treasury constant-maturity yields (H.15), daily since 1962
+    url: https://www.federalreserve.gov/releases/h15/
+    access: CSV via the Data Download Program
+    licence: US federal government data; reuse with attribution
+    terms_status: to_verify
+    refresh: daily (business days)
+    attribution: "Source: Federal Reserve Board, H.15 Selected Interest Rates"
+    limitations: Published with a one-day lag; constant-maturity yields are interpolated.
+    redistribution: full
+  - id: boe-iadb
+    provider: Bank of England Statistical Interactive Database
+    data_type: Gilt yields (nominal zero-coupon curve), Bank Rate
+    url: https://www.bankofengland.co.uk/boeapps/database/
+    access: CSV export
+    licence: Bank of England statistical data, free reuse with attribution under the Bank's terms
+    terms_status: to_verify
+    refresh: daily
+    attribution: "Source: Bank of England"
+    limitations: Zero-coupon yields are model-fitted, not traded prices; published with a lag of 1-2 days.
+    redistribution: full
+  - id: ecb-data-portal
+    provider: European Central Bank Data Portal
+    data_type: FX reference rates, euro-area yield curve, national 10-year yields (monthly), HICP
+    url: https://data.ecb.europa.eu/
+    access: SDMX REST API (CSV)
+    licence: Reproduction permitted provided the source is acknowledged
+    terms_status: checked
+    refresh: daily (FX, yield curve); monthly (national yields, HICP)
+    attribution: "Source: European Central Bank"
+    limitations: >-
+      FX reference rates are a single daily fixing at 14:15 CET. Cross rates (GBP/USD, USD/CNY, USD/JPY)
+      are computed from two ECB fixings. HICP series ICP/M.U2.N.000000.4.ANR stops at December 2025
+      (Eurostat moved HICP to a new classification in 2026); shown as stale until migrated.
+    redistribution: full
+  - id: ons
+    provider: Office for National Statistics
+    data_type: UK CPI annual rate (series D7G7) and release calendar
+    url: https://www.ons.gov.uk/
+    access: CSV time-series download
+    licence: Open Government Licence v3.0
+    terms_status: checked
+    refresh: monthly
+    attribution: "Source: Office for National Statistics, licensed under the Open Government Licence v3.0"
+    limitations: Monthly with a ~1 month lag; figures can be revised.
+    redistribution: full
+  - id: eia
+    provider: US Energy Information Administration
+    data_type: Brent crude spot price (RBRTE), daily
+    url: https://www.eia.gov/dnav/pet/hist/RBRTED.htm
+    access: HTML history table
+    licence: US government public domain; attribution requested
+    terms_status: checked
+    refresh: weekly release of daily data
+    attribution: "Source: U.S. Energy Information Administration"
+    limitations: Spot assessment published weekly (Wednesdays), so the latest value can be up to a week old. Spot can differ materially from front-month futures.
+    redistribution: full
+  - id: yahoo-finance
+    provider: Yahoo Finance (via the open-source yfinance library)
+    data_type: Equity index levels, gold futures
+    url: https://finance.yahoo.com/
+    access: Unofficial API via yfinance
+    licence: Yahoo terms restrict redistribution of its data
+    terms_status: checked
+    refresh: daily
+    attribution: "Derived from Yahoo Finance data"
+    limitations: Unofficial access that can break without notice. Raw levels are never published; only returns and statistics derived from them.
+    redistribution: derived_only
+  - id: fr-wikipedia-polls
+    provider: Wikipedia (fr) — list of polls for the 2027 French presidential election
+    data_type: Opinion polls (pollster, dates, shares)
+    url: https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027
+    access: HTML table parsing
+    licence: CC BY-SA 4.0
+    terms_status: checked
+    refresh: daily
+    attribution: "Poll compilation: Wikipedia contributors (CC BY-SA 4.0); original pollsters credited per poll"
+    limitations: Volunteer-maintained; table layout changes can break parsing.
+    redistribution: full
+  - id: ecb-press
+    provider: European Central Bank press releases (RSS)
+    data_type: Official announcements
+    url: https://www.ecb.europa.eu/rss/press.html
+    access: RSS
+    licence: Reproduction permitted provided the source is acknowledged
+    terms_status: checked
+    refresh: every run
+    attribution: "Source: European Central Bank"
+    limitations: Includes routine administrative notices.
+    redistribution: full
+  - id: boe-website
+    provider: Bank of England news (RSS)
+    data_type: Official announcements
+    url: https://www.bankofengland.co.uk/rss/news
+    access: RSS
+    licence: Bank of England website terms
+    terms_status: to_verify
+    refresh: every run
+    attribution: "Source: Bank of England"
+    limitations: Includes speeches and routine notices.
+    redistribution: headline_link
+  - id: fed-website
+    provider: Federal Reserve Board press releases (RSS)
+    data_type: Official announcements
+    url: https://www.federalreserve.gov/feeds/press_all.xml
+    access: RSS
+    licence: US federal government work
+    terms_status: checked
+    refresh: every run
+    attribution: "Source: Federal Reserve Board"
+    limitations: Includes routine supervisory and enforcement notices.
+    redistribution: full
+  - id: gov-uk
+    provider: GOV.UK organisation feeds (HM Treasury, Department for Business and Trade)
+    data_type: Official announcements
+    url: https://www.gov.uk/
+    access: Atom
+    licence: Open Government Licence v3.0
+    terms_status: checked
+    refresh: every run
+    attribution: "Source: GOV.UK, Open Government Licence v3.0"
+    limitations: Includes ministerial appointments and routine guidance.
+    redistribution: full
+  - id: us-treasury
+    provider: US Treasury, Office of Foreign Assets Control (RSS)
+    data_type: Sanctions actions
+    url: https://home.treasury.gov/system/files/126/ofac.xml
+    access: RSS
+    licence: US federal government work
+    terms_status: checked
+    refresh: every run
+    attribution: "Source: U.S. Department of the Treasury"
+    limitations: Lists actions; economic significance varies widely.
+    redistribution: full
+  - id: gdelt
+    provider: The GDELT Project (DOC 2.0 API)
+    data_type: Index of worldwide news coverage (headline, URL, publisher, time)
+    url: https://www.gdeltproject.org/
+    access: JSON API, max one request every 5 seconds
+    licence: Free for all uses with citation of the GDELT Project
+    terms_status: checked
+    refresh: every run (optional)
+    attribution: "Discovery via the GDELT Project"
+    limitations: >-
+      Optional. Rate-limited and sometimes unavailable. Headlines belong to their publishers and are shown as
+      headline + link only.
+    redistribution: headline_link
+  - id: nber
+    provider: National Bureau of Economic Research
+    data_type: US business-cycle peak and trough dates
+    url: https://www.nber.org/research/business-cycle-dating
+    access: Transcribed table (research/data/nber_cycles.yaml)
+    licence: Public factual chronology; cite NBER
+    terms_status: checked
+    refresh: when NBER announces a new turning point
+    attribution: "Source: NBER Business Cycle Dating Committee"
+    limitations: Turning points are announced with a lag of many months; the table must be checked against nber.org before each resolution.
+    redistribution: full

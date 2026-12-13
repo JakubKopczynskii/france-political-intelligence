@@ -48,7 +48,6 @@ def seed_demo_data(db: Session):
         {"source_id": sources[0].id, "feed_url": "https://www.lemonde.fr/rss/une.xml", "topic_tags": json.dumps(["politics", "macro", "france"])},
         {"source_id": sources[1].id, "feed_url": "https://www.ecb.europa.eu/rss/press.html", "topic_tags": json.dumps(["ecb", "macro", "rates"])},
         {"source_id": sources[2].id, "feed_url": "https://www.gouvernement.fr/flux-rss", "topic_tags": json.dumps(["politics", "fiscal", "policy"])},
-        {"source_id": sources[4].id, "feed_url": "https://feeds.reuters.com/reuters/businessNews", "topic_tags": json.dumps(["macro", "companies"])},
         {"source_id": sources[5].id, "feed_url": "https://www.lesechos.fr/rss/rss_une.xml", "topic_tags": json.dumps(["macro", "companies", "fiscal"])},
     ]
     feeds = []

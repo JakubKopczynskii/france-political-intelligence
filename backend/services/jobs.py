@@ -41,6 +41,19 @@ def sync_companies(db) -> int:
     return changed
 
 
+# Feeds that no longer exist upstream. Disabled on start-up so older databases stop polling them.
+DEAD_FEEDS = {"https://feeds.reuters.com/reuters/businessNews"}  # discontinued by Reuters in 2020
+
+
+def retire_dead_feeds(db) -> int:
+    from models import Feed
+    rows = db.query(Feed).filter(Feed.feed_url.in_(DEAD_FEEDS), Feed.health_status != "disabled").all()
+    for row in rows:
+        row.health_status = "disabled"
+    db.commit()
+    return len(rows)
+
+
 def restore_priors(db) -> None:
     """Fill prior_probability for scenarios created before the column existed."""
     from models import PoliticalScenario
@@ -130,6 +143,20 @@ async def run_polymarket() -> None:
         cache_guard.record_fetch(db, "polymarket_probs", count, "ok" if count else "partial")
 
 
+async def run_rss_ingestion() -> None:
+    """Fetch every enabled RSS feed (previously only on POST /api/news/refresh)."""
+    from models import Feed
+    from routers.news import _refresh_single_feed
+    with SessionLocal() as db:
+        feed_ids = [f.id for f in db.query(Feed).filter(Feed.health_status != "disabled").all()]
+    for feed_id in feed_ids:
+        await _refresh_single_feed(feed_id)
+    with SessionLocal() as db:
+        ok = db.query(Feed).filter(Feed.id.in_(feed_ids), Feed.health_status == "ok").count()
+        cache_guard.record_fetch(db, "rss_feeds", ok, "ok" if ok == len(feed_ids) else "partial")
+    print(f"[jobs] RSS: {ok}/{len(feed_ids)} feeds fetched")
+
+
 async def _guarded(fetch_type: str, job, *args) -> None:
     with SessionLocal() as db:
         if not cache_guard.should_fetch(db, fetch_type):
@@ -143,7 +170,9 @@ async def _guarded(fetch_type: str, job, *args) -> None:
 
 
 async def _political_pipeline() -> None:
-    # Order matters: the blend reads the poll simulation and stored AI extractions.
+    # Order matters: the blend reads the poll simulation and stored AI extractions,
+    # and AI extraction reads freshly ingested articles.
+    await _guarded("rss_feeds", run_rss_ingestion)
     await _guarded("presidential_polls", run_presidential_update)
     await _guarded("ai_extraction", run_ai_extraction)
     await _guarded("signal_blend", run_signal_blend)

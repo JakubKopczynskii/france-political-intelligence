@@ -1,0 +1,44 @@
+# Mechanism taxonomy shared by historical cases and current Themes.
+# Matching is on these causal mechanisms, never on headline similarity.
+families:
+  monetary: Monetary
+  fiscal: Fiscal & sovereign
+  financial: Financial
+  real: Real economy & supply
+  external: External & geopolitical
+  institutional: Institutional
+mechanisms:
+  - {id: currency_debasement, family: monetary, label: Currency debasement, description: "The state reduces the metal content or backing of money to stretch its resources."}
+  - {id: money_supply_expansion, family: monetary, label: Rapid money creation, description: "Money issued faster than output grows, typically to finance the state."}
+  - {id: high_inflation, family: monetary, label: High or hyper-inflation, description: "Sustained, rapid rise in the general price level that erodes savings and contracts."}
+  - {id: monetary_reform, family: monetary, label: Monetary reform, description: "A new unit, standard or monetary rule introduced to restore confidence."}
+  - {id: fixed_rate_break, family: monetary, label: Break of a fixed exchange-rate or metallic standard, description: "A peg, gold standard or currency board is abandoned under pressure."}
+  - {id: monetary_tightening_shock, family: monetary, label: Monetary tightening shock, description: "Sharp rise in policy rates to regain control of inflation, with output costs."}
+  - {id: deflation_trap, family: monetary, label: Deflation and debt deflation, description: "Falling prices raise the real burden of debt and suppress spending."}
+  - {id: sovereign_default, family: fiscal, label: Sovereign default or restructuring, description: "The state fails to pay or forces creditors to accept new terms."}
+  - {id: debt_overhang, family: fiscal, label: Public debt overhang, description: "Debt large relative to the revenue that services it, limiting policy room."}
+  - {id: fiscal_dominance, family: fiscal, label: Fiscal dominance, description: "Fiscal needs dictate monetary policy; the central bank or mint finances the state."}
+  - {id: war_finance, family: fiscal, label: War finance, description: "Military spending financed by borrowing, taxation or money creation."}
+  - {id: bond_market_revolt, family: fiscal, label: Bond-market loss of confidence, description: "Investors demand sharply higher yields after a fiscal or policy shock."}
+  - {id: austerity_shock, family: fiscal, label: Austerity and fiscal consolidation, description: "Rapid tightening of spending or taxes, often under creditor or market pressure."}
+  - {id: tax_base_erosion, family: fiscal, label: Erosion of the tax base, description: "Revenue falls through collapse of activity, evasion or loss of territory."}
+  - {id: banking_panic, family: financial, label: Banking panic, description: "Runs on banks or funding markets force fire sales and failures."}
+  - {id: credit_bubble, family: financial, label: Credit boom and bust, description: "Rapid credit growth inflates asset prices, then reverses."}
+  - {id: asset_speculation, family: financial, label: Speculative asset mania, description: "Prices of an asset detach from fundamentals on expectations of further gains."}
+  - {id: leverage_unwind, family: financial, label: Forced deleveraging, description: "Margin calls or collateral calls force leveraged holders to sell into falling markets."}
+  - {id: lender_of_last_resort, family: financial, label: Lender of last resort, description: "A central bank lends freely or buys assets to stop a panic."}
+  - {id: capital_flight, family: financial, label: Capital flight and sudden stop, description: "Foreign or domestic capital leaves abruptly, draining reserves and funding."}
+  - {id: property_bust, family: financial, label: Property-market bust, description: "Falling real-estate prices impair borrowers, developers and lenders."}
+  - {id: energy_supply_shock, family: real, label: Energy supply shock, description: "A disruption to energy supply raises prices and depresses real income."}
+  - {id: commodity_price_shock, family: real, label: Commodity price shock, description: "Large moves in food, metal or raw-material prices."}
+  - {id: trade_disruption, family: real, label: Trade disruption, description: "Trade volumes fall through war, blockade, protection or collapse in demand."}
+  - {id: pandemic_shock, family: real, label: Epidemic or pandemic, description: "Disease causes mass mortality or lockdowns that disrupt labour and output."}
+  - {id: demographic_shock, family: real, label: Demographic shock, description: "Sudden change in population or labour supply that alters wages and prices."}
+  - {id: technological_disruption, family: real, label: Technological disruption, description: "New technology shifts productivity, employment and the value of incumbents."}
+  - {id: tariff_escalation, family: external, label: Tariff escalation and retaliation, description: "Rising import duties followed by retaliation from trading partners."}
+  - {id: sanctions_blockade, family: external, label: Sanctions or blockade, description: "Deliberate restriction of a state's trade or finance."}
+  - {id: conflict_escalation, family: external, label: Armed conflict, description: "War or escalation that destroys capacity and redirects resources."}
+  - {id: hegemonic_transition, family: external, label: Shift in economic power, description: "Leadership of trade, finance or the reserve currency moves between powers."}
+  - {id: external_bailout, family: external, label: External rescue programme, description: "IMF or partner-state lending conditional on policy changes."}
+  - {id: price_controls, family: institutional, label: Price and wage controls, description: "Legal limits on prices or wages in response to inflation or shortages."}
+  - {id: institutional_credibility, family: institutional, label: Policy credibility shock, description: "Confidence in fiscal or monetary institutions is gained or lost."}

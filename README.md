@@ -1,4 +1,124 @@
-# France Political Intelligence — 2027 Election × CAC 40
+# Meridian — global economic intelligence
+
+**What is happening in the world economy, what history suggests, and how confident anyone should be.**
+
+An independent research tool that links today's economic events to the mechanisms behind them, to comparable episodes from antiquity to 2022, to scenarios and their estimated market impact, and to a public, scored record of probabilistic forecasts.
+
+> Research and educational tool. Not investment advice. Runs on free, public data at £0 cost. The original France 2027 election × CAC 40 module is kept intact under `/france`.
+
+| Area | What it shows |
+|---|---|
+| **Today's Intelligence** | Items from official central-bank and government feeds (ECB, Bank of England, Federal Reserve, HM Treasury, UK Department for Business and Trade, US Treasury OFAC), grouped by event, classified by category and region, ranked by a transparent significance formula and linked to themes. |
+| **Themes** | Six lasting situations (UK fiscal and gilts, euro spreads and France, US tariffs, US inflation and the Fed, China property and deflation, Middle East energy), each in three layers: *At a glance*, *Investor view*, *Research view*. |
+| **Historical Echoes** | 17 structured cases from Roman debasement to COVID-19, each with 15 sections, evidence levels and citations. Matched to themes on shared economic mechanisms, with the differences that limit each match. Dates support BCE and uncertain precision. |
+| **Economic Scenarios** | Upside, central and downside paths per theme. Every step is tagged *observed*, *historical* or *assumption*. Likelihood in words, not invented numbers. |
+| **Market Impact** | Two independent methods per theme: an event study of past episodes and a factor model of measured sensitivities, with an explicit agree / disagree / inconclusive cross-check. A market board of 25 series. |
+| **Probability Radar** | Forecasts with method, baseline, inputs, drivers, evidence for and against, and what would change them. Tiers: A model, B reference class, C market comparator, D qualitative (no number). |
+| **Prediction Tracker** | Append-only, hash-chained forecast registry in `forecasts/`. Brier score, log loss and calibration against baselines; a warning until 30 forecasts have resolved. |
+
+---
+
+## Quick start
+
+Requires Python 3.10+ and Node.js 18+.
+
+```bash
+git clone https://github.com/JakubKopczynskii/france-political-intelligence.git
+cd france-political-intelligence
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r backend/requirements.txt
+cd frontend && npm install && cd ..
+```
+
+### 1. Build the data
+
+```bash
+cd backend && python -m meridian.publish
+```
+
+This fetches the official series and feeds, runs the models, appends any new forecast snapshots to `forecasts/registry.jsonl`, resolves due forecasts and writes static JSON to `frontend/public/data/`. It also snapshots the France module's API (demo portfolio only, headlines only) so that module works on a static site. A full run takes about 4 minutes.
+
+Useful flags: `--offline` (rebuild from cached downloads only), `--no-forecast-update` (never touch the registry), `--no-france`, `--no-gdelt`.
+
+### 2. Run the site
+
+```bash
+bash start.sh
+```
+
+Open **http://localhost:3000**. The Meridian pages read the published JSON; the France module talks to the local FastAPI backend (API docs at http://localhost:8000/docs), including portfolio upload and stress tests.
+
+### 3. Build the public, read-only site
+
+```bash
+cd frontend && npm run build:static
+```
+
+Writes a plain static site to `frontend/out/` with no server and no running costs. In this mode the France module reads the JSON snapshots, and anything that writes data (portfolio upload, stress tests, feed refresh) is disabled with a message. For a GitHub Pages project site set `NEXT_PUBLIC_BASE_PATH=/france-political-intelligence`. A ready-made scheduled update and deploy workflow is in [`docs/deploy/`](docs/deploy/README.md); it is **not enabled** until the owner approves.
+
+### Tests and checks
+
+```bash
+cd backend && python -m pytest -q
+cd backend && python scripts/check_registry.py origin/main
+cd backend && python scripts/scan_secrets.py --staged
+cd frontend && npx tsc --noEmit && npx next lint
+```
+
+CI (`.github/workflows/ci.yml`) runs all of these plus the static build on every pull request.
+
+### Optional: AI news extraction (France module only)
+
+Create `backend/.env`:
+
+```bash
+GROQ_API_KEY=your_key_here
+# GROQ_MODEL=openai/gpt-oss-20b   # default
+```
+
+`.env` files are gitignored. Nothing in Meridian needs a key.
+
+---
+
+## Data sources
+
+Every source, its licence, terms status and redistribution rule is in [`research/sources/data_sources.yaml`](research/sources/data_sources.yaml) and shown on the site's *Data sources* page.
+
+| Source | Used for | Published as |
+|---|---|---|
+| Federal Reserve H.15 | US Treasury yields | Values |
+| Bank of England IADB | Gilt yields, Bank Rate | Values |
+| ECB Data Portal | Euro yields, FX, euro-area HICP | Values |
+| ONS | UK CPI | Values |
+| US EIA | Brent spot | Values |
+| Yahoo Finance (yfinance, unofficial) | Equity indices, gold | Changes and indexed paths only, never levels |
+| Official RSS/Atom feeds | Today's Intelligence | Headline, link and official summary |
+| GDELT (optional) | Discovery of publisher coverage | Headline and link only |
+
+No paywalled content is collected, nothing is sent to external services beyond the requests needed to download public data, and private portfolio holdings never leave the machine (only the built-in demo portfolio is published).
+
+---
+
+## How it is built
+
+- `backend/meridian/`: the engine. `series.py` (data providers with polite caching), `news.py`, `research.py` (knowledge base, validation, matching), `markets.py` (board, event study, factor model), `forecasting.py` (models, resolution, scoring), `registry.py` (append-only hash chain), `publish.py` (static JSON).
+- `research/`: content as code. Mechanisms, attributes, cases, themes, bibliography and source register in YAML, validated by tests.
+- `forecasts/`: the public forecast registry. Lines are only ever appended.
+- `frontend/`: Next.js 14. Meridian pages are rendered from the published JSON at build time.
+- `docs/GLOBAL_INTELLIGENCE_*.md`: audit, product spec, architecture and roadmap.
+
+## Limitations
+
+- Historical case write-ups and theme analysis are AI-assisted drafts; their citations have not yet been independently checked. Every page says so.
+- News comes only from official feeds; commercial news coverage is limited to optional headline discovery (GDELT, often rate-limited).
+- The US recession model does not beat its base-rate baseline in backtests and is labelled experimental. Other forecasts are simple reference-class or random-walk baselines with wide uncertainty.
+- Market estimates use linear sensitivities from the last ten years and a handful of past episodes; crises are non-linear.
+- Some sources' terms are still marked “to verify”. Euro-area HICP from the ECB currently lags (last observation December 2025) and is marked stale.
+- Without the scheduled workflow, the public data only changes when someone runs the publisher. The site shows a banner when data is older than 36 hours.
+
+---
+
+## France 2027 module
 
 **What happens to French stocks if Le Pen, Philippe, Glucksmann or Mélenchon wins in 2027?**
 
@@ -10,7 +130,7 @@ This app turns every published French presidential poll into win probabilities, 
 
 ---
 
-## What it does
+### What it does
 
 | Feature | How it works |
 |---|---|
@@ -30,42 +150,7 @@ This app turns every published French presidential poll into win probabilities, 
 
 ---
 
-## Quick start
-
-Requires Python 3.10+ and Node.js 18+.
-
-```bash
-git clone https://github.com/JakubKopczynskii/france-political-intelligence.git
-cd france-political-intelligence
-pip3 install -r backend/requirements.txt
-cd frontend && npm install && cd ..
-bash start.sh
-```
-
-Open **http://localhost:3000** (API docs at http://localhost:8000/docs).
-
-On first start the backend creates the SQLite database, then fetches polls, prices, historical episodes and the market gauge in the background (about a minute). Data refreshes daily while the backend runs.
-
-### Optional: AI news extraction
-
-Create `backend/.env`:
-
-```bash
-GROQ_API_KEY=your_key_here
-# GROQ_MODEL=openai/gpt-oss-20b   # default
-```
-
-`.env` files are gitignored. Without a key, the news signal falls back to keyword matching.
-
-### Tests
-
-```bash
-cd backend && python3 -m pytest -q
-```
-
----
-
-## Data sources and what leaves your machine
+### France module: data sources and what leaves your machine
 
 | Source | Used for | Sent out |
 |---|---|---|
@@ -80,12 +165,7 @@ Portfolio holdings are never sent to any external service.
 
 ---
 
-## Architecture
-
-FastAPI + SQLAlchemy/SQLite backend, Next.js 14 frontend, in-process daily job scheduler.
-Full architecture, known issues and roadmap: [`docs/ENGINEERING_HANDOFF.md`](docs/ENGINEERING_HANDOFF.md).
-
-## Limitations
+### France module limitations
 
 - Poll-based, not a calibrated forecast: polling error is an explicit assumption, and candidacy uncertainty only enters through which line-ups pollsters test.
 - Historical analogs assume markets react as they did in 2017–2025. Episode choice and scaling are analyst judgements, shown in the app.
@@ -94,4 +174,4 @@ Full architecture, known issues and roadmap: [`docs/ENGINEERING_HANDOFF.md`](doc
 
 ## Stack
 
-FastAPI · SQLAlchemy · SQLite · pandas/numpy · yfinance · BeautifulSoup · Groq · Next.js 14 · React 18 · TypeScript · Tailwind · Recharts
+Python · pandas/numpy/scipy · httpx · feedparser · PyYAML · FastAPI · SQLAlchemy · SQLite · yfinance · Next.js 14 · React 18 · TypeScript · Tailwind · Recharts

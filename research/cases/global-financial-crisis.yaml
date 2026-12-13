@@ -1,0 +1,101 @@
+slug: global-financial-crisis
+title: The Global Financial Crisis, 2007–2009
+period:
+  start: {year: 2007, month: 8, precision: month}
+  end: {year: 2009, month: 6, precision: month}
+  display: "August 2007 – June 2009"
+era: contemporary
+regions: [United States, United Kingdom, Euro area, worldwide]
+affected_economies: [United States, United Kingdom, Euro area, most advanced economies]
+mechanisms:
+  - {id: credit_bubble, role: primary}
+  - {id: property_bust, role: primary}
+  - {id: banking_panic, role: primary}
+  - {id: leverage_unwind, role: primary}
+  - {id: lender_of_last_resort, role: secondary}
+  - {id: trade_disruption, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+summary: >-
+  A US housing boom financed by loose mortgage lending and complex securities turned into a bust. Losses
+  spread through highly leveraged banks and funding markets, culminating in Lehman Brothers' failure in
+  September 2008. Central banks cut rates to near zero, lent massively and later bought bonds; governments
+  rescued banks. It remains the reference case for how leverage and short-term funding turn a property bust
+  into a global crisis.
+evidence_overall: high
+sections:
+  context:
+    text: Low interest rates, rapid financial innovation and large capital inflows into the US in the 2000s.
+    evidence: high
+    citations: [fcic-2011]
+  initial_conditions:
+    text: Rising house prices, subprime lending and high leverage at banks and shadow banks.
+    evidence: high
+    citations: [fcic-2011]
+  causes:
+    text: >-
+      The FCIC cites failures in regulation, corporate governance and risk management, excessive borrowing,
+      and a lack of transparency.
+    evidence: high
+    citations: [fcic-2011]
+  triggers:
+    text: >-
+      Interbank funding stress from August 2007; the failure of Lehman Brothers on 15 September 2008.
+    evidence: high
+    citations: [fcic-2011]
+  responses:
+    text: >-
+      Emergency lending facilities, rate cuts to near zero, bank recapitalisations (TARP in the US, the UK
+      bank rescue), and quantitative easing.
+    evidence: high
+    citations: [fcic-2011]
+  monetary_fiscal:
+    text: Large fiscal stimulus and bank support raised public debt across advanced economies.
+    evidence: high
+    citations: [reinhart-rogoff-2009]
+  market_consequences:
+    text: Global equities fell by around half from peak to trough; credit spreads widened sharply.
+    evidence: medium
+    citations: [fcic-2011]
+  social_effects:
+    text: Millions of foreclosures and job losses in the US; long-lasting effects on incomes.
+    evidence: high
+    citations: [fcic-2011]
+  winners_losers:
+    text: Holders of government bonds gained; bank shareholders and leveraged households lost.
+    evidence: medium
+    citations: [fcic-2011]
+  short_term_outcome:
+    text: The US recession lasted from December 2007 to June 2009 (NBER); world trade fell sharply.
+    evidence: high
+    citations: [nber-cycles]
+  long_term_outcome:
+    text: Stronger bank capital and liquidity rules (Basel III); a decade of low rates and slow recovery.
+    evidence: high
+    citations: [fcic-2011]
+  spillovers:
+    text: Contributed to the euro-area sovereign debt crisis.
+    evidence: high
+    citations: [lane-2012]
+  subsequent_decades:
+    text: Prolonged central-bank balance-sheet expansion and debates over inequality and regulation.
+    evidence: medium
+    citations: [reinhart-rogoff-2009]
+  lessons:
+    text: >-
+      Leverage and short-term funding make property busts systemic; decisive lender-of-last-resort action and
+      bank recapitalisation limit the damage.
+    evidence: high
+    citations: [fcic-2011, bagehot-1873]
+  limitations:
+    text: Post-2008 rules have changed bank leverage and funding structures substantially.
+    evidence: high
+    citations: [fcic-2011]
+key_facts:
+  - {label: "Lehman Brothers bankruptcy", value: "15 September 2008", citation: fcic-2011}
+  - {label: "US recession (NBER)", value: "December 2007 – June 2009", citation: nber-cycles}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

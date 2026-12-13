@@ -1,208 +1,69 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { readData } from '@/lib/meridian/data'
+import type { ForecastIndex, HistoryIndex, Intelligence, Markets, ThemeCard, ThemeDetail } from '@/lib/meridian/types'
+import { PageHeader, Prose, Section } from '@/components/meridian/ui'
 
-import { useEffect, useState } from 'react'
-import { api } from '@/lib/api'
-import type { MethodologyInfo } from '@/lib/types'
-import { Header } from '@/components/layout/Header'
-import { InfoTypeLabel } from '@/components/ui/InfoTypeLabel'
+export const metadata: Metadata = { title: 'Methodology' }
 
-const INFO_TYPES = [
-  { type: 'verified_fact', description: 'Supported by a traceable primary or reliable secondary source' },
-  { type: 'reported_claim', description: 'Asserted by a source but not independently verified' },
-  { type: 'model_interpretation', description: 'AI or analyst interpretation of available evidence' },
-  { type: 'assumption', description: 'An explicit user or model input, not derived from data' },
-  { type: 'scenario', description: 'A hypothetical state of the world used for analysis' },
-  { type: 'forecast', description: 'A quantified estimate with a defined target, horizon, timestamp and methodology' },
-]
-
-const EVIDENCE_HIERARCHY = [
-  'Official laws, government decisions, parliamentary records, ECB decisions, statistical releases',
-  'Official party programmes and attributable speeches',
-  'Reputable polling and established data providers',
-  'Reputable news organizations',
-  'Verified public statements on social platforms',
-  'Unverified claims — remain unconfirmed',
-]
-
-const LIMITATIONS = [
-  'Market prices fetched daily from Yahoo Finance — live prices shown per company and in heatmap drill-down',
-  'Scenario probabilities refreshed daily: fixed analyst prior + presidential poll simulation + news extraction + Reddit + Google Trends',
-  'Presidential model parses Wikipedia poll tables; it inherits any errors or delays in that list',
-  'AI news extraction runs daily via Groq — only article title and snippet are sent, no user or portfolio data',
-  'Historical analogs assume markets react to future events as they did in 2017–2025; episode mapping and scaling are analyst choices',
-  'OAT–Bund spread is a monthly ECB series; daily stress readings come from equity proxies (CAC vs DAX, French vs EU banks)',
-  'Revenue geography data sourced from 2023 annual reports — used to give each company unique scenario sensitivities',
-  'Sector sensitivities calibrated against 2011 Eurozone crisis and 2022–23 ECB hiking cycle — not a live factor model',
-  'Monte Carlo covariance estimated from 1 year of daily returns via Yahoo Finance — updated daily',
-  'Portfolio supports equity instruments only — no derivatives or fixed income pricing',
-  'Local use only — no production authentication or multi-user support',
+const PRINCIPLES = [
+  ['Facts, claims and interpretation are kept apart', 'Official releases are labelled as such; publisher reports are claims; analysis is marked as analysis. Scenario steps are tagged observed, historical or assumption.'],
+  ['No number without a method', 'Every probability states how it was produced and is shown next to a simple baseline. Where no defensible number exists, the forecast is qualitative (Tier D) and is not scored.'],
+  ['Probability is not confidence', 'A 50% forecast from a good model and a 50% guess are different things. Each forecast carries a separate method-confidence label, and models that fail their backtest are marked experimental.'],
+  ['The record cannot be rewritten', 'Forecasts live in an append-only, hash-chained file in the public repository. Updates add snapshots; nothing is deleted. Automated checks fail if any past line changes.'],
+  ['History informs, it does not repeat', 'Historical parallels are matched on shared economic mechanisms and structural attributes, and every match lists the differences that limit it.'],
+  ['Small samples are flagged', 'Sample sizes are shown everywhere. Scores are not interpreted before 30 forecasts have resolved.'],
 ]
 
 export default function MethodologyPage() {
-  const [info, setInfo] = useState<MethodologyInfo | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    api
-      .getMethodology()
-      .then(setInfo)
-      .catch((e: unknown) => setError(String(e)))
-  }, [])
-
+  const intel = readData<Intelligence>('intelligence.json')
+  const hist = readData<HistoryIndex>('history/index.json')
+  const fc = readData<ForecastIndex>('forecasts/index.json')
+  const markets = readData<Markets>('markets.json')
+  const firstTheme = readData<{ themes: ThemeCard[] }>('themes/index.json')?.themes[0]
+  const theme = firstTheme ? readData<ThemeDetail>(`themes/${firstTheme.slug}.json`) : null
   return (
-    <div className="flex flex-col h-full">
-      <Header title="Methodology & Model Audit" />
-
-      <div className="flex-1 p-6 overflow-auto max-w-4xl">
-        {error && (
-          <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#FF3B30', border: '1px solid #2a1a1a' }}>
-            {error}
-          </div>
-        )}
-
-        {/* Version banner */}
-        <div className="mb-6 p-4 grid grid-cols-2 md:grid-cols-4 gap-4" style={{ background: '#101010', border: '1px solid #262626' }}>
-          {[
-            ['VERSION', info?.version ?? '0.1.0'],
-            ['AI PROVIDER', info?.ai_provider ?? 'NONE (DETERMINISTIC)'],
-            ['DATA CUTOFF', info?.data_cutoff ?? 'SEE INDIVIDUAL SOURCES'],
-            ['ANALYSIS', info?.timestamp ? new Date(info.timestamp).toLocaleDateString('fr-FR') : new Date().toLocaleDateString('fr-FR')],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <div className="font-mono text-[10px] tracking-widest mb-1" style={{ color: '#606060' }}>{k}</div>
-              <div className="font-mono text-[12px]" style={{ color: '#F5F5F5' }}>{v}</div>
-            </div>
-          ))}
+    <div className="mx-auto max-w-[1080px] px-4 pt-6 md:px-6 md:pt-10">
+      <PageHeader kicker="Methodology" title="How Meridian works, and where it can be wrong" />
+      <Section title="Principles">
+        <div className="grid gap-3 md:grid-cols-2">
+          {PRINCIPLES.map(([h, b]) => <div key={h} className="rounded-md border border-sys-border p-4"><h3 className="text-[14px] font-medium">{h}</h3><p className="mt-1 text-[13px] leading-relaxed text-sys-muted">{b}</p></div>)}
         </div>
-
-        {/* Information types */}
-        <section className="mb-6">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-            SIX INFORMATION TYPES
-          </div>
-          <table className="w-full">
-            <thead>
-              <tr style={{ borderBottom: '1px solid #262626' }}>
-                <th className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase pr-6" style={{ color: '#606060' }}>
-                  TYPE
-                </th>
-                <th className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>
-                  DEFINITION
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {INFO_TYPES.map((it) => (
-                <tr key={it.type} style={{ borderBottom: '1px solid #1a1a1a' }}>
-                  <td className="py-3 pr-6 whitespace-nowrap">
-                    <InfoTypeLabel type={it.type} />
-                  </td>
-                  <td className="py-3 text-[13px]" style={{ color: '#929292' }}>
-                    {it.description}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
-        {/* Evidence hierarchy */}
-        <section className="mb-6">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-            EVIDENCE HIERARCHY (MOST → LEAST AUTHORITATIVE)
-          </div>
-          <ol className="space-y-2">
-            {EVIDENCE_HIERARCHY.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 p-3" style={{ border: '1px solid #1a1a1a' }}>
-                <span
-                  className="flex-shrink-0 w-5 h-5 flex items-center justify-center font-mono text-[10px]"
-                  style={{ color: '#606060', border: '1px solid #262626' }}
-                >
-                  {i + 1}
-                </span>
-                <span className="text-[13px]" style={{ color: '#929292' }}>{item}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Calculation */}
-        <section className="mb-6">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-            FINANCIAL CALCULATION METHOD
-          </div>
-          <div className="p-4 space-y-4" style={{ background: '#101010', border: '1px solid #262626' }}>
-            {[
-              {
-                label: 'PORTFOLIO RETURN',
-                formula: 'portfolio_return = Σ(w_i × r_i)',
-                note: 'w_i = holding weight, r_i = scenario return for asset i',
-              },
-              {
-                label: 'EXPECTED RETURN (SCENARIO-WEIGHTED)',
-                formula: 'expected_return = Σ(p_s × R_s)',
-                note: 'Requires scenarios to be exhaustive and mutually exclusive',
-              },
-              {
-                label: 'PROBABILITY PROVENANCE',
-                formula: null,
-                note: 'Blended signal: 40% fixed analyst prior + 35% presidential poll simulation (Wikipedia poll list, two-round Monte Carlo) + 15% news (Groq article extraction, keyword fallback) + 5% Reddit + 5% Google Trends. The prior is never overwritten, so the blend cannot drift on its own output.',
-              },
-            ].map(({ label, formula, note }) => (
-              <div key={label} style={{ borderBottom: '1px solid #1a1a1a', paddingBottom: 12 }}>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-1.5" style={{ color: '#606060' }}>
-                  {label}
-                </div>
-                {formula && (
-                  <code className="font-mono text-[12px] block mb-1" style={{ color: '#F5F5F5' }}>
-                    {formula}
-                  </code>
-                )}
-                <p className="text-[11px]" style={{ color: '#3a3a3a' }}>{note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Model warnings */}
-        {(info?.model_warnings?.length ?? 0) > 0 && (
-          <section className="mb-6">
-            <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-              MODEL WARNINGS
-            </div>
-            <div className="space-y-2">
-              {info!.model_warnings.map((w, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-2 font-mono text-[11px] px-3 py-2"
-                  style={{ color: '#FF9500', border: '1px solid #2a2000' }}
-                >
-                  <span>!</span> {w}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Limitations */}
-        <section>
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-            MVP LIMITATIONS
-          </div>
-          <ul className="space-y-1.5">
-            {LIMITATIONS.map((lim, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-2 py-2.5 px-3"
-                style={{ borderBottom: '1px solid #1a1a1a' }}
-              >
-                <span className="font-mono text-[10px] flex-shrink-0 mt-0.5" style={{ color: '#3a3a3a' }}>—</span>
-                <span className="text-[13px]" style={{ color: '#929292' }}>{lim}</span>
-              </li>
-            ))}
+      </Section>
+      <Section title="Today's Intelligence">
+        <Prose>{intel && Object.values(intel.method).map(v => <p key={v}>{v}</p>)}</Prose>
+      </Section>
+      <Section title="Historical Echoes"><Prose><p>{hist?.matching_method}</p></Prose></Section>
+      <Section title="Market Impact">
+        <Prose>
+          <p>{theme?.event_study_result?.method}</p>
+          <p>{theme?.factor_model_result?.method}</p>
+          <p>Cross-check: the downside-scenario factor estimate is compared with the median 20-day move after past episodes (which are mostly stress events). The methods “agree” when both point the same way, “disagree” when they point in opposite directions, and are “inconclusive” when either is close to zero. Agreement is weak evidence with so few episodes; disagreement is a warning that at least one method does not fit the current situation.</p>
+          <p>{markets?.notes.derived_only} {markets?.notes.units}</p>
+        </Prose>
+      </Section>
+      <Section title="Forecasts">
+        <Prose>
+          {fc && Object.entries(fc.tiers).map(([k, v]) => <p key={k}><strong className="text-sys-text">Tier {k}.</strong> {v}</p>)}
+          <p>{fc?.update_rule}</p>
+          <p>Scoring uses the Brier score (mean squared difference between probability and outcome) and log loss, on the last snapshot recorded before each forecast closed. Calibration groups forecasts into 10-point bands and compares the average forecast with how often the events happened.</p>
+        </Prose>
+      </Section>
+      <Section title="Known limitations">
+        <Prose>
+          <ul className="list-disc pl-5">
+            <li>Historical case write-ups are AI-assisted drafts whose citations have not yet been independently checked.</li>
+            <li>News coverage is limited to official central-bank and government feeds; commercial news is not collected.</li>
+            <li>The US recession model does not beat its base-rate baseline in backtests and is labelled experimental.</li>
+            <li>Market estimates use linear sensitivities from the last ten years; crises are non-linear.</li>
+            <li>Some source terms are still marked “to verify”; see <Link href="/sources" className="underline">Data sources</Link>.</li>
+            <li>The site is rebuilt on a schedule; between builds the data can be up to a day old. A banner appears if it is older than expected.</li>
           </ul>
-        </section>
-      </div>
+        </Prose>
+      </Section>
+      <Section title="France 2027 module">
+        <Prose><p>The original France political-risk module (polling model, scenarios, CAC 40 exposures and demo portfolio) keeps its own methods page: <Link href="/france/methodology" className="underline">France methodology</Link>.</p></Prose>
+      </Section>
     </div>
   )
 }

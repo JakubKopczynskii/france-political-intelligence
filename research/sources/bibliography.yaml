@@ -1,0 +1,43 @@
+# Bibliography for historical case studies and themes.
+# Every `citations:` entry in research/cases/*.yaml and research/themes/*.yaml must resolve here
+# (enforced by backend/tests/test_meridian_research.py).
+# kind: book | article | report | primary | dataset
+references:
+  - {id: harl-1996, kind: book, citation: "Harl, K. W. (1996). Coinage in the Roman Economy, 300 B.C. to A.D. 700. Johns Hopkins University Press."}
+  - {id: duncan-jones-1994, kind: book, citation: "Duncan-Jones, R. (1994). Money and Government in the Roman Empire. Cambridge University Press."}
+  - {id: corcoran-2000, kind: book, citation: "Corcoran, S. (2000). The Empire of the Tetrarchs: Imperial Pronouncements and Government AD 284–324 (rev. ed.). Oxford University Press."}
+  - {id: von-glahn-1996, kind: book, citation: "von Glahn, R. (1996). Fountain of Fortune: Money and Monetary Policy in China, 1000–1700. University of California Press."}
+  - {id: von-glahn-2016, kind: book, citation: "von Glahn, R. (2016). The Economic History of China: From Antiquity to the Nineteenth Century. Cambridge University Press."}
+  - {id: broadberry-2015, kind: book, citation: "Broadberry, S., Campbell, B. M. S., Klein, A., Overton, M. & van Leeuwen, B. (2015). British Economic Growth, 1270–1870. Cambridge University Press."}
+  - {id: boe-millennium, kind: dataset, citation: "Thomas, R. & Dimsdale, N. (2017). A Millennium of UK Data. Bank of England OBRA dataset.", url: "https://www.bankofengland.co.uk/statistics/research-datasets"}
+  - {id: clark-2007, kind: article, citation: "Clark, G. (2007). The long march of history: farm wages, population, and economic growth, England 1209–1869. Economic History Review, 60(1), 97–135."}
+  - {id: drelichman-voth-2014, kind: book, citation: "Drelichman, M. & Voth, H.-J. (2014). Lending to the Borrower from Hell: Debt, Taxes, and Default in the Age of Philip II. Princeton University Press."}
+  - {id: goldgar-2007, kind: book, citation: "Goldgar, A. (2007). Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age. University of Chicago Press."}
+  - {id: garber-1989, kind: article, citation: "Garber, P. M. (1989). Tulipmania. Journal of Political Economy, 97(3), 535–560."}
+  - {id: neal-1990, kind: book, citation: "Neal, L. (1990). The Rise of Financial Capitalism: International Capital Markets in the Age of Reason. Cambridge University Press."}
+  - {id: frehen-2013, kind: article, citation: "Frehen, R. G. P., Goetzmann, W. N. & Rouwenhorst, K. G. (2013). New evidence on the first financial bubble. Journal of Financial Economics, 108(3), 585–607."}
+  - {id: velde-2009, kind: article, citation: "Velde, F. R. (2009). Was John Law's System a bubble? The Mississippi Bubble revisited. In J. Atack & L. Neal (eds.), The Origins and Development of Financial Markets and Institutions. Cambridge University Press."}
+  - {id: sargent-velde-1995, kind: article, citation: "Sargent, T. J. & Velde, F. R. (1995). Macroeconomic features of the French Revolution. Journal of Political Economy, 103(3), 474–518."}
+  - {id: white-1995, kind: article, citation: "White, E. N. (1995). The French Revolution and the politics of government finance, 1770–1815. Journal of Economic History, 55(2), 227–255."}
+  - {id: bagehot-1873, kind: primary, citation: "Bagehot, W. (1873). Lombard Street: A Description of the Money Market. Henry S. King & Co."}
+  - {id: flandreau-ugolini-2014, kind: article, citation: "Flandreau, M. & Ugolini, S. (2014). The crisis of 1866. In N. Dimsdale & A. Hotson (eds.), British Financial Crises since 1825. Oxford University Press."}
+  - {id: friedman-schwartz-1963, kind: book, citation: "Friedman, M. & Schwartz, A. J. (1963). A Monetary History of the United States, 1867–1960. Princeton University Press."}
+  - {id: eichengreen-1992, kind: book, citation: "Eichengreen, B. (1992). Golden Fetters: The Gold Standard and the Great Depression, 1919–1939. Oxford University Press."}
+  - {id: bernanke-1983, kind: article, citation: "Bernanke, B. S. (1983). Nonmonetary effects of the financial crisis in the propagation of the Great Depression. American Economic Review, 73(3), 257–276."}
+  - {id: irwin-2011, kind: book, citation: "Irwin, D. A. (2011). Peddling Protectionism: Smoot-Hawley and the Great Depression. Princeton University Press."}
+  - {id: hamilton-1983, kind: article, citation: "Hamilton, J. D. (1983). Oil and the macroeconomy since World War II. Journal of Political Economy, 91(2), 228–248."}
+  - {id: burk-cairncross-1992, kind: book, citation: "Burk, K. & Cairncross, A. (1992). 'Goodbye, Great Britain': The 1976 IMF Crisis. Yale University Press."}
+  - {id: goodfriend-king-2005, kind: article, citation: "Goodfriend, M. & King, R. G. (2005). The incredible Volcker disinflation. Journal of Monetary Economics, 52(5), 981–1015."}
+  - {id: hoshi-kashyap-2004, kind: article, citation: "Hoshi, T. & Kashyap, A. K. (2004). Japan's financial crisis and economic stagnation. Journal of Economic Perspectives, 18(1), 3–26."}
+  - {id: koo-2009, kind: book, citation: "Koo, R. C. (2009). The Holy Grail of Macroeconomics: Lessons from Japan's Great Recession (rev. ed.). Wiley."}
+  - {id: radelet-sachs-1998, kind: article, citation: "Radelet, S. & Sachs, J. (1998). The East Asian financial crisis: diagnosis, remedies, prospects. Brookings Papers on Economic Activity, 1998(1), 1–90."}
+  - {id: imf-ieo-2003, kind: report, citation: "IMF Independent Evaluation Office (2003). The IMF and Recent Capital Account Crises: Indonesia, Korea, Brazil. International Monetary Fund."}
+  - {id: fcic-2011, kind: report, citation: "Financial Crisis Inquiry Commission (2011). The Financial Crisis Inquiry Report. US Government Printing Office."}
+  - {id: lane-2012, kind: article, citation: "Lane, P. R. (2012). The European sovereign debt crisis. Journal of Economic Perspectives, 26(3), 49–68."}
+  - {id: pinter-2023, kind: report, citation: "Pinter, G. (2023). An anatomy of the 2022 gilt market crisis. Bank of England Staff Working Paper No. 1019."}
+  - {id: boe-fsr-2022-12, kind: report, citation: "Bank of England (2022). Financial Stability Report, December 2022."}
+  - {id: imf-weo-2020-10, kind: report, citation: "International Monetary Fund (2020). World Economic Outlook, October 2020: A Long and Difficult Ascent."}
+  - {id: reinhart-rogoff-2009, kind: book, citation: "Reinhart, C. M. & Rogoff, K. S. (2009). This Time Is Different: Eight Centuries of Financial Folly. Princeton University Press."}
+  - {id: kindleberger-aliber-2005, kind: book, citation: "Kindleberger, C. P. & Aliber, R. Z. (2005). Manias, Panics, and Crashes: A History of Financial Crises (5th ed.). Wiley."}
+  - {id: estrella-mishkin-1998, kind: article, citation: "Estrella, A. & Mishkin, F. S. (1998). Predicting U.S. recessions: financial variables as leading indicators. Review of Economics and Statistics, 80(1), 45–61."}
+  - {id: nber-cycles, kind: dataset, citation: "National Bureau of Economic Research. US Business Cycle Expansions and Contractions.", url: "https://www.nber.org/research/business-cycle-dating"}

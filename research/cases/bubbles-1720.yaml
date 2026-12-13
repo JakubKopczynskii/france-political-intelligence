@@ -1,0 +1,120 @@
+slug: bubbles-1720
+title: The Mississippi and South Sea bubbles of 1719–20
+period:
+  start: {year: 1719, precision: year}
+  end: {year: 1720, precision: year}
+  display: "1719–1720"
+era: early_modern
+regions: [France, Great Britain, Dutch Republic]
+affected_economies: [France, Great Britain, Dutch Republic]
+mechanisms:
+  - {id: asset_speculation, role: primary}
+  - {id: credit_bubble, role: primary}
+  - {id: debt_overhang, role: primary}
+  - {id: fiscal_dominance, role: secondary}
+  - {id: money_supply_expansion, role: secondary}
+  - {id: institutional_credibility, role: secondary}
+attributes:
+  monetary_regime: convertible_paper
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: domestic
+  financial_depth: medium
+summary: >-
+  France and Britain both tried to shrink heavy war debts by swapping government bonds for shares in trading
+  companies, whose prices were then pushed up. In France, John Law's bank printed notes to support the share
+  price. Both schemes collapsed in 1720. The episode shows how attempts to engineer a way out of public debt
+  through asset prices and money creation can end in a crash and a long loss of trust in financial innovation.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      Both states emerged from the War of the Spanish Succession (ended 1713–14) with large debts at high
+      interest.
+    evidence: high
+    citations: [neal-1990, velde-2009]
+  initial_conditions:
+    text: >-
+      John Law founded the Banque Générale (1716), which became the Banque Royale (1718), and took control of
+      the Mississippi Company (Compagnie d'Occident, later des Indes). In Britain, the South Sea Company
+      proposed to take over most of the national debt in 1720.
+    evidence: high
+    citations: [velde-2009, neal-1990]
+  causes:
+    text: >-
+      Debt-for-equity conversions: bondholders exchanged government debt for company shares, and companies
+      gained from a lower interest rate on the debt if share prices stayed high.
+    evidence: high
+    citations: [neal-1990, velde-2009]
+  triggers:
+    text: >-
+      In France, Law's note issue fuelled share purchases until conversion into specie was restricted in early
+      1720. In Britain, the share price peaked in summer 1720 and collapsed by the autumn.
+    evidence: high
+    citations: [velde-2009, neal-1990]
+  responses:
+    text: >-
+      France tried decrees to fix share and note prices and later liquidated the System (the "visa" of
+      1721). Britain passed the Bubble Act (June 1720), then restructured the South Sea Company's debt
+      holdings.
+    evidence: high
+    citations: [velde-2009, neal-1990]
+  monetary_fiscal:
+    text: >-
+      Law's System combined a central bank, a monopoly trading company and the management of public debt and
+      taxes, with note issue expanding rapidly.
+    evidence: high
+    citations: [velde-2009]
+  market_consequences:
+    text: >-
+      Share prices of both companies rose roughly tenfold before collapsing. Frehen, Goetzmann and
+      Rouwenhorst show the boom spread to insurance and other companies in London and Amsterdam.
+    evidence: high
+    citations: [frehen-2013, neal-1990]
+  social_effects:
+    text: >-
+      Wealth was redistributed; political scandal followed in Britain; in France, distrust of paper money and
+      banks persisted for decades.
+    evidence: medium
+    citations: [neal-1990, velde-2009]
+  winners_losers:
+    text: >-
+      Early sellers gained; late buyers lost. Government debt burdens were reduced in both countries, partly
+      at the expense of former bondholders.
+    evidence: medium
+    citations: [neal-1990, velde-2009]
+  short_term_outcome:
+    text: Collapse in late 1720 in both countries.
+    evidence: high
+    citations: [neal-1990]
+  long_term_outcome:
+    text: >-
+      Britain's public credit recovered and London's markets kept developing. France did not establish a
+      national central bank until 1800.
+    evidence: high
+    citations: [neal-1990, velde-2009]
+  spillovers:
+    text: Linked speculation in Amsterdam and other European markets.
+    evidence: high
+    citations: [frehen-2013]
+  subsequent_decades:
+    text: >-
+      The Bubble Act restricted the formation of joint-stock companies in Britain until 1825.
+    evidence: high
+    citations: [neal-1990]
+  lessons:
+    text: >-
+      Using asset prices and money creation to manage a public debt can work briefly but creates fragility;
+      loss of trust in financial institutions can last generations.
+    evidence: medium
+    citations: [velde-2009, neal-1990]
+  limitations:
+    text: >-
+      Velde argues the Mississippi episode was more a policy failure than a pure bubble; interpretations of
+      fundamental value differ.
+    evidence: high
+    citations: [velde-2009]
+key_facts:
+  - {label: "Bubble Act", value: "June 1720", citation: neal-1990}
+  - {label: "Peak-to-trough share-price move", value: "roughly tenfold rise then collapse in both companies", citation: frehen-2013}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

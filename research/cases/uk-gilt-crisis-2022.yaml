@@ -1,0 +1,106 @@
+slug: uk-gilt-crisis-2022
+title: The UK gilt and LDI crisis of September–October 2022
+period:
+  start: {year: 2022, month: 9, day: 23, precision: day}
+  end: {year: 2022, month: 10, day: 20, precision: day}
+  display: "23 September – 20 October 2022"
+era: contemporary
+regions: [United Kingdom]
+affected_economies: [United Kingdom]
+mechanisms:
+  - {id: bond_market_revolt, role: primary}
+  - {id: leverage_unwind, role: primary}
+  - {id: institutional_credibility, role: primary}
+  - {id: lender_of_last_resort, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+summary: >-
+  A UK fiscal statement on 23 September 2022 announced large unfunded tax cuts without an independent
+  forecast. Gilt yields jumped, and pension funds using leveraged "liability-driven investment" strategies
+  faced collateral calls that forced them to sell gilts, pushing yields higher still. The Bank of England
+  stepped in with temporary purchases of long-dated gilts. The chancellor was replaced and the Prime
+  Minister resigned within weeks. It shows how a credibility shock and hidden leverage can combine even in a
+  country that borrows in its own currency.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      Inflation was high and the Bank of England was raising rates; global yields were rising.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  initial_conditions:
+    text: >-
+      Defined-benefit pension schemes held large leveraged positions in long-dated gilts through LDI funds.
+    evidence: high
+    citations: [pinter-2023, boe-fsr-2022-12]
+  causes:
+    text: >-
+      A fiscal package seen as lacking credibility, combined with leverage that turned price falls into
+      forced selling.
+    evidence: high
+    citations: [pinter-2023]
+  triggers:
+    text: The "Growth Plan" fiscal statement of 23 September 2022.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  responses:
+    text: >-
+      On 28 September the Bank announced temporary purchases of long-dated gilts on financial-stability
+      grounds, ending on 14 October. Most of the tax measures were reversed in October.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  monetary_fiscal:
+    text: >-
+      The Bank framed its purchases as a temporary financial-stability operation, distinct from monetary
+      policy, and continued raising Bank Rate.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  market_consequences:
+    text: >-
+      Long-dated gilt yields rose by more than a percentage point within days; sterling fell sharply before
+      recovering.
+    evidence: high
+    citations: [pinter-2023]
+  social_effects:
+    text: Mortgage products were withdrawn and fixed mortgage rates rose sharply.
+    evidence: medium
+    citations: [boe-fsr-2022-12]
+  winners_losers:
+    text: Leveraged LDI users faced losses and collateral strain; new buyers of gilts later earned higher yields.
+    evidence: medium
+    citations: [pinter-2023]
+  short_term_outcome:
+    text: Yields fell back after the intervention and fiscal reversal; the Prime Minister resigned on 20 October.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  long_term_outcome:
+    text: Regulators set minimum resilience standards for LDI funds.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  spillovers:
+    text: Limited direct spillover abroad; closely watched as a warning for other leveraged bond markets.
+    evidence: medium
+    citations: [boe-fsr-2022-12]
+  subsequent_decades:
+    text: Too recent for a long-run assessment.
+    evidence: high
+    citations: [boe-fsr-2022-12]
+  lessons:
+    text: >-
+      Monetary sovereignty does not protect against a sharp rise in yields when fiscal credibility is lost;
+      leverage in non-banks can amplify moves; central banks can contain dysfunction with targeted, temporary
+      operations.
+    evidence: high
+    citations: [pinter-2023, boe-fsr-2022-12]
+  limitations:
+    text: The episode was short; fiscal reversal and intervention came quickly, so it does not show what slower responses would bring.
+    evidence: high
+    citations: [pinter-2023]
+key_facts:
+  - {label: "Fiscal statement", value: "23 September 2022", citation: boe-fsr-2022-12}
+  - {label: "Bank of England temporary gilt purchases", value: "28 September – 14 October 2022", citation: boe-fsr-2022-12}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

@@ -1,0 +1,118 @@
+slug: song-yuan-paper-money
+title: China's early paper money, from Song experiment to Yuan inflation
+period:
+  start: {year: 1024, precision: year}
+  end: {year: 1368, precision: year}
+  display: "1024–1368 CE (state paper money in Sichuan from 1024; Yuan collapse in the 1350s)"
+era: medieval
+regions: [China]
+affected_economies: [Northern Song, Southern Song, Jin, Yuan China]
+mechanisms:
+  - {id: money_supply_expansion, role: primary}
+  - {id: fiscal_dominance, role: primary}
+  - {id: war_finance, role: primary}
+  - {id: high_inflation, role: primary}
+  - {id: monetary_reform, role: secondary}
+  - {id: institutional_credibility, role: secondary}
+attributes:
+  monetary_regime: inconvertible_paper
+  monetary_sovereignty: full
+  debt_currency: minimal
+  creditor_base: domestic
+  financial_depth: low
+summary: >-
+  China was the first state to issue paper money at scale. It worked while issuance was limited and notes
+  could be redeemed or used to pay taxes. Under the pressure of war, successive dynasties printed far more
+  notes than the economy needed and their value collapsed. It is the earliest well-documented case of a
+  modern-style fiat money inflation, more than 900 years before today's paper currencies.
+evidence_overall: medium
+sections:
+  context:
+    text: >-
+      Merchants in Sichuan, where heavy iron coins were impractical, used private deposit receipts (jiaozi).
+      In 1023–24 the Song state took over their issue.
+    evidence: high
+    citations: [von-glahn-1996, von-glahn-2016]
+  initial_conditions:
+    text: >-
+      Notes were initially issued in limited, time-bound series and backed by coin reserves, and the state
+      accepted them in tax payments.
+    evidence: medium
+    citations: [von-glahn-1996]
+  causes:
+    text: >-
+      Military spending against the Jurchen Jin and later the Mongols pushed the Southern Song, and later the
+      Yuan, to cover deficits by issuing notes.
+    evidence: high
+    citations: [von-glahn-1996]
+  triggers:
+    text: >-
+      Wars in the early 13th century in the Southern Song, and rebellion and flood relief in the 1350s under
+      the Yuan, led to sharp increases in issuance.
+    evidence: medium
+    citations: [von-glahn-1996, von-glahn-2016]
+  responses:
+    text: >-
+      Dynasties repeatedly introduced new note series at fixed exchange ratios to old ones, restricted the use
+      of metal, and tried to make notes compulsory. The Yuan made paper the main legal money from 1260.
+    evidence: medium
+    citations: [von-glahn-1996]
+  monetary_fiscal:
+    text: >-
+      Notes became inconvertible and were issued to finance deficits. Successive series were exchanged at
+      steep discounts, formalising depreciation.
+    evidence: medium
+    citations: [von-glahn-1996]
+  market_consequences:
+    text: >-
+      Notes traded at large and growing discounts to metal. Precise price series do not exist for most of the
+      period.
+    evidence: low
+    citations: [von-glahn-1996]
+  social_effects:
+    text: >-
+      By the 1350s Yuan notes had lost most of their value, and people reverted to silver, copper and barter.
+    evidence: medium
+    citations: [von-glahn-1996]
+  winners_losers:
+    text: >-
+      The state gained resources at the expense of note holders. Holders of silver and land were protected.
+    evidence: low
+    citations: [von-glahn-1996]
+  short_term_outcome:
+    text: >-
+      Each new series restored some confidence briefly before over-issue resumed.
+    evidence: medium
+    citations: [von-glahn-1996]
+  long_term_outcome:
+    text: >-
+      The early Ming re-issued paper money, which also depreciated. By the mid-15th century, uncoined silver
+      had become the main money of the Chinese economy, drawing in silver from Japan and the Americas.
+    evidence: high
+    citations: [von-glahn-1996, von-glahn-2016]
+  spillovers:
+    text: >-
+      China's later demand for silver shaped world bullion flows in the 16th and 17th centuries.
+    evidence: high
+    citations: [von-glahn-1996]
+  subsequent_decades:
+    text: >-
+      Chinese governments did not issue paper money on a large scale again for centuries.
+    evidence: medium
+    citations: [von-glahn-2016]
+  lessons:
+    text: >-
+      Fiat money can work for long periods when issue is limited and taxes support demand for it. Credibility
+      erodes when issuance is driven by fiscal need, and loss of trust can be long-lasting.
+    evidence: medium
+    citations: [von-glahn-1996]
+  limitations:
+    text: >-
+      Quantities of notes issued are known only for some years; price data are sparse. Political collapse,
+      war and natural disasters make the money's specific contribution hard to isolate.
+    evidence: high
+    citations: [von-glahn-1996]
+key_facts:
+  - {label: "State issue of jiaozi notes begins", value: "1023–1024 CE, Sichuan", citation: von-glahn-1996}
+  - {label: "Paper made the principal legal money under the Yuan", value: "from 1260", citation: von-glahn-1996}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

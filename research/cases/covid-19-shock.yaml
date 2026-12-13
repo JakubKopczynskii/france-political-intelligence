@@ -1,0 +1,91 @@
+slug: covid-19-shock
+title: The COVID-19 economic shock, 2020–2021
+period:
+  start: {year: 2020, month: 2, precision: month}
+  end: {year: 2021, precision: year}
+  display: "February 2020 – 2021"
+era: contemporary
+regions: [worldwide]
+affected_economies: [Global]
+mechanisms:
+  - {id: pandemic_shock, role: primary}
+  - {id: trade_disruption, role: secondary}
+  - {id: lender_of_last_resort, role: secondary}
+  - {id: money_supply_expansion, role: secondary}
+  - {id: high_inflation, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+summary: >-
+  Lockdowns caused the sharpest fall in output in modern times, followed by a rapid rebound. Governments and
+  central banks responded on a huge scale with wage support, loans and bond purchases. Supply bottlenecks and
+  strong demand then contributed to the 2021–23 inflation surge. Compared with the Black Death, the shock
+  was to activity, not to the size of the workforce, and policy prevented a financial collapse.
+evidence_overall: medium
+sections:
+  context:
+    text: Low interest rates and high debt levels before the pandemic.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  initial_conditions:
+    text: Global supply chains were highly integrated and lean.
+    evidence: medium
+    citations: [imf-weo-2020-10]
+  causes:
+    text: The spread of SARS-CoV-2 and public-health restrictions.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  triggers:
+    text: Lockdowns from February–March 2020 and a market panic in March 2020.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  responses:
+    text: Rate cuts, emergency lending and asset purchases; job-retention schemes and large fiscal support.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  monetary_fiscal:
+    text: Public debt rose sharply; central-bank balance sheets expanded.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  market_consequences:
+    text: A rapid equity sell-off in March 2020, followed by a fast recovery after policy support.
+    evidence: medium
+    citations: [imf-weo-2020-10]
+  social_effects:
+    text: Uneven effects across sectors and workers; contact-intensive sectors hit hardest.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  winners_losers:
+    text: Digital and goods sectors gained relative to travel and hospitality.
+    evidence: medium
+    citations: [imf-weo-2020-10]
+  short_term_outcome:
+    text: The US recession lasted two months (February–April 2020, NBER).
+    evidence: high
+    citations: [nber-cycles]
+  long_term_outcome:
+    text: An inflation surge in 2021–23 and the fastest rate-hiking cycle in decades.
+    evidence: medium
+    citations: [imf-weo-2020-10]
+  spillovers:
+    text: Supply-chain disruption spread globally.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  subsequent_decades:
+    text: Too recent for a long-run assessment.
+    evidence: high
+    citations: [imf-weo-2020-10]
+  lessons:
+    text: Large, fast policy support can prevent a financial crisis, but supply constraints can turn demand support into inflation.
+    evidence: medium
+    citations: [imf-weo-2020-10]
+  limitations:
+    text: The inflation that followed also had other causes, including the 2022 energy shock.
+    evidence: high
+    citations: [imf-weo-2020-10]
+key_facts:
+  - {label: "US recession (NBER)", value: "February – April 2020", citation: nber-cycles}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

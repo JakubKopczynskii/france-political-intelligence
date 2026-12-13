@@ -21,6 +21,9 @@ backend/.env
 
 # Database / local data
 data/
+# ...except published, derived public datasets and research content
+!frontend/public/data/
+!research/data/
 *.db
 *.sqlite
 *.sqlite3

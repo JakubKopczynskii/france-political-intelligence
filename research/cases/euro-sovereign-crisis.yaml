@@ -1,0 +1,107 @@
+slug: euro-sovereign-crisis
+title: The euro-area sovereign debt crisis, 2010–2012
+period:
+  start: {year: 2009, month: 10, precision: month}
+  end: {year: 2012, month: 9, precision: month}
+  display: "October 2009 – September 2012"
+era: contemporary
+regions: [Euro area]
+affected_economies: [Greece, Ireland, Portugal, Spain, Italy, Cyprus, the wider euro area]
+mechanisms:
+  - {id: bond_market_revolt, role: primary}
+  - {id: debt_overhang, role: primary}
+  - {id: sovereign_default, role: primary}
+  - {id: austerity_shock, role: primary}
+  - {id: external_bailout, role: secondary}
+  - {id: lender_of_last_resort, role: secondary}
+  - {id: banking_panic, role: secondary}
+  - {id: institutional_credibility, role: secondary}
+attributes:
+  monetary_regime: currency_union
+  monetary_sovereignty: none
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+summary: >-
+  After Greece revealed a much larger deficit than reported, investors began to doubt the debts of several
+  euro countries. Because these countries could not print the currency their debt was in, fears of default
+  became self-reinforcing, and bank and government troubles fed on each other. Rescue loans came with harsh
+  austerity, and Greece restructured its private debt in 2012. Calm returned only after the ECB promised in
+  2012 to do "whatever it takes" to preserve the euro. Today it is the key case for sovereign stress
+  without a national central bank.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      Capital flowed from the euro-area core to the periphery in the 2000s; yields converged despite different
+      fiscal positions.
+    evidence: high
+    citations: [lane-2012]
+  initial_conditions:
+    text: High public debt in Greece and Italy; private credit and property booms in Ireland and Spain.
+    evidence: high
+    citations: [lane-2012]
+  causes:
+    text: >-
+      A currency union without a fiscal union or a lender of last resort for sovereigns, and a loop between
+      bank and sovereign balance sheets.
+    evidence: high
+    citations: [lane-2012]
+  triggers:
+    text: Greece's revised deficit figures in October 2009.
+    evidence: high
+    citations: [lane-2012]
+  responses:
+    text: >-
+      EU–IMF programmes for Greece (May 2010), Ireland, Portugal and later Cyprus; the EFSF and ESM rescue funds;
+      the 2012 Greek private-sector debt restructuring; ECB long-term lending; Draghi's "whatever it takes"
+      (26 July 2012) and the OMT programme (September 2012).
+    evidence: high
+    citations: [lane-2012]
+  monetary_fiscal:
+    text: Programme countries undertook large fiscal consolidations during recessions.
+    evidence: high
+    citations: [lane-2012]
+  market_consequences:
+    text: Peripheral bond spreads over Germany widened to record levels before falling after mid-2012.
+    evidence: high
+    citations: [lane-2012]
+  social_effects:
+    text: Unemployment rose to very high levels in Greece and Spain, especially among young people.
+    evidence: high
+    citations: [lane-2012]
+  winners_losers:
+    text: Holders of core-country bonds gained; private holders of Greek debt took large losses in 2012.
+    evidence: high
+    citations: [lane-2012]
+  short_term_outcome:
+    text: A euro-area double-dip recession in 2011–13.
+    evidence: high
+    citations: [lane-2012]
+  long_term_outcome:
+    text: Banking union, the ESM and the ECB's expanded toolkit; slow recovery in the periphery.
+    evidence: high
+    citations: [lane-2012]
+  spillovers:
+    text: Euro-area weakness weighed on UK and global growth.
+    evidence: medium
+    citations: [lane-2012]
+  subsequent_decades:
+    text: The ECB's later Transmission Protection Instrument (2022) builds on this experience.
+    evidence: medium
+    citations: [lane-2012]
+  lessons:
+    text: >-
+      Countries that borrow in a currency they cannot issue are exposed to self-fulfilling runs; a credible
+      backstop can end them.
+    evidence: high
+    citations: [lane-2012]
+  limitations:
+    text: >-
+      Institutional backstops now exist that did not in 2010; the UK and US borrow in their own currencies.
+    evidence: high
+    citations: [lane-2012]
+key_facts:
+  - {label: "First Greek programme", value: "May 2010", citation: lane-2012}
+  - {label: "\"Whatever it takes\" speech", value: "26 July 2012", citation: lane-2012}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

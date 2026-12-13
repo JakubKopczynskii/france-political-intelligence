@@ -1,0 +1,112 @@
+slug: oil-shocks-stagflation
+title: The 1970s oil shocks, stagflation and the 1976 UK IMF loan
+period:
+  start: {year: 1973, month: 10, precision: month}
+  end: {year: 1982, precision: year}
+  display: "October 1973 – 1982"
+era: postwar
+regions: [United States, United Kingdom, Western Europe, Japan]
+affected_economies: [Oil-importing advanced economies, OPEC members]
+mechanisms:
+  - {id: energy_supply_shock, role: primary}
+  - {id: high_inflation, role: primary}
+  - {id: monetary_tightening_shock, role: primary}
+  - {id: conflict_escalation, role: secondary}
+  - {id: external_bailout, role: secondary}
+  - {id: institutional_credibility, role: secondary}
+  - {id: price_controls, role: secondary}
+attributes:
+  monetary_regime: managed_float
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: domestic
+  financial_depth: high
+summary: >-
+  The Arab oil embargo of 1973 quadrupled oil prices, and the 1979 Iranian revolution doubled them again.
+  Already-high inflation surged and economies slowed at the same time ("stagflation"). Britain needed an IMF
+  loan in 1976. Inflation was finally broken by very high interest rates under Paul Volcker in the US from
+  1979, at the cost of deep recessions. The episode is the reference point for energy-driven inflation and
+  for the cost of losing central-bank credibility.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      The Bretton Woods fixed-rate system broke down in 1971–73; inflation was already rising in many
+      economies.
+    evidence: high
+    citations: [hamilton-1983, goodfriend-king-2005]
+  initial_conditions:
+    text: Advanced economies were heavily dependent on imported oil; wage indexation was common.
+    evidence: high
+    citations: [hamilton-1983]
+  causes:
+    text: >-
+      Supply disruptions from Middle East conflict and OPEC policy, combined with accommodative monetary
+      policy.
+    evidence: high
+    citations: [hamilton-1983, goodfriend-king-2005]
+  triggers:
+    text: The October 1973 Arab–Israeli war and embargo; the 1979 Iranian revolution.
+    evidence: high
+    citations: [hamilton-1983]
+  responses:
+    text: >-
+      Price and incomes policies in the US and UK; Britain's 1976 IMF programme with spending cuts; from
+      October 1979 the Federal Reserve under Volcker targeted money growth and let interest rates rise sharply.
+    evidence: high
+    citations: [burk-cairncross-1992, goodfriend-king-2005]
+  monetary_fiscal:
+    text: >-
+      Real interest rates were negative for much of the 1970s; the Volcker disinflation raised them steeply.
+    evidence: high
+    citations: [goodfriend-king-2005]
+  market_consequences:
+    text: >-
+      Equities and long-dated bonds suffered large real losses; sterling came under severe pressure in 1976.
+    evidence: medium
+    citations: [burk-cairncross-1992]
+  social_effects:
+    text: Unemployment and industrial conflict rose in several countries.
+    evidence: medium
+    citations: [burk-cairncross-1992]
+  winners_losers:
+    text: Oil exporters gained; oil importers, savers and fixed-income holders lost.
+    evidence: high
+    citations: [hamilton-1983]
+  short_term_outcome:
+    text: Recessions in 1974–75 and 1980–82 in the US and UK.
+    evidence: high
+    citations: [hamilton-1983]
+  long_term_outcome:
+    text: >-
+      Central banks gained independence and inflation-targeting mandates over the following decades; energy
+      efficiency and non-OPEC supply increased.
+    evidence: high
+    citations: [goodfriend-king-2005]
+  spillovers:
+    text: >-
+      Petrodollar recycling fed bank lending to developing countries, contributing to the Latin American debt
+      crisis of 1982.
+    evidence: high
+    citations: [reinhart-rogoff-2009]
+  subsequent_decades:
+    text: The "Great Moderation" of lower inflation volatility from the mid-1980s.
+    evidence: medium
+    citations: [goodfriend-king-2005]
+  lessons:
+    text: >-
+      Energy shocks become persistent inflation when policy accommodates them and expectations drift;
+      restoring credibility is costly.
+    evidence: high
+    citations: [goodfriend-king-2005, hamilton-1983]
+  limitations:
+    text: >-
+      Economies today use less oil per unit of GDP, wage indexation is rarer and central banks have explicit
+      inflation targets.
+    evidence: high
+    citations: [hamilton-1983]
+key_facts:
+  - {label: "Oil price rise after 1973 embargo", value: "roughly fourfold", citation: hamilton-1983}
+  - {label: "UK IMF agreement", value: "1976", citation: burk-cairncross-1992}
+  - {label: "Volcker policy shift", value: "October 1979", citation: goodfriend-king-2005}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

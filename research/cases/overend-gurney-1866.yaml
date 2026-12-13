@@ -1,0 +1,100 @@
+slug: overend-gurney-1866
+title: The Overend, Gurney crisis of 1866 and the lender of last resort
+period:
+  start: {year: 1866, month: 5, day: 10, precision: day}
+  end: {year: 1866, month: 6, precision: month}
+  display: "May 1866"
+era: industrial
+regions: [United Kingdom]
+affected_economies: [United Kingdom, London money market]
+mechanisms:
+  - {id: banking_panic, role: primary}
+  - {id: lender_of_last_resort, role: primary}
+  - {id: credit_bubble, role: secondary}
+  - {id: institutional_credibility, role: secondary}
+attributes:
+  monetary_regime: gold_standard
+  monetary_sovereignty: constrained
+  debt_currency: domestic
+  creditor_base: domestic
+  financial_depth: high
+summary: >-
+  The failure of Overend, Gurney & Co., London's largest discount house, set off a panic. The Bank of England
+  lent heavily against good collateral, with the government suspending the legal limit on its note issue.
+  The episode shaped Walter Bagehot's famous rule for central banks in a panic: lend freely, at a high rate,
+  against good collateral. That doctrine still guides central banks today.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      London was the centre of world finance under the gold standard. Discount houses intermediated between
+      banks and the bill market.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+  initial_conditions:
+    text: >-
+      Overend, Gurney had converted to a limited company in 1865 while holding large losses on risky loans.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+  causes:
+    text: Accumulated bad lending, concealed at the public flotation, and dependence on short-term funding.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+  triggers:
+    text: The firm suspended payment on 10 May 1866, setting off a run across the London money market.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+  responses:
+    text: >-
+      The Bank of England raised Bank Rate to 10% and lent heavily; the government authorised suspension of the
+      Bank Charter Act's limits on note issue.
+    evidence: high
+    citations: [flandreau-ugolini-2014, bagehot-1873]
+  monetary_fiscal:
+    text: The gold standard constrained the Bank, which defended convertibility with a high Bank Rate.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+  market_consequences:
+    text: Several banks failed; the panic subsided within weeks without a collapse of the wider system.
+    evidence: medium
+    citations: [flandreau-ugolini-2014]
+  social_effects:
+    text: Business failures and tighter credit in 1866–67.
+    evidence: low
+    citations: [flandreau-ugolini-2014]
+  winners_losers:
+    text: Shareholders of Overend, Gurney lost; institutions with good collateral were protected by the Bank.
+    evidence: medium
+    citations: [flandreau-ugolini-2014]
+  short_term_outcome:
+    text: The panic was contained.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+  long_term_outcome:
+    text: >-
+      Flandreau and Ugolini argue 1866 marks the Bank's adoption of a modern lender-of-last-resort role,
+      distinguishing illiquid from insolvent firms.
+    evidence: medium
+    citations: [flandreau-ugolini-2014]
+  spillovers:
+    text: Sterling's credibility held; foreign funds were drawn in by the high Bank Rate.
+    evidence: medium
+    citations: [flandreau-ugolini-2014]
+  subsequent_decades:
+    text: Bagehot's Lombard Street (1873) codified the approach; Britain avoided a major panic until 1914.
+    evidence: high
+    citations: [bagehot-1873]
+  lessons:
+    text: >-
+      A credible central bank that lends freely against good collateral can stop a panic without bailing out
+      insolvent firms.
+    evidence: high
+    citations: [bagehot-1873, flandreau-ugolini-2014]
+  limitations:
+    text: A gold-standard, pre-deposit-insurance system differs substantially from modern banking.
+    evidence: high
+    citations: [flandreau-ugolini-2014]
+key_facts:
+  - {label: "Suspension of Overend, Gurney", value: "10 May 1866", citation: flandreau-ugolini-2014}
+  - {label: "Bank Rate during the panic", value: "10%", citation: flandreau-ugolini-2014}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

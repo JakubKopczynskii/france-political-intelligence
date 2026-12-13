@@ -46,6 +46,7 @@ async def lifespan(app: FastAPI):
             print("Seeding demo data...")
             seed_demo_data(db)
         jobs.restore_priors(db)
+        jobs.retire_dead_feeds(db)
         changed = jobs.sync_companies(db)
         if changed:
             print(f"[startup] Synced {changed} companies with cac40.py")

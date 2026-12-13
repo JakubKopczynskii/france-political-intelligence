@@ -1,0 +1,128 @@
+slug: roman-third-century-debasement
+title: Debasement of the Roman silver coinage and Diocletian's Price Edict
+period:
+  start: {year: 215, precision: year}
+  end: {year: 301, precision: year}
+  display: "c. 215–301 CE (most acute c. 250–274 CE)"
+era: antiquity
+regions: [Roman Empire]
+affected_economies: [Roman Empire, its Mediterranean and frontier provinces]
+mechanisms:
+  - {id: currency_debasement, role: primary}
+  - {id: war_finance, role: primary}
+  - {id: high_inflation, role: secondary}
+  - {id: price_controls, role: secondary}
+  - {id: monetary_reform, role: secondary}
+  - {id: institutional_credibility, role: secondary}
+attributes:
+  monetary_regime: commodity_money
+  monetary_sovereignty: full
+  debt_currency: minimal
+  creditor_base: domestic
+  financial_depth: low
+summary: >-
+  Under constant military pressure, Roman emperors paid soldiers with coins containing less and less silver.
+  By the 260s–270s the main "silver" coin was mostly bronze. Prices rose sharply over the following decades,
+  and in 301 CE Diocletian tried to cap prices by law. The cap failed. The lesson for today: when a state
+  finances itself by eroding the value of its money, the public eventually notices, and legal price limits
+  do not restore trust.
+evidence_overall: medium
+sections:
+  context:
+    text: >-
+      The third century CE saw frequent civil wars, short reigns and pressure on several frontiers at once.
+      The army was the state's largest expense and soldiers were paid in coin.
+    evidence: high
+    citations: [harl-1996, duncan-jones-1994]
+  initial_conditions:
+    text: >-
+      Roman money was commodity coinage: gold aurei, silver denarii and later the antoninianus (introduced
+      under Caracalla, c. 215), plus bronze. The state had no market for long-term public debt, so spending
+      had to be met from taxes, confiscation or the mint.
+    evidence: high
+    citations: [harl-1996]
+  causes:
+    text: >-
+      Military spending rose while revenue fell with territorial losses and disruption. Reducing the silver
+      content of coins let the mint produce more nominal coins from the same bullion.
+    evidence: medium
+    citations: [harl-1996, duncan-jones-1994]
+  triggers:
+    text: >-
+      The crisis decades after 235 CE, and especially the 260s (the capture of Emperor Valerian and the
+      breakaway Gallic and Palmyrene states), coincided with the steepest fall in silver content.
+    evidence: medium
+    citations: [harl-1996]
+  responses:
+    text: >-
+      Aurelian's reform (c. 274) restruck coinage with a marked silver standard. Diocletian reformed the
+      coinage again in the 290s, raised nominal values by edict in 301 and issued the Edict on Maximum Prices
+      the same year, setting maximum prices for over a thousand goods and wages, with severe penalties.
+    evidence: high
+    citations: [corcoran-2000, harl-1996]
+  monetary_fiscal:
+    text: >-
+      Metallurgical analyses summarised by Harl show the antoninianus falling from roughly half silver at its
+      introduction to only a few per cent by around 270. Exact percentages vary by mint, emperor and study.
+    evidence: medium
+    citations: [harl-1996]
+  market_consequences:
+    text: >-
+      There were no financial markets in the modern sense. Evidence from Egyptian papyri points to large
+      price increases for staples in the late third century, with the steepest rise after Aurelian's reform.
+      Precise price indices for the empire as a whole do not exist.
+    evidence: low
+    citations: [duncan-jones-1994, harl-1996]
+  social_effects:
+    text: >-
+      The state shifted towards collecting taxes in kind (the annona) and paying soldiers partly in
+      supplies, reducing reliance on debased money.
+    evidence: medium
+    citations: [duncan-jones-1994]
+  winners_losers:
+    text: >-
+      Holders of older, higher-silver coins and of gold gained relative to those paid in the debased coin.
+      Soldiers and officials on fixed coin pay lost unless compensated with supplies and donatives.
+    evidence: low
+    citations: [harl-1996]
+  short_term_outcome:
+    text: >-
+      The Price Edict was widely ignored or evaded. Contemporary hostile testimony (Lactantius) claims goods
+      vanished from markets; it was not enforced for long.
+    evidence: medium
+    citations: [corcoran-2000]
+  long_term_outcome:
+    text: >-
+      Constantine's gold solidus (from c. 309) became a stable gold coin for centuries, while low-value coinage
+      continued to lose value. The fiscal system relied heavily on taxation in kind.
+    evidence: high
+    citations: [harl-1996]
+  spillovers:
+    text: >-
+      Trade across the empire continued but with greater use of gold for large transactions and of in-kind
+      payments by the state.
+    evidence: low
+    citations: [harl-1996]
+  subsequent_decades:
+    text: >-
+      The fourth-century empire stabilised under a reorganised tax and monetary system built around gold.
+    evidence: medium
+    citations: [harl-1996]
+  lessons:
+    text: >-
+      Financing the state by eroding money works only until users adjust. Price controls treat the symptom
+      and tend to produce evasion and shortages. Durable stabilisation came from a credible new unit backed
+      by a reformed fiscal system.
+    evidence: medium
+    citations: [harl-1996, corcoran-2000]
+  limitations:
+    text: >-
+      Ancient data are fragmentary. There is no empire-wide price index, output series or reliable estimate
+      of money supply, and the causes of price rises are debated. This case informs mechanisms, not magnitudes.
+    evidence: high
+    citations: [duncan-jones-1994]
+key_facts:
+  - {label: "Antoninianus introduced", value: "c. 215 CE (Caracalla)", citation: harl-1996}
+  - {label: "Silver content of the antoninianus, c. 270", value: "a few per cent (estimates vary by study and mint)", citation: harl-1996}
+  - {label: "Edict on Maximum Prices", value: "301 CE", citation: corcoran-2000}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

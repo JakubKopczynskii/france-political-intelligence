@@ -1,0 +1,35 @@
+# Structural attributes describe the setting in which mechanisms operate.
+# They are used to show DIFFERENCES between a historical case and today, and to flag critical mismatches.
+attributes:
+  monetary_regime:
+    label: Monetary regime
+    values: {commodity_money: Commodity money (metal coinage), convertible_paper: Paper convertible to metal, inconvertible_paper: Inconvertible paper (pre-modern), gold_standard: Gold standard, fixed_peg: Fixed exchange-rate peg, managed_float: Managed float, free_float_fiat: Floating fiat currency, currency_union: Member of a currency union}
+  monetary_sovereignty:
+    label: Monetary sovereignty
+    values: {full: Issues its own currency, constrained: Own currency but tied by a peg or standard, none: Uses a currency it does not control}
+  debt_currency:
+    label: Currency of public debt
+    values: {domestic: Mostly domestic currency, foreign: Mostly foreign currency or metal-linked, mixed: Mixed, minimal: Little or no market debt}
+  creditor_base:
+    label: Main creditors
+    values: {domestic: Mostly domestic, foreign: Mostly foreign, official: Official lenders, mixed: Mixed}
+  financial_depth:
+    label: Financial-market depth
+    values: {low: Thin or informal markets, medium: Developed but narrow markets, high: Deep, liquid markets}
+# Critical mismatch rules: if a case and a theme share a mechanism in `when_mechanisms` but differ on `attribute`,
+# the match is capped at "Partial" and the difference is highlighted.
+critical_rules:
+  - attribute: monetary_sovereignty
+    when_mechanisms: [sovereign_default, bond_market_revolt, debt_overhang]
+    reason: Whether a state controls the currency its debt is in decides whether it can be forced into default.
+  - attribute: debt_currency
+    when_mechanisms: [sovereign_default, capital_flight, fixed_rate_break]
+    reason: Foreign-currency debt turns a currency fall into a solvency problem.
+  - attribute: monetary_regime
+    when_mechanisms: [high_inflation, money_supply_expansion, currency_debasement]
+    reason: Inflation dynamics under metal coinage differ fundamentally from those under fiat money.
+    # Values in the same group are not a critical mismatch.
+    groups:
+      metallic: [commodity_money, convertible_paper, gold_standard]
+      premodern_paper: [inconvertible_paper]
+      modern_fiat: [managed_float, free_float_fiat, fixed_peg, currency_union]

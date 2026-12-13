@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:static": "NEXT_PUBLIC_DATA_MODE=static next build"
   },
   "dependencies": {
     "clsx": "^2.1.1",

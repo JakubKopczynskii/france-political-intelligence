@@ -1,0 +1,107 @@
+slug: uk-fiscal-gilts
+title: UK fiscal credibility and gilt yields
+short_title: UK gilts & fiscal credibility
+regions: [UK]
+status: active
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Analysis text drafted with AI assistance; live readings are computed from official data at build time."}
+at_a_glance: >-
+  The UK government borrows by selling bonds called gilts. The interest rate investors demand (the gilt yield)
+  decides how much the state pays to borrow and feeds into mortgage and business loan rates. When investors
+  doubt the government's plans, yields can jump quickly, as they did in 2022. This theme tracks UK borrowing
+  costs, Bank of England policy and the official announcements that move them.
+why_it_matters: >-
+  Higher gilt yields raise the cost of servicing public debt, leaving less room for spending or tax cuts, and
+  pass through to fixed-rate mortgages within weeks. Because many UK pension funds hold long-dated gilts with
+  leverage, sharp moves can force selling and amplify volatility.
+investor_view: >-
+  Gilt yields drive UK mortgage costs, the valuation of rate-sensitive sectors (housebuilders, utilities, real
+  estate) and sterling. The FTSE 100 earns most of its revenue abroad, so it often reacts less to UK-specific
+  stress than domestic mid-caps or sterling do; a weaker pound can even support it in sterling terms.
+research_view: >-
+  Mechanisms tracked: fiscal credibility shocks, bond-market loss of confidence, forced deleveraging in
+  non-banks, and central-bank backstops. Key distinction versus euro-area crises: the UK issues its own
+  currency, so outright default risk is low, but inflation, currency and term-premium risk carry the stress.
+  Readings use Bank of England zero-coupon yields (model-fitted, not traded prices).
+mechanisms:
+  - {id: bond_market_revolt, role: primary}
+  - {id: institutional_credibility, role: primary}
+  - {id: debt_overhang, role: secondary}
+  - {id: leverage_unwind, role: secondary}
+  - {id: high_inflation, role: secondary}
+attributes:
+  monetary_regime: free_float_fiat
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: mixed
+  financial_depth: high
+indicators:
+  - {series: uk_10y, why: "The benchmark cost of UK government borrowing."}
+  - {series: uk_bank_rate, why: "The Bank of England's policy rate anchors short-term borrowing costs."}
+  - {series: uk_cpi, why: "Inflation drives both Bank Rate and the inflation-linked part of the debt."}
+  - {series: gbpusd, why: "Sterling falls alongside gilts when stress is UK-specific."}
+  - {series: us_10y, why: "Global yields set the floor; separates UK-specific from global moves."}
+spreads:
+  - {id: uk_us_10y, label: "UK minus US 10-year yield", a: uk_10y, b: us_10y, why: "A rising gap points to a UK-specific risk premium."}
+match:
+  regions: [UK]
+  categories: [fiscal_debt, monetary_policy, inflation, growth]
+  keywords_any: [gilt, budget, borrowing, fiscal, "bank rate", "monetary policy", inflation, "debt management", treasury, "office for budget responsibility", "spending"]
+  keywords_none: ["vat treatment"]
+event_study:
+  label: UK risk-premium shocks
+  note: Episodes where UK-specific news hit gilts or sterling. Windows also contain unrelated news.
+  assets: [uk_10y, gbpusd, ftse, us_10y]
+  episodes:
+    - {date: 2016-06-24, label: "EU referendum result"}
+    - {date: 2022-09-23, label: "September 2022 fiscal statement"}
+    - {date: 2025-01-08, label: "January 2025 gilt sell-off"}
+factor_model:
+  factors: [uk_10y, us_10y, brent]
+  assets: [ftse, gbpusd, uk_10y]
+scenarios:
+  bull:
+    name: Credibility restored
+    likelihood: plausible
+    chain:
+      - {text: "Inflation eases towards the 2% target", type: assumption}
+      - {text: "The Bank of England can stop raising Bank Rate and later cut it", type: assumption}
+      - {text: "Fiscal plans judged credible by the OBR and markets", type: assumption}
+      - {text: "Term premium falls; gilt yields decline", type: assumption}
+      - {text: "Mortgage rates ease, supporting housing and consumer spending", type: assumption}
+    shocks: {uk_10y: -50, us_10y: -25, brent: -10}
+    macro: Lower borrowing costs, firmer consumer spending, lower debt-interest bill.
+    sectors_benefit: [Housebuilders, Real estate, Retail]
+    sectors_exposed: [Banks (narrower margins)]
+    signposts: [uk_cpi falling, uk_10y below its 1-year average, gbpusd stable or firmer]
+    horizon: 12m
+  base:
+    name: Elevated but orderly
+    likelihood: plausible
+    chain:
+      - {text: "Inflation stays above target for several more months", type: observed, series: uk_cpi}
+      - {text: "Bank Rate stays restrictive", type: observed, series: uk_bank_rate}
+      - {text: "Gilt yields remain high but move with global yields", type: assumption}
+      - {text: "Fiscal room stays tight; small, frequent fiscal adjustments", type: assumption}
+    shocks: {uk_10y: 0, us_10y: 0, brent: 0}
+    macro: Slow growth, high debt-interest costs, gradual disinflation.
+    sectors_benefit: [Banks, Insurers]
+    sectors_exposed: [Housebuilders, Highly indebted companies]
+    signposts: [uk_10y tracking us_10y, steady sterling]
+    horizon: 12m
+  bear:
+    name: Credibility shock
+    likelihood: less likely but material
+    chain:
+      - {text: "A fiscal or political event undermines confidence in UK policy", type: assumption}
+      - {text: "Gilt yields jump, especially at long maturities", type: historical, ref: uk-gilt-crisis-2022}
+      - {text: "Leveraged holders face collateral calls and forced sales", type: historical, ref: uk-gilt-crisis-2022}
+      - {text: "Sterling falls as investors cut UK exposure", type: historical, ref: uk-gilt-crisis-2022}
+      - {text: "Bank of England intervenes for financial stability; government changes course", type: historical, ref: uk-gilt-crisis-2022}
+    shocks: {uk_10y: 100, us_10y: 0, brent: 0}
+    macro: Tighter financial conditions, mortgage repricing, higher risk of recession.
+    sectors_benefit: [Exporters with foreign revenue (in sterling terms)]
+    sectors_exposed: [Housebuilders, Domestic retailers, Real estate, Pension funds with leverage]
+    signposts: [uk_us_10y widening, gbpusd falling while uk_10y rises]
+    horizon: 90d
+qualitative_outlook:
+  - {question: "Will the UK face a sovereign default within 5 years?", horizon: 5y, assessment: "very unlikely", reason: "The UK borrows almost entirely in its own currency, has a long maturity profile and an independent central bank. Stress would show up in inflation, sterling and yields rather than in missed payments."}

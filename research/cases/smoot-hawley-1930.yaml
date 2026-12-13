@@ -1,0 +1,103 @@
+slug: smoot-hawley-1930
+title: The Smoot-Hawley tariff and the 1930s retreat from trade
+period:
+  start: {year: 1930, month: 6, day: 17, precision: day}
+  end: {year: 1934, precision: year}
+  display: "June 1930 – 1934 (Reciprocal Trade Agreements Act)"
+era: interwar
+regions: [United States, Canada, Europe]
+affected_economies: [United States, Canada, European trading partners]
+mechanisms:
+  - {id: tariff_escalation, role: primary}
+  - {id: trade_disruption, role: primary}
+  - {id: deflation_trap, role: secondary}
+attributes:
+  monetary_regime: gold_standard
+  monetary_sovereignty: constrained
+  debt_currency: domestic
+  creditor_base: domestic
+  financial_depth: high
+summary: >-
+  The US raised tariffs on thousands of imports in 1930, and trading partners such as Canada retaliated.
+  World trade then collapsed, although most of the fall came from the depression itself and falling prices.
+  Research by Douglas Irwin finds the tariff made things worse but was not the main cause of the slump.
+  Its most lasting effect was political: retaliation and the 1934 shift to negotiated tariff cuts, the root
+  of today's trade rules.
+evidence_overall: high
+sections:
+  context:
+    text: >-
+      The bill began as farm protection in 1929 and grew to cover many manufactured goods through
+      congressional bargaining.
+    evidence: high
+    citations: [irwin-2011]
+  initial_conditions:
+    text: US tariffs were already relatively high under the 1922 Fordney-McCumber Act.
+    evidence: high
+    citations: [irwin-2011]
+  causes:
+    text: Agricultural distress, domestic political logrolling and protectionist sentiment.
+    evidence: high
+    citations: [irwin-2011]
+  triggers:
+    text: Signed into law on 17 June 1930.
+    evidence: high
+    citations: [irwin-2011]
+  responses:
+    text: >-
+      Canada, several European countries and others retaliated with their own tariffs; Britain adopted
+      general protection and imperial preference in 1932.
+    evidence: high
+    citations: [irwin-2011, eichengreen-1992]
+  monetary_fiscal:
+    text: >-
+      Many duties were specific (fixed amounts per unit), so falling prices raised their effective rate.
+    evidence: high
+    citations: [irwin-2011]
+  market_consequences:
+    text: >-
+      Irwin estimates the tariff itself reduced US imports noticeably, but most of the fall in trade came from
+      lower incomes and prices.
+    evidence: medium
+    citations: [irwin-2011]
+  social_effects:
+    text: Export industries and farmers in partner countries were hit by retaliation.
+    evidence: medium
+    citations: [irwin-2011]
+  winners_losers:
+    text: Protected domestic producers gained relative to exporters and consumers.
+    evidence: medium
+    citations: [irwin-2011]
+  short_term_outcome:
+    text: Higher protection and retaliation across the world economy.
+    evidence: high
+    citations: [irwin-2011]
+  long_term_outcome:
+    text: >-
+      The Reciprocal Trade Agreements Act (1934) moved US policy to negotiated tariff reductions, a precursor
+      of the GATT (1947).
+    evidence: high
+    citations: [irwin-2011]
+  spillovers:
+    text: Trade blocs and imperial preference systems fragmented world trade in the 1930s.
+    evidence: high
+    citations: [eichengreen-1992]
+  subsequent_decades:
+    text: Postwar trade liberalisation under the GATT.
+    evidence: high
+    citations: [irwin-2011]
+  lessons:
+    text: >-
+      Tariffs invite retaliation; their economic damage depends on the macroeconomic setting; the political
+      legacy can outlast the economic effect.
+    evidence: high
+    citations: [irwin-2011]
+  limitations:
+    text: >-
+      Separating the tariff's effect from the depression is difficult; supply chains today are far more
+      integrated.
+    evidence: high
+    citations: [irwin-2011]
+key_facts:
+  - {label: "Signed into law", value: "17 June 1930", citation: irwin-2011}
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Drafted with AI assistance from the cited works; citations not yet independently checked by the owner."}

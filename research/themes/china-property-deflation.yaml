@@ -1,0 +1,94 @@
+slug: china-property-deflation
+title: China's property slump, deflation risk and credit
+short_title: China property & deflation
+regions: [CN]
+status: active
+review: {status: ai_assisted_draft, date: 2026-12-12, note: "Analysis text drafted with AI assistance. Coverage is limited: China's official sources are not yet in the feed set, so news linked here comes from other publishers' official releases."}
+at_a_glance: >-
+  China's property sector, once a quarter or more of economic activity by broad measures, has been shrinking
+  since major developers ran into trouble in 2021. Falling property prices hurt household wealth, local
+  government finances and banks. Economists compare the risks to Japan after 1990, but with important
+  differences. This theme is monitored with limited data: our feeds do not yet include Chinese official
+  sources.
+why_it_matters: >-
+  China is the world's second-largest economy and the largest trading nation in goods. Weak Chinese demand
+  lowers commodity prices and exports deflation; policy responses can move the yuan and global markets.
+investor_view: >-
+  Exposed: Hong Kong and China equities, commodity producers (iron ore, copper), luxury goods and European
+  exporters to China. A weaker yuan can export disinflation to the rest of the world.
+research_view: >-
+  The main analogue is Japan's post-1990 balance-sheet recession. Key differences: China's state controls the
+  banking system, capital controls limit outflows, and urbanisation is less advanced than Japan's in 1990.
+  Data limitations are significant; we do not publish forecasts for China until better sources are integrated.
+mechanisms:
+  - {id: property_bust, role: primary}
+  - {id: deflation_trap, role: primary}
+  - {id: credit_bubble, role: primary}
+  - {id: debt_overhang, role: secondary}
+  - {id: capital_flight, role: secondary}
+attributes:
+  monetary_regime: managed_float
+  monetary_sovereignty: full
+  debt_currency: domestic
+  creditor_base: domestic
+  financial_depth: medium
+indicators:
+  - {series: usdcny, why: "The managed yuan rate is the main market signal of policy stance and capital pressure."}
+  - {series: hsi, why: "Hong Kong-listed Chinese companies price China risk for foreign investors."}
+spreads: []
+match:
+  regions: [CN]
+  keywords_any: [china, chinese, yuan, renminbi, property, beijing, "hong kong"]
+event_study:
+  label: China growth and currency scares
+  note: Episodes where China-specific stress spread to global markets.
+  assets: [hsi, spx, stoxx600, usdcny, brent]
+  episodes:
+    - {date: 2015-08-11, label: "Yuan devaluation"}
+    - {date: 2016-01-04, label: "China equity circuit-breaker sell-off"}
+    - {date: 2021-09-20, label: "Evergrande debt fears spread to markets"}
+factor_model:
+  factors: [usdcny, us_10y, brent]
+  assets: [hsi, stoxx600]
+scenarios:
+  bull:
+    name: Stabilisation with stimulus
+    likelihood: plausible
+    chain:
+      - {text: "Large-scale support for housing completions and local governments", type: assumption}
+      - {text: "Property sales bottom out", type: assumption}
+      - {text: "Confidence and credit demand recover", type: assumption}
+    shocks: {usdcny: -2, us_10y: 0, brent: 5}
+    macro: Firmer Chinese demand, higher commodity prices.
+    sectors_benefit: [Miners, Luxury goods, Chinese equities]
+    sectors_exposed: []
+    signposts: [usdcny falling, hsi outperforming]
+    horizon: 12m
+  base:
+    name: Slow grind
+    likelihood: plausible
+    chain:
+      - {text: "Property investment keeps falling at a slower pace", type: assumption}
+      - {text: "Low inflation persists; incremental policy support", type: assumption}
+    shocks: {usdcny: 0, us_10y: 0, brent: 0}
+    macro: Growth below its past pace; persistent low inflation.
+    sectors_benefit: [Chinese government bonds]
+    sectors_exposed: [Property developers, Local-government financing vehicles]
+    signposts: [usdcny stable]
+    horizon: 12m
+  bear:
+    name: Debt-deflation spiral
+    likelihood: less likely but material
+    chain:
+      - {text: "Falling prices raise real debt burdens", type: historical, ref: japan-lost-decade}
+      - {text: "Banks hold back credit; households save more", type: historical, ref: japan-lost-decade}
+      - {text: "Capital outflow pressure weakens the yuan", type: assumption}
+      - {text: "China exports deflation through cheaper goods", type: assumption}
+    shocks: {usdcny: 5, us_10y: -20, brent: -15}
+    macro: Weaker global demand, lower commodity prices, disinflation abroad.
+    sectors_benefit: [Global bonds]
+    sectors_exposed: [Miners, Luxury goods, European exporters, Emerging markets]
+    signposts: [usdcny rising, hsi falling]
+    horizon: 12m
+qualitative_outlook:
+  - {question: "Will China experience a Japan-style lost decade?", horizon: 5y, assessment: "uncertain", reason: "Strong mechanism overlap with Japan after 1990, but state control of banks and capital controls change the dynamics. Not quantifiable with current data."}
