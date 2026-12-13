@@ -186,49 +186,77 @@ def parse_eia_weekly_table(html: str, start: str | None = None) -> pd.Series:
 
 def _yahoo(ticker: str, start: str | None) -> pd.Series:
     # Uses yfinance (unofficial). Values are cached locally and NEVER published raw (derived_only).
+    from meridian.paths import HTTP_CACHE_DIR
+    HTTP_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache = HTTP_CACHE_DIR / f"yahoo_{re.sub(r'[^A-Za-z0-9]', '_', ticker)}.csv"
+    now = datetime.now(timezone.utc)
+    if cache.exists():
+        age_h = (now.timestamp() - cache.stat().st_mtime) / 3600
+        if age_h < 12 or fetch.OFFLINE:
+            s = pd.read_csv(cache, index_col=0, parse_dates=True).iloc[:, 0]
+            fetch.FETCH_LOG.append(fetch.FetchRecord("query1.finance.yahoo.com", f"yfinance:{ticker}", True, True,
+                                                     False, 200, now.isoformat()))
+            return s.astype(float)
+    if fetch.OFFLINE:
+        raise fetch.FetchError(f"offline mode and no cached Yahoo data for {ticker}")
     import yfinance as yf
-    df = yf.download(ticker, start=start or "2000-01-01", auto_adjust=True, progress=False, threads=False)
+    try:
+        df = yf.download(ticker, start=start or "2000-01-01", auto_adjust=True, progress=False, threads=False)
+    except Exception as exc:
+        df = None
+        err = str(exc)
     if df is None or df.empty:
+        fetch.FETCH_LOG.append(fetch.FetchRecord("query1.finance.yahoo.com", f"yfinance:{ticker}", False, False,
+                                                 False, None, now.isoformat(), "no data returned"))
+        if cache.exists():   # stale fallback
+            return pd.read_csv(cache, index_col=0, parse_dates=True).iloc[:, 0].astype(float)
         raise fetch.FetchError(f"Yahoo returned no data for {ticker}")
     close = df["Close"]
     if isinstance(close, pd.DataFrame):
         close = close.iloc[:, 0]
     close.index = pd.to_datetime(close.index).tz_localize(None)
+    close = close.dropna().astype(float)
+    close.rename("close").to_csv(cache)
     fetch.FETCH_LOG.append(fetch.FetchRecord("query1.finance.yahoo.com", f"yfinance:{ticker}", True, False, False,
-                                             200, datetime.now(timezone.utc).isoformat()))
-    return close.dropna().astype(float)
+                                             200, now.isoformat()))
+    return close
 
 
-_cache: dict[tuple, pd.Series] = {}
+_cache: dict[str, pd.Series] = {}
+# Each provider is fetched once per run with a fixed history start, then sliced. This keeps request
+# counts low (one request per series per run, served from the disk cache afterwards).
+CANONICAL_START = "1985-01-01"
+
+
+def _fetch_full(spec: SeriesSpec) -> pd.Series:
+    p = spec.params
+    start = CANONICAL_START
+    if spec.provider == "ecb":
+        return _ecb(p["key"], start[:4])
+    if spec.provider == "ecb_cross":
+        return (_ecb(p["num"], start[:4]) / _ecb(p["den"], start[:4])).dropna()
+    if spec.provider == "fed_h15":
+        return _fed_h15(p["column"], None)
+    if spec.provider == "boe_iadb":
+        return _boe_iadb(p["code"], "1990-01-01")
+    if spec.provider == "ons":
+        return _ons(p["uri"], None)
+    if spec.provider == "eia":
+        return _eia(p["series"], None)
+    if spec.provider == "yahoo":
+        return _yahoo(p["ticker"], start)
+    raise ValueError(spec.provider)
 
 
 def load(series_id: str, start: str | None = "2000-01-01") -> pd.Series:
-    """Fetch a series by id (memoised per process)."""
+    """Fetch a series by id (memoised per process), optionally from `start`."""
     spec = SERIES[series_id]
-    key = (series_id, start)
-    if key in _cache:
-        return _cache[key]
-    p = spec.params
-    if spec.provider == "ecb":
-        s = _ecb(p["key"], start)
-    elif spec.provider == "ecb_cross":
-        num, den = _ecb(p["num"], start), _ecb(p["den"], start)
-        s = (num / den).dropna()
-    elif spec.provider == "fed_h15":
-        s = _fed_h15(p["column"], start)
-    elif spec.provider == "boe_iadb":
-        s = _boe_iadb(p["code"], start)
-    elif spec.provider == "ons":
-        s = _ons(p["uri"], start)
-    elif spec.provider == "eia":
-        s = _eia(p["series"], start)
-    elif spec.provider == "yahoo":
-        s = _yahoo(p["ticker"], start)
-    else:
-        raise ValueError(spec.provider)
-    s.name = series_id
-    _cache[key] = s
-    return s
+    if series_id not in _cache:
+        s = _fetch_full(spec)
+        s.name = series_id
+        _cache[series_id] = s
+    s = _cache[series_id]
+    return s[s.index >= pd.Timestamp(start)] if start else s
 
 
 def try_load(series_id: str, start: str | None = "2000-01-01") -> tuple[pd.Series | None, str | None]:

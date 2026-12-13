@@ -1,0 +1,18 @@
+# US business-cycle turning points (NBER Business Cycle Dating Committee), monthly.
+# A recession covers the months after the peak up to and including the trough (NBER/FRED USREC convention).
+# Source: https://www.nber.org/research/business-cycle-dating
+# last_checked: the date this table was last compared with nber.org. Any turning point announced after it is
+# missing. The recession model only trains on target months up to `training_cutoff`, because NBER announces
+# turning points with a lag of many months.
+last_checked: 2026-06-30
+training_cutoff: 2024-12
+cycles:
+  - {peak: 1960-04, trough: 1961-02}
+  - {peak: 1969-12, trough: 1970-11}
+  - {peak: 1973-11, trough: 1975-03}
+  - {peak: 1980-01, trough: 1980-07}
+  - {peak: 1981-07, trough: 1982-11}
+  - {peak: 1990-07, trough: 1991-03}
+  - {peak: 2001-03, trough: 2001-11}
+  - {peak: 2007-12, trough: 2009-06}
+  - {peak: 2020-02, trough: 2020-04}

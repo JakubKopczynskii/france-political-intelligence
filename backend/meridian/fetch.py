@@ -26,6 +26,7 @@ USER_AGENT = (
 # Some official sites (e.g. the Bank of England database) reject unknown agents.
 BROWSER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 
+OFFLINE = False                # when True, serve only from the disk cache (any age)
 _MIN_INTERVAL_S = 1.0          # at most one request per host per second
 _last_hit: dict[str, float] = {}
 
@@ -74,10 +75,13 @@ def get(url: str, ttl_hours: float = 12, browser_agent: bool = False, timeout: f
     if body_path.exists() and meta_path.exists():
         meta = json.loads(meta_path.read_text())
         age_h = (now - datetime.fromisoformat(meta["fetched_at"])).total_seconds() / 3600
-        if age_h < ttl_hours:
+        if age_h < ttl_hours or OFFLINE:
             FETCH_LOG.append(FetchRecord(host, url, True, True, False, meta.get("status"), meta["fetched_at"]))
             return body_path.read_bytes()
 
+    if OFFLINE:
+        FETCH_LOG.append(FetchRecord(host, url, False, False, False, None, now.isoformat(), "offline: not cached"))
+        raise FetchError(f"{url}: offline mode and no cached copy")
     _throttle(host)
     headers = {"User-Agent": BROWSER_AGENT if browser_agent else USER_AGENT, "Accept": "*/*"}
     try:
