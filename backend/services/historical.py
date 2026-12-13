@@ -62,6 +62,8 @@ ANALOGS = {
 def _compute_sync() -> dict:
     import numpy as np
     import yfinance as yf
+    from services.yahoo import apply_vpn_workaround
+    apply_vpn_workaround()
 
     start = (date.fromisoformat(min(e["start"] for e in EPISODES)) - timedelta(days=420)).isoformat()
     symbols = TICKERS + [INDEX, BENCHMARK, EU_BANKS]

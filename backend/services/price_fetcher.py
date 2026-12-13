@@ -12,6 +12,8 @@ from sqlalchemy.orm import Session
 
 try:
     import yfinance as yf
+    from services.yahoo import apply_vpn_workaround
+    apply_vpn_workaround()
     _YFINANCE_AVAILABLE = True
 except ImportError:
     _YFINANCE_AVAILABLE = False

@@ -122,7 +122,7 @@ def build_markets() -> None:
     entries = [markets.board_entry(sid) for sid in S.SERIES]
     impact = []
     for t in research.themes():
-        doc = json.loads((PUBLIC_DATA_DIR / "themes" / f"{t['slug']}.json").read_text())
+        doc = json.loads((PUBLIC_DATA_DIR / "themes" / f"{t['slug']}.json").read_text(encoding="utf-8"))
         fm = doc["factor_model_result"]
         es = doc["event_study_result"]
         hist = {a["asset"]: a["summary"].get("20d") for a in es["assets"]}

@@ -146,7 +146,7 @@ def _empirical_threshold(series_id: str, today: date, horizon_days: int, thresho
     last = s.index[-1].date()
     return {
         "question_key": f"{key}:{target.isoformat()}:{threshold}",
-        "question": f"Will the {spec.label} be above {fmt.format(threshold)} on {target.strftime('%-d %B %Y')}?",
+        "question": f"Will the {spec.label} be above {fmt.format(threshold)} on {target.day} {target.strftime('%B %Y')}?",
         "type": "binary", "tier": "B", "category": category, "region": region, "theme": theme,
         "horizon": horizon_bucket((target - today).days),
         "forecast_close": (target - timedelta(days=1)).isoformat(),

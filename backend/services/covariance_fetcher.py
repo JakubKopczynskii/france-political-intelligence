@@ -23,6 +23,8 @@ def _fetch_covariance_sync(tickers: list[str]) -> dict:
     Returns {tickers, cov_matrix, vol_vector, mean_return_vector, as_of}.
     """
     import yfinance as yf
+    from services.yahoo import apply_vpn_workaround
+    apply_vpn_workaround()
     import numpy as np
 
     end = date.today()

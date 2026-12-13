@@ -200,6 +200,8 @@ def _yahoo(ticker: str, start: str | None) -> pd.Series:
     if fetch.OFFLINE:
         raise fetch.FetchError(f"offline mode and no cached Yahoo data for {ticker}")
     import yfinance as yf
+    from services.yahoo import apply_vpn_workaround
+    apply_vpn_workaround()
     try:
         df = yf.download(ticker, start=start or "2000-01-01", auto_adjust=True, progress=False, threads=False)
     except Exception as exc:

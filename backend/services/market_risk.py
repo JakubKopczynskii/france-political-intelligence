@@ -39,6 +39,8 @@ def _percentile(history: list[float], value: float) -> float:
 
 def _compute_sync() -> dict:
     import yfinance as yf
+    from services.yahoo import apply_vpn_workaround
+    apply_vpn_workaround()
 
     start_month = f"{date.today().year - 5}-01"
     fr, de = _ecb_series("FR", start_month), _ecb_series("DE", start_month)

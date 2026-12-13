@@ -45,7 +45,7 @@ def test_registry_verify_detects_tampering(tmp_path):
     path = tmp_path / "registry.jsonl"
     registry.append_snapshot(_forecast(p=0.4), path=path, now=NOW)
     registry.append_snapshot(_forecast(p=0.6), path=path, now=NOW)
-    lines = path.read_text().splitlines()
+    lines = path.read_text(encoding="utf-8").splitlines()
     rec = json.loads(lines[0])
     rec["probability"] = 0.9                       # rewrite history without re-hashing
     lines[0] = json.dumps(rec, sort_keys=True)
@@ -340,7 +340,7 @@ def _published(rel):
     p = PUBLIC_DATA_DIR / rel
     if not p.exists():
         pytest.skip(f"{rel} not built")
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def test_published_markets_never_contain_derived_only_levels():
@@ -362,4 +362,4 @@ def test_published_france_snapshot_has_only_demo_portfolio():
     assert ids <= {"demo", str(demo_id)}
     news_file = PUBLIC_DATA_DIR / "api" / "news.json"
     if news_file.exists():
-        assert all(not a.get("content_snippet") for a in json.loads(news_file.read_text())["articles"])
+        assert all(not a.get("content_snippet") for a in json.loads(news_file.read_text(encoding="utf-8"))["articles"])
