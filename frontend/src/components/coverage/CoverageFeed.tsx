@@ -6,6 +6,7 @@ import type { CoverageStory, StoriesFile } from '@/lib/coverage/types'
 import { Empty, Pill } from '@/components/meridian/ui'
 import { fmtDateTime } from '@/lib/meridian/format'
 import { COMPANY_NAME, TICKERS } from './format'
+import { Credit, Picture } from './Picture'
 
 const SECTIONS: { id: string; title: string; test: (s: CoverageStory, kinds: Record<string, string>) => boolean }[] = [
   { id: 'company', title: 'Company developments', test: s => s.entities.companies.length > 0 },
@@ -28,26 +29,42 @@ function analogueLabel(s: CoverageStory) {
 export function Card({ s, lead = false }: { s: CoverageStory; lead?: boolean }) {
   const summary = s.summary ?? s.ai_summary
   const aiOnly = !s.summary && !!s.ai_summary
+  const href = `/coverage/story?id=${encodeURIComponent(s.id)}`
   return (
     <article className={`border-t border-sys-border py-5 ${lead ? 'md:py-7' : ''}`}>
-      <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-sys-muted">
-        <span className="font-mono uppercase tracking-wider">{s.publisher}</span>
-        <span>{fmtDateTime(s.published_at)}</span>
-        {s.relevance.map(r => (
-          <Link key={r.ticker} href={`/coverage/${r.ticker === 'MBG.DE' ? 'mbg' : r.ticker.toLowerCase()}`} className="rounded-sm border border-[#5a5a5a] px-1.5 font-mono text-[11px] text-sys-text hover:bg-sys-elevated">{r.ticker}</Link>
-        ))}
-      </div>
-      <h3 className={`font-serif font-medium leading-snug text-[#f5f1e8] ${lead ? 'text-[26px] md:text-[34px]' : 'text-[19px] md:text-[21px]'}`}>
-        <Link href={`/coverage/story?id=${encodeURIComponent(s.id)}`} className="hover:underline">{s.title}</Link>
-      </h3>
-      {summary && <p className={`mt-2 max-w-3xl leading-relaxed text-[#cfcabd] ${lead ? 'text-[16px]' : 'text-[14px]'}`}>{summary}{aiOnly && <span className="ml-2 font-mono text-[11px] uppercase tracking-wider text-sys-dim">AI summary</span>}</p>}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        {s.entities.channels.slice(0, 3).map(c => <Pill key={c.id}>{c.label}</Pill>)}
-        <Pill tone="strong" title={s.importance.parts.map(p => `${p.name.replace(/_/g, ' ')} ${p.value}`).join(' · ')}>Importance {s.importance.score}</Pill>
-        <Pill tone="info" title="How strongly the story connects to the company's documented exposures">Market relevance: {relevanceLabel(s)}</Pill>
-        <Pill title="Closest verified precedents in the event library">{analogueLabel(s)}</Pill>
-        <Pill tone="warning" title="Direction and size cannot be known from a headline">Uncertain: no numeric forecast</Pill>
-        <Pill tone={s.source_kind === 'official' ? 'good' : 'neutral'}>{s.verification.status}</Pill>
+      {lead && s.image && (
+        <figure className="mb-4">
+          <Link href={href} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-md">
+            <Picture image={s.image} priority className="h-[200px] w-full md:h-[320px]" />
+          </Link>
+          <Credit image={s.image} />
+        </figure>
+      )}
+      <div className={!lead && s.image ? 'grid gap-4 md:grid-cols-[1fr_168px]' : ''}>
+        <div>
+          <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-sys-muted">
+            <span className="font-mono uppercase tracking-wider">{s.publisher}</span>
+            <span>{fmtDateTime(s.published_at)}</span>
+            {s.relevance.map(r => (
+              <Link key={r.ticker} href={`/coverage/${r.ticker === 'MBG.DE' ? 'mbg' : r.ticker.toLowerCase()}`} className="rounded-sm border border-[#5a5a5a] px-1.5 font-mono text-[11px] text-sys-text hover:bg-sys-elevated">{r.ticker}</Link>
+            ))}
+          </div>
+          <h3 className={`font-serif font-medium leading-snug text-[#f5f1e8] ${lead ? 'text-[26px] md:text-[34px]' : 'text-[19px] md:text-[21px]'}`}>
+            <Link href={href} className="hover:underline">{s.title}</Link>
+          </h3>
+          {summary && <p className={`mt-2 max-w-3xl leading-relaxed text-[#cfcabd] ${lead ? 'text-[16px]' : 'text-[14px]'}`}>{summary}{aiOnly && <span className="ml-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-sys-dim">AI summary</span>}</p>}
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            {s.entities.channels.slice(0, 2).map(c => <Pill key={c.id}>{c.label}</Pill>)}
+            <Pill tone="strong" title={s.importance.parts.map(p => `${p.name.replace(/_/g, ' ')} ${p.value}`).join(' · ')}>Importance {s.importance.score}</Pill>
+            <Pill tone="info" title="How strongly the story connects to the company's documented exposures">Relevance: {relevanceLabel(s)}</Pill>
+            <Pill title="Closest verified precedents in the event library">{analogueLabel(s)}</Pill>
+          </div>
+        </div>
+        {!lead && s.image && (
+          <Link href={href} tabIndex={-1} aria-hidden className="hidden overflow-hidden rounded-md md:block">
+            <Picture image={s.image} className="h-[112px] w-full" />
+          </Link>
+        )}
       </div>
     </article>
   )

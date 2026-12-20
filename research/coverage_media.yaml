@@ -1,0 +1,100 @@
+# Illustrations for the stock news pages. All from Wikimedia Commons; licence and author as reported by the Commons API on 2026-12-20.
+# They are illustrations of a topic or place, never photos of the news event. Channels without a good open picture fall back to the company picture.
+company:NVDA:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/960px-NVIDIA_Headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg
+  license: CC BY-SA 4.0
+  credit: Coolcaesar
+  file: NVIDIA Headquarters.jpg
+  caption: NVIDIA headquarters, Santa Clara
+company:AAPL:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Apple_Store_-_Fifth_Avenue_%287181848534%29.jpg/960px-Apple_Store_-_Fifth_Avenue_%287181848534%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Apple_Store_-_Fifth_Avenue_(7181848534).jpg
+  license: CC BY 2.0
+  credit: Jorge Láscar from Australia
+  file: Apple Store - Fifth Avenue (7181848534).jpg
+  caption: Apple Store on Fifth Avenue, New York
+company:MBG.DE:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Mercedes-Benz-Werk_Sindelfingen_IMG_3908.jpg/960px-Mercedes-Benz-Werk_Sindelfingen_IMG_3908.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Mercedes-Benz-Werk_Sindelfingen_IMG_3908.jpg
+  license: CC BY-SA 4.0
+  credit: Alexander Migl
+  file: Mercedes-Benz-Werk Sindelfingen IMG 3908.jpg
+  caption: Mercedes-Benz plant, Sindelfingen
+export_controls:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Semiconductor_Wafer_of_Microelectronics.jpg/960px-Semiconductor_Wafer_of_Microelectronics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Semiconductor_Wafer_of_Microelectronics.jpg
+  license: CC BY-SA 4.0
+  credit: DrHughManning
+  file: Semiconductor Wafer of Microelectronics.jpg
+  caption: A silicon wafer, the product chip export rules apply to
+taiwan_supply:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Semiconductor_Wafer_of_Microelectronics.jpg/960px-Semiconductor_Wafer_of_Microelectronics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Semiconductor_Wafer_of_Microelectronics.jpg
+  license: CC BY-SA 4.0
+  credit: DrHughManning
+  file: Semiconductor Wafer of Microelectronics.jpg
+  caption: 'A silicon wafer: advanced chips are made in a few places'
+us_china_trade:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Container_ship_SFL_Maui_-_IMO_9635688_-_moored_at_Container_Terminal_Burchardkai_Hamburg-9472.jpg/960px-Container_ship_SFL_Maui_-_IMO_9635688_-_moored_at_Container_Terminal_Burchardkai_Hamburg-9472.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Container_ship_SFL_Maui_-_IMO_9635688_-_moored_at_Container_Terminal_Burchardkai_Hamburg-9472.jpg
+  license: CC BY-SA 4.0
+  credit: Raimond Spekking
+  file: Container ship SFL Maui - IMO 9635688 - moored at Container Terminal Burchardkai Hamburg-9472.jpg
+  caption: A container ship in port, where tariffs are collected
+tariffs:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Container_ship_SFL_Maui_-_IMO_9635688_-_moored_at_Container_Terminal_Burchardkai_Hamburg-9472.jpg/960px-Container_ship_SFL_Maui_-_IMO_9635688_-_moored_at_Container_Terminal_Burchardkai_Hamburg-9472.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Container_ship_SFL_Maui_-_IMO_9635688_-_moored_at_Container_Terminal_Burchardkai_Hamburg-9472.jpg
+  license: CC BY-SA 4.0
+  credit: Raimond Spekking
+  file: Container ship SFL Maui - IMO 9635688 - moored at Container Terminal Burchardkai Hamburg-9472.jpg
+  caption: A container ship in port, where tariffs are collected
+ai_capex:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Racks_Amravati_Data_Center.jpg/960px-Racks_Amravati_Data_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg
+  license: CC BY-SA 4.0
+  credit: PiDatacenters
+  file: Racks Amravati Data Center.jpg
+  caption: 'A data centre: where AI chips are installed'
+china_demand:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/TOP_OF_THE_DIWANG_BUILDING_SEE_SHENZHEN_SKYLINE_%2817%29.jpg/960px-TOP_OF_THE_DIWANG_BUILDING_SEE_SHENZHEN_SKYLINE_%2817%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:TOP_OF_THE_DIWANG_BUILDING_SEE_SHENZHEN_SKYLINE_(17).jpg
+  license: CC BY-SA 4.0
+  credit: Dinkun Chen
+  file: TOP OF THE DIWANG BUILDING SEE SHENZHEN SKYLINE (17).jpg
+  caption: Shenzhen, a manufacturing and consumer hub in China
+ev_policy:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg/960px-Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg
+  license: CC BY-SA 3.0
+  credit: CEphoto, Uwe Aranas
+  file: Cologne Germany Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg
+  caption: An electric car at a public charging point
+guidance_earnings:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Frankfurt_Stock_Exchange_%28Ank_Kumar%29_01.jpg/960px-Frankfurt_Stock_Exchange_%28Ank_Kumar%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange_(Ank_Kumar)_01.jpg
+  license: CC BY-SA 4.0
+  credit: Ank Kumar
+  file: Frankfurt Stock Exchange (Ank Kumar) 01.jpg
+  caption: The trading floor of the Frankfurt Stock Exchange
+antitrust_regulation:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/United_States_Department_of_Commerce_-_Herbert_C._Hoover_Building_-_Washington_D.C..jpg/960px-United_States_Department_of_Commerce_-_Herbert_C._Hoover_Building_-_Washington_D.C..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:United_States_Department_of_Commerce_-_Herbert_C._Hoover_Building_-_Washington_D.C..jpg
+  license: CC BY 2.0
+  credit: Tony Webster
+  file: United States Department of Commerce - Herbert C. Hoover Building - Washington D.C..jpg
+  caption: US Department of Commerce building, Washington
+rates_valuation:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Toledo_Museum_of_Art_donation_banknotes%2C_January_2019.jpg/960px-Toledo_Museum_of_Art_donation_banknotes%2C_January_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Toledo_Museum_of_Art_donation_banknotes,_January_2019.jpg
+  license: Public domain
+  credit: Jason Zhang
+  file: Toledo Museum of Art donation banknotes, January 2019.jpg
+  caption: US dollar banknotes
+fx:
+  url: https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Toledo_Museum_of_Art_donation_banknotes%2C_January_2019.jpg/960px-Toledo_Museum_of_Art_donation_banknotes%2C_January_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  page: https://commons.wikimedia.org/wiki/File:Toledo_Museum_of_Art_donation_banknotes,_January_2019.jpg
+  license: Public domain
+  credit: Jason Zhang
+  file: Toledo Museum of Art donation banknotes, January 2019.jpg
+  caption: US dollar banknotes

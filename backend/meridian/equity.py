@@ -34,7 +34,7 @@ from meridian import markets as M
 from meridian import series as S
 from meridian.paths import RESEARCH_DIR
 
-TRADING_WINDOWS = [0, 1, 2, 3, 5]                  # d0 = event day; others = trading days after the event day
+TRADING_WINDOWS = [0, 1, 2, 3, 5, 10, 30]                  # d0 = event day; others = trading days after the event day
 CALENDAR_WINDOWS = [7, 14, 30, 60, 90, 180, 365]
 HORIZON_TRADING_DAYS = {"d1": 1, "d2": 2, "d3": 3, "d5": 5, "c7": 5, "c14": 10, "c30": 21, "c60": 41, "c90": 62,
                         "c180": 124, "c270": 186, "c365": 252}
@@ -103,6 +103,8 @@ def validate_research() -> list[str]:
             for c in spec["channels"]:
                 if c not in ch:
                     problems.append(f"{e['id']}: unknown channel {c}")
+    from meridian import events_meta as EM
+    problems += EM.validate(events(), ch)
     return problems
 
 
@@ -121,8 +123,42 @@ def _pct(x: float | None) -> float | None:
 
 # ------------------------------------------------------------------ event study
 
+REGIME_SERIES = {
+    # point-in-time conditions that matter for each company; only data up to and including the day is used
+    "NVDA": {"rate": ("us_10y", "us_10y_pct"), "curve": ("us_2y", "us_2y_pct"), "vol": ("vix", "vix"),
+             "equity": ("ndx", "ndx_1y_pct"), "market": ("spx", "spx_1y_pct"), "sector": ("sox", "sox_1y_pct")},
+    "AAPL": {"rate": ("us_10y", "us_10y_pct"), "curve": ("us_2y", "us_2y_pct"), "vol": ("vix", "vix"),
+             "equity": ("ndx", "ndx_1y_pct"), "market": ("spx", "spx_1y_pct"), "sector": ("sox", "sox_1y_pct")},
+    "MBG.DE": {"rate": ("de_10y", "de_10y_pct"), "curve": ("ea_10y_aaa", "ea_10y_aaa_pct"), "vol": ("vix", "vix"),
+               "equity": ("dax", "dax_1y_pct"), "market": ("stoxx600", "stoxx600_1y_pct"), "sector": ("exv5", "exv5_1y_pct"),
+               "fx": ("eurusd", "eurusd_1y_pct"), "energy": ("brent", "brent_1y_pct")},
+}
+LEVEL_KEYS = {"us_10y_pct", "us_2y_pct", "de_10y_pct", "ea_10y_aaa_pct", "vix"}
+
+
+def regime_for(ticker: str, day: pd.Timestamp | None = None) -> dict:
+    """Company-specific point-in-time market regime. Levels for yields and VIX, trailing 1-year change (%) for prices.
+    Nothing after `day` is read, so it can describe a past event without look-ahead. Missing series are left out."""
+    out, latest = {}, None
+    for _, (sid, key) in REGIME_SERIES[ticker].items():
+        try:
+            s = prices(sid)
+        except Exception:
+            continue
+        s = s[s.index <= day] if day is not None else s
+        if not len(s):
+            continue
+        latest = s.index[-1] if latest is None or s.index[-1] > latest else latest
+        if key in LEVEL_KEYS:
+            out[key] = round(float(s.iloc[-1]), 2)
+        elif len(s) > 260:
+            out[key] = _pct(s.iloc[-1] / s.iloc[-253] - 1)
+    out["as_of"] = latest.date().isoformat() if latest is not None else None
+    return out
+
+
 def regime(day: pd.Timestamp | None = None) -> dict:
-    """Market conditions on a day (or the latest day): US 10-year yield, VIX and the S&P 500's trailing year."""
+    """Generic US conditions (kept for backward compatibility): US 10-year yield, VIX and the S&P 500's trailing year."""
     out = {}
     for key, sid in (("us_10y_pct", "us_10y"), ("vix", "vix")):
         s = prices(sid)
@@ -169,13 +205,25 @@ def _end_position(idx: pd.DatetimeIndex, day: pd.Timestamp, calendar_days: int) 
     return int(idx.searchsorted(target, side="right")) - 1
 
 
+def event_timing(ticker: str, event: dict) -> tuple[object, str, str]:
+    """(date, timing, source). A documented first-public timestamp (with timezone) wins over the coarse label."""
+    from meridian import events_meta as EM, sessions
+    ts = (EM.meta().get(event["id"], {}).get("timestamps") or {}).get("first_public_time")
+    if ts:
+        from datetime import datetime
+        d, t = sessions.timing_for(ticker, datetime.fromisoformat(str(ts)))
+        return d, t, "documented_timestamp"
+    return event["date"], event["companies"][ticker]["timing"], "label"
+
+
 def event_study(ticker: str, event: dict) -> dict | None:
     """Observed reaction of one company to one event. None when the price history does not cover it."""
     co = companies()[ticker]
     spec = event["companies"][ticker]
     px = prices(co["series"])
     idx = px.index
-    pos = locate(idx, event["date"], spec["timing"])
+    event_date, timing, timing_source = event_timing(ticker, event)
+    pos = locate(idx, event_date, timing)
     if pos is None:
         return None
     base = pos - 1
@@ -213,6 +261,26 @@ def event_study(ticker: str, event: dict) -> dict | None:
 
     trading = {f"d{k}" if k == 0 else f"t{k}": window(pos + k if pos + k < len(idx) else None) for k in TRADING_WINDOWS}
     calendar = {f"c{n}": window(_end_position(idx, day, n)) for n in CALENDAR_WINDOWS}
+
+    # anticipation: what the stock did BEFORE the first tradable session (previous session and previous 5 sessions).
+    # A large move here means part of the news may already have been priced, or that the news leaked.
+    def lead(k: int) -> dict | None:
+        a = base - k
+        if a < 0:
+            return None
+        ret = px.iloc[base] / px.iloc[a] - 1
+        out = {"stock": _pct(ret), "benchmarks": {}, "excess": {}, "abnormal": {}}
+        for b, bp in bench.items():
+            if np.isnan(bp.iloc[base]) or np.isnan(bp.iloc[a]):
+                continue
+            br = bp.iloc[base] / bp.iloc[a] - 1
+            out["benchmarks"][b] = _pct(br)
+            out["excess"][b] = _pct(ret - br)
+            if b in models:
+                out["abnormal"][b] = _pct(ret - models[b]["beta"] * br)
+        return out
+
+    anticipation = {"pre1": lead(1), "pre5": lead(5)}
 
     # volatility, drawdown, recovery
     pre = r.iloc[max(1, base - 59):base + 1].dropna()
@@ -253,14 +321,14 @@ def event_study(ticker: str, event: dict) -> dict | None:
         flags.append("Window spans the Daimler Truck spin-off (10 December 2021); the data provider's adjustment for it is unverified.")
     return {"event_id": event["id"], "ticker": ticker, "event_date": str(event["date"]),
             "event_day": day.date().isoformat(), "base_date": idx[base].date().isoformat(),
-            "timing": spec["timing"], "shifted": bool(day != pd.Timestamp(event["date"])),
+            "timing": timing, "timing_source": timing_source, "shifted": bool(day != pd.Timestamp(event["date"])),
             "kind": event["kind"], "direction": spec["direction"], "channels": spec["channels"],
             "benchmarks": list(bench), "market_models": {b: {k: (round(v, 4) if isinstance(v, float) else v)
                                                               for k, v in m.items()} for b, m in models.items()},
-            "windows": {**trading, **calendar},
+            "windows": {**trading, **calendar}, "anticipation": anticipation,
             "volatility": {"pre_60d_annualised": _pct(pre.std() * math.sqrt(252)) if len(pre) > 20 else None,
                            "post_60d_annualised": _pct(post.std() * math.sqrt(252)) if len(post) > 20 else None},
-            "drawdown": dd, "regime": regime(idx[base]), "path": path, "data_flags": flags}
+            "drawdown": dd, "regime": regime(idx[base]), "regime_company": regime_for(ticker, idx[base]), "path": path, "data_flags": flags}
 
 
 def all_event_studies() -> list[dict]:
@@ -305,7 +373,7 @@ def abnormal_values(studies: list[dict], horizon: str, bench: str | None = None)
 
 
 def _window_key(horizon: str) -> str:
-    return {"d1": "d0", "d2": "t1", "d3": "t2", "d5": "t5"}.get(horizon, horizon)   # next trading day = event day
+    return {"d1": "d0", "d2": "t1", "d3": "t2", "d5": "t5", "d10": "t10", "d30": "t30"}.get(horizon, horizon)   # next trading day = event day
 
 
 def bayes_update(obs: list[float], prior_sd: float, noise_sd: float) -> dict:
@@ -319,20 +387,61 @@ def bayes_update(obs: list[float], prior_sd: float, noise_sd: float) -> dict:
 
 def reference_class(ticker: str, channel_ids: list[str], direction: str, studies: list[dict],
                     kind: str | None = None) -> dict:
-    """Comparable past observations: the company's own, and pooled over all three companies."""
+    """Comparable past observations: the company's own, and pooled across companies.
+
+    Pooling is limited to channels where the mechanism is comparable across companies
+    (events_meta.POOLABLE_CHANNELS). Company-specific channels such as export controls or EV policy are never pooled."""
+    from meridian import events_meta as EM
     own = [s for s in studies if s["ticker"] == ticker and s["direction"] == direction
            and set(s["channels"]) & set(channel_ids)]
+    poolable = set(channel_ids) & EM.POOLABLE_CHANNELS
     pooled = [s for s in studies if s["direction"] == direction and (kind is None or s["kind"] == kind)
-              and set(s["channels"]) & set(channel_ids)]
-    return {"own": own, "pooled": pooled}
+              and set(s["channels"]) & poolable] if poolable else list(own)
+    return {"own": own, "pooled": pooled, "poolable_channels": sorted(poolable)}
 
 
 def tier_for(n_own: int, n_pooled: int) -> tuple[str, str]:
+    """Tier from EFFECTIVE independent counts (clusters), not raw observations."""
     if n_own >= MIN_CLASS_FOR_TIER_B:
         return "B", "own"
     if n_pooled >= MIN_CLASS_FOR_TIER_B:
         return "B", "pooled"
     return "D", "none"
+
+
+def benchmark_sensitivity(studies: list[dict], horizon: str = "d1") -> dict:
+    """How much the abnormal return changes when the benchmark is swapped for a less contaminated one."""
+    rows = []
+    for s in studies:
+        co = companies()[s["ticker"]]
+        prim = co["benchmarks"]["primary"]
+        w = (s["windows"].get(_window_key(horizon)) or {}).get("abnormal") or {}
+        alts = {b: v for b, v in w.items() if b != prim and v is not None}
+        if w.get(prim) is None or not alts:
+            continue
+        rows.append({"event_id": s["event_id"], "ticker": s["ticker"], "primary": w[prim],
+                     "alternatives": alts, "max_gap_pp": round(max(abs(v - w[prim]) for v in alts.values()), 2)})
+    gaps = [r["max_gap_pp"] for r in rows]
+    return {"horizon": horizon, "n": len(rows), "median_gap_pp": round(float(np.median(gaps)), 2) if gaps else None,
+            "max_gap_pp": max(gaps) if gaps else None, "rows": rows}
+
+
+def window_sensitivity(studies: list[dict], bench: str | None = None) -> dict:
+    """Median and spread of abnormal returns across the alternative event windows, per company."""
+    keys = ["d0", "t1", "t2", "t3", "t5", "t10", "t30", "c90"]
+    out = {}
+    for t in companies():
+        sub = [s for s in studies if s["ticker"] == t]
+        row = {}
+        for k in keys:
+            vals = []
+            for s in sub:
+                v = ((s["windows"].get(k) or {}).get("abnormal") or {}).get(bench or primary_benchmark(t))
+                if v is not None:
+                    vals.append(abs(v))
+            row[k] = {"n": len(vals), "median_abs_abnormal": round(float(np.median(vals)), 2) if vals else None}
+        out[t] = row
+    return out
 
 
 # ------------------------------------------------------------------ baseline distribution (Tier C)
@@ -506,3 +615,9 @@ def backtest_reference_class(studies: list[dict]) -> dict:
                         "370 days before it. With fewer than 30 predictions nothing can be validated: the numbers describe "
                         "the test, they do not support a claim of skill."),
             "total_predictions": total}
+
+
+@lru_cache(maxsize=1)
+def fundamentals() -> dict:
+    """Medium and long-term drivers and company disclosures (research/company_fundamentals.yaml). Descriptive only."""
+    return yaml.safe_load((RESEARCH_DIR / "company_fundamentals.yaml").read_text(encoding="utf-8"))["companies"]

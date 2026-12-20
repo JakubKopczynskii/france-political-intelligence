@@ -267,6 +267,14 @@ Freshness: `manifest.json` stores `generated_at` per dataset, and the site shows
 - Split `scenarios/page.tsx` while moving it under `/regions/france`.
 - Add frontend tests for the critical display logic (probability formatting, staleness, label rendering) using the Node built-in test runner, so no new heavy dependency is added.
 
+## 10b. Implemented extension: company coverage (NVDA, AAPL, MBG.DE)
+
+The proposal above is now partly built. A company layer sits beside the macro engine: verified events with structured metadata
+(`research/company_events.yaml`, `company_event_meta.yaml`), deterministic relevance and analogue scoring, event studies against less-contaminated
+benchmarks, reference-class estimates computed on independent clusters, walk-forward validation with explicit promotion thresholds, a data-quality
+monitor and a Big Cycle context panel. Everything is static JSON under `coverage/`. Not implemented: licensed company data, consensus or options
+data, event timestamps, any validated company forecast (none is registered). See `docs/PHASE2_AUDIT.md` for the audit and `docs/NEWS_METHODOLOGY.md` for methods.
+
 ## 11. Architectural decisions (ADR summary)
 
 | # | Decision | Alternative rejected | Reason |

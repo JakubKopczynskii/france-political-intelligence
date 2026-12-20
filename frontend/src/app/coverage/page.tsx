@@ -34,7 +34,16 @@ export default function CoveragePage() {
               <li><Link href="/coverage/nvda" className="text-[#7db6f5] hover:underline">Company pages</Link> list each company&apos;s results calendar as “check investor relations” until dates are verified.</li>
             </ul>
           </Section>
-          <p className="mt-8 text-[12px] text-sys-dim">Data built {data.generated_at.slice(0, 16).replace('T', ' ')} UTC. {data.disclaimer}</p>
+          <details className="mt-8 text-[12px] text-sys-dim">
+            <summary className="cursor-pointer">Image credits</summary>
+            <p className="mt-2 max-w-3xl leading-relaxed">Pictures illustrate a topic or place and are never photos of the news event itself. All are from Wikimedia Commons under the licence shown.</p>
+            <ul className="mt-2 space-y-1">
+              {Array.from(new Map(data.stories.filter(s => s.image).map(s => [s.image!.page, s.image!])).values()).map(im => (
+                <li key={im.page}>{im.caption}: {im.credit}, <a href={im.page} target="_blank" rel="noopener noreferrer" className="underline hover:text-sys-muted">{im.license}</a></li>
+              ))}
+            </ul>
+          </details>
+          <p className="mt-6 text-[12px] text-sys-dim">Data built {data.generated_at.slice(0, 16).replace('T', ' ')} UTC. {data.disclaimer}</p>
         </>
       )}
     </div>

@@ -66,14 +66,14 @@ sources:
     redistribution: full
   - id: yahoo-finance
     provider: Yahoo Finance (via the open-source yfinance library)
-    data_type: Equity index levels, gold futures, and prices of the three covered companies (NVDA, AAPL, MBG.DE)
+    data_type: Equity index levels, an equal-weight S&P 500 ETF (RSP, used as a low-contamination benchmark), gold futures, and prices of the three covered companies (NVDA, AAPL, MBG.DE)
     url: https://finance.yahoo.com/
     access: Unofficial API via yfinance
     licence: Yahoo terms restrict redistribution of its data
     terms_status: checked
     refresh: daily
     attribution: "Derived from Yahoo Finance data"
-    limitations: Unofficial access that can break without notice. Raw levels are never published; only returns and statistics derived from them.
+    limitations: Unofficial access that can break without notice; adjusted closes are not verified against a second source (see docs/DATA_PROVIDER_ASSESSMENT.md). Raw levels are never published; only returns and statistics derived from them. The data-quality monitor (coverage/data_quality.json) reports gaps, jumps and stale series.
     redistribution: derived_only
   - id: fr-wikipedia-polls
     provider: Wikipedia (fr) — list of polls for the 2027 French presidential election

@@ -3,7 +3,12 @@ series: nvda
 name: NVIDIA Corporation
 exchange: NASDAQ
 currency: USD
-benchmarks: {primary: spx, sector: sox, other: [ndx]}
+benchmarks: {primary: spx, sector: sox, other: [ndx, rsp]}
+benchmark_contamination:
+  spx: "Contains NVDA (a large and rising weight); market-adjusted returns understate its own news effect."
+  ndx: "Contains NVDA, one of its largest weights."
+  sox: "Contains NVDA, one of its largest weights, so the sector benchmark is strongly contaminated."
+  rsp: "Equal-weight S&P 500: NVDA is about 0.2% of it, so it is the least contaminated broad benchmark (used for robustness)."
 factors: [spx, sox, us_10y, vix]
 factor_rationale: >
   S&P 500 for the general market, the PHLX Semiconductor index for the industry, the US 10-year yield for

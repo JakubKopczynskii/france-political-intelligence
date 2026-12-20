@@ -92,6 +92,8 @@ SERIES: dict[str, SeriesSpec] = {s.id: s for s in [
                {"ticker": "^NDX"}),
     SeriesSpec("sox", "PHLX Semiconductor index", "index", "daily", "yahoo", "yahoo-finance", "derived_only", "US",
                "equity", {"ticker": "^SOX"}),
+    SeriesSpec("rsp", "Invesco S&P 500 Equal Weight ETF (RSP)", "USD", "daily", "yahoo", "yahoo-finance", "derived_only",
+               "US", "equity", {"ticker": "RSP"}),
     SeriesSpec("exv5", "iShares STOXX Europe 600 Automobiles & Parts (EXV5.DE, ETF)", "EUR", "daily", "yahoo",
                "yahoo-finance", "derived_only", "EU", "equity", {"ticker": "EXV5.DE"}),
     SeriesSpec("vix", "CBOE Volatility Index (VIX)", "index", "daily", "yahoo", "yahoo-finance", "derived_only",

@@ -1,0 +1,80 @@
+# Big Cycle context (after Ray Dalio's framework in "Principles for Dealing with the Changing World Order").
+# This is a CONTEXT lens, not a model. It does not produce a score, a regime label or a forecast.
+#   measured       numbers computed from series this project already holds (nothing else is measured)
+#   not_collected  indicators the framework would use that this project does not hold; listed so absence is visible
+#   interpretation hand-written reasoning about why a dimension may matter for a company. It is an opinion, labelled as
+#                  such on the page, and is separate from the measurements.
+# A story shows only the dimensions mapped from its channels (channel_dimensions); most stories show none or one.
+dimensions:
+  - id: short_term_cycle
+    label: Short-term debt and business cycle
+    question: "Where are credit conditions and growth in the ordinary 5-8 year cycle: tightening or easing, expanding or slowing?"
+    measured:
+      - {id: us_curve, label: "US yield curve: 10-year minus 3-month", kind: spread, a: us_10y, b: us_3m, unit: pp, read: "Negative values have preceded most US recessions; the link is not mechanical."}
+      - {id: us_2y, label: "US 2-year Treasury yield", kind: level, series: us_2y, unit: "%", read: "Reflects expected short-term policy rates."}
+      - {id: vix, label: "VIX", kind: level, series: vix, unit: index, read: "Market-implied equity volatility; high values mean stress or uncertainty."}
+      - {id: ea_inflation, label: "Euro-area inflation (HICP, annual)", kind: level, series: ea_hicp, unit: "%", read: "Sets how far the ECB can ease."}
+    not_collected: ["US inflation and unemployment", "Corporate credit spreads", "Bank lending surveys", "German industrial production and orders", "PMI surveys"]
+    interpretation:
+      NVDA: "Customers' AI spending depends on their cash flow and financing conditions; a tightening cycle can slow orders, though the current build-out has been funded from large operating cash flows."
+      AAPL: "Consumer upgrade cycles and the valuation multiple on large-cap growth both respond to rates and growth."
+      MBG.DE: "Premium car demand and fleet orders are cyclical; higher rates raise financing costs for buyers and for the captive finance business."
+  - id: long_term_debt
+    label: Long-term debt cycle
+    question: "How heavy is the debt stock relative to income, and how are governments financing it?"
+    measured:
+      - {id: us_10y, label: "US 10-year Treasury yield", kind: level, series: us_10y, unit: "%", read: "The discount rate for long-duration assets and the price of government financing."}
+      - {id: fr_de, label: "France minus Germany 10-year spread", kind: spread, a: fr_10y, b: de_10y, unit: pp, read: "A gauge of euro-area sovereign stress."}
+      - {id: it_de, label: "Italy minus Germany 10-year spread", kind: spread, a: it_10y, b: de_10y, unit: pp, read: "A gauge of euro-area sovereign stress."}
+    not_collected: ["Government and private debt to GDP", "Deficits and debt service costs", "Treasury auction demand"]
+    interpretation:
+      NVDA: "A high long-term yield lowers the present value of distant earnings, which matters for a stock priced on growth."
+      AAPL: "Large cash returns and a high multiple make it sensitive to the long-term discount rate."
+      MBG.DE: "German fiscal expansion and euro-area spreads affect industrial demand and the cost of financing in Europe."
+  - id: internal_order
+    label: Internal order and disorder
+    question: "How stable is domestic politics, and how much are governments in conflict with their own societies or institutions?"
+    measured: []
+    not_collected: ["Polarisation and protest indices", "Election and policy-uncertainty indices", "Court and institutional conflict measures"]
+    interpretation:
+      NVDA: "Policy turns by a new administration (export rules, tariffs) are a main source of event risk."
+      AAPL: "Domestic antitrust and tariff politics shape the rules it operates under."
+      MBG.DE: "German budget disputes and coalition politics affect subsidies and industrial policy."
+  - id: external_order
+    label: External order and disorder
+    question: "How stable is the international order: trade rules, alliances, rivalry between great powers?"
+    measured:
+      - {id: usdcny, label: "USD/CNY, 1-year change", kind: change_1y, series: usdcny, unit: "%", read: "Market-priced strain between the US and Chinese economies; managed by the Chinese authorities, so a partial signal."}
+      - {id: brent, label: "Brent crude, 1-year change", kind: change_1y, series: brent, unit: "%", read: "A broad proxy for geopolitical and supply disruption in energy markets."}
+    not_collected: ["Tariff rates and trade-policy uncertainty", "Military and sanctions event counts", "Taiwan Strait risk indicators", "Export-control rule inventory"]
+    interpretation:
+      NVDA: "US-China technology controls and Taiwan concentration of chip manufacturing are its two main exposures."
+      AAPL: "Assembly in China and India and sales in China tie it to US-China relations."
+      MBG.DE: "US tariffs, EU-China trade measures and Chinese retaliation affect both exports and its largest market."
+  - id: monetary_order
+    label: Monetary order
+    question: "How secure is confidence in the main currencies and the monetary system?"
+    measured:
+      - {id: gold, label: "Gold, 1-year change", kind: change_1y, series: gold, unit: "%", read: "A common hedge against currency debasement; also moves with real rates."}
+      - {id: eurusd, label: "EUR/USD, 1-year change", kind: change_1y, series: eurusd, unit: "%", read: "The relative strength of the euro against the dollar."}
+      - {id: usdjpy, label: "USD/JPY, 1-year change", kind: change_1y, series: usdjpy, unit: "%", read: "The relative strength of the yen; carry trades."}
+    not_collected: ["Central bank balance sheets and reserve holdings", "Real interest rates", "Share of reserves by currency"]
+    interpretation:
+      NVDA: "Revenue is in dollars; currency matters mainly through customers' budgets abroad."
+      AAPL: "A strong dollar lowers reported revenue from abroad and raises local prices."
+      MBG.DE: "EUR/USD changes the euro value of US and Chinese sales and the cost of US-built cars."
+# Which Big Cycle dimension a coverage channel connects to. Channels not listed (earnings, governance, product cycle)
+# connect to none: forcing a macro frame onto them would be decoration.
+channel_dimensions:
+  rates_valuation: [short_term_cycle, long_term_debt]
+  china_demand: [short_term_cycle]
+  consumer_demand: [short_term_cycle]
+  ai_capex: [short_term_cycle]
+  energy_costs: [short_term_cycle]
+  tariffs: [external_order]
+  us_china_trade: [external_order]
+  export_controls: [external_order]
+  taiwan_supply: [external_order]
+  ev_policy: [internal_order]
+  antitrust_regulation: [internal_order]
+  fx: [monetary_order]

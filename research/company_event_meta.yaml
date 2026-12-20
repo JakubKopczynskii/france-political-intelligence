@@ -1,0 +1,622 @@
+# Structured context for every event in company_events.yaml (Phase 2).
+#
+# group            underlying development an event belongs to. Events in one group within 30 days, any two events within 7
+#                  days, and all company observations of one event_id are treated as ONE independent cluster (equity.py).
+# mechanism        primary transmission channel (company_channels.yaml); secondary lists further channels.
+# magnitude        level high|medium|low with the fact it rests on. Judged from the sources, not from the price reaction.
+# geopolitics      tags from: us_china_tech_controls us_china_trade_war us_tariff_regime_2025 taiwan_risk covid_disruption
+#                  eu_china_trade eu_us_trade none
+# political        tags from: us_trump_1 us_biden us_trump_2 eu_green_deal none
+# timing_basis     documented: a source states when in the trading day the news was public.
+#                  assumed: only the date is sourced; the session follows the usual practice for that kind of news.
+#                  Where a time of day is not documented the timestamps stay empty. None is invented.
+# expectations     new | partially_anticipated | anticipated | unknown, with the evidence. No consensus or options data
+#                  is held, so surprise is NOT measured.
+# evidence_quality A: a primary source (company or regulator) plus at least one independent source.
+#                  B: at least two independent secondary sources that agree on date and facts.
+#                  C: sources disagree on the date or on a key fact (the disagreement is stated in the event's limits).
+# first_public     only where a reliable report preceded the official announcement and is used as the event date.
+meta:
+  nvda-2022-08-31-export-licence:
+    group: us-ai-chip-export-policy
+    country: US
+    region: US-China
+    mechanism: export_controls
+    secondary: [us_china_trade]
+    magnitude: {level: high, basis: "First licence requirement for A100 and H100 to China; about $400m of quarterly sales flagged"}
+    geopolitics: [us_china_tech_controls]
+    political: [us_biden]
+    timing_basis: documented
+    expectations: {status: unknown, evidence: "The government notice was five days older than the public disclosure"}
+    evidence_quality: A
+    why: "The US government restricted sales of leading AI accelerators to China on national-security grounds."
+    afterwards: "Later rules in October 2023 and April 2025 widened the restrictions."
+  nvda-2023-05-24-guidance:
+    group: nvda-2023-05-24-guidance
+    country: US
+    region: Global
+    mechanism: guidance_earnings
+    secondary: [ai_capex]
+    magnitude: {level: high, basis: "Guidance of about $11bn against about $7.15bn expected"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: new, evidence: "Guidance was far above consensus"}
+    evidence_quality: A
+    why: "Demand for AI accelerators from cloud and internet companies rose sharply."
+    afterwards: "Revenue guidance was raised again in August 2023 and February 2024."
+  nvda-2023-10-17-bis-rules:
+    group: us-ai-chip-export-policy
+    country: US
+    region: US-China
+    mechanism: export_controls
+    secondary: [us_china_trade]
+    magnitude: {level: medium, basis: "China-specific A800 and H800 versions brought under licence; company expected no meaningful near-term hit"}
+    geopolitics: [us_china_tech_controls]
+    political: [us_biden]
+    timing_basis: assumed
+    expectations: {status: unknown, evidence: "Whether details leaked before publication was not verified"}
+    evidence_quality: B
+    why: "The US closed the loophole created by slower chip versions designed for China."
+    afterwards: "NVIDIA redesigned products for the Chinese market; further rules followed in 2025."
+  nvda-2025-01-27-deepseek:
+    group: ai-model-efficiency-shock-2025
+    country: CN
+    region: Global
+    mechanism: ai_capex
+    secondary: []
+    magnitude: {level: high, basis: "NVIDIA's market value fell by about $589bn, a record one-day loss, as reported"}
+    geopolitics: [us_china_tech_controls]
+    political: [us_trump_2]
+    timing_basis: assumed
+    expectations: {status: new, evidence: "News built up before the Monday open"}
+    evidence_quality: B
+    why: "A Chinese lab showed a competitive model trained with far less compute, questioning future chip demand."
+    afterwards: "Hyperscalers kept raising capital spending plans in the following quarters."
+  nvda-2025-04-15-h20-licence:
+    group: us-ai-chip-export-policy
+    country: US
+    region: US-China
+    mechanism: export_controls
+    secondary: [us_china_trade]
+    magnitude: {level: high, basis: "A $5.5bn charge for H20 inventory and commitments"}
+    geopolitics: [us_china_tech_controls, us_tariff_regime_2025]
+    political: [us_trump_2]
+    timing_basis: documented
+    expectations: {status: unknown, evidence: "The government notice preceded the disclosure by six days"}
+    evidence_quality: A
+    why: "The US required licences for H20 sales to China, effectively halting them."
+    afterwards: "NVIDIA said in July 2025 it would resume H20 sales after receiving assurances."
+  aapl-2019-01-02-guidance-cut:
+    group: aapl-2019-01-02-guidance-cut
+    country: US
+    region: China
+    mechanism: guidance_earnings
+    secondary: [china_demand]
+    magnitude: {level: high, basis: "A rare mid-quarter revision of revenue guidance, citing China"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: documented
+    expectations: {status: new, evidence: "A rare mid-quarter revision"}
+    evidence_quality: A
+    why: "Weaker iPhone demand in Greater China during the trade war."
+    afterwards: "Apple's following results showed a recovery in services and wearables."
+  aapl-2019-05-05-china-tariffs:
+    group: us-china-trade-war-2019
+    country: US
+    region: US-China
+    mechanism: us_china_trade
+    secondary: [tariffs]
+    magnitude: {level: high, basis: "Announced a rise of the tariff on $200bn of Chinese goods from 10% to 25%"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: assumed
+    expectations: {status: new, evidence: "Markets had been calm; the announcement came by social media on a weekend"}
+    evidence_quality: B
+    why: "The trade negotiation with China broke down and tariffs were threatened to rise."
+    afterwards: "Tariffs were extended in stages; iPhones were delayed from the list in August 2019."
+  aapl-2020-02-17-covid-guidance:
+    group: covid-2020
+    country: CN
+    region: China
+    mechanism: guidance_earnings
+    secondary: [china_demand, taiwan_supply]
+    magnitude: {level: medium, basis: "Apple said it would not meet its revenue guidance because of reduced iPhone supply and China demand"}
+    geopolitics: [covid_disruption]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: unknown, evidence: "US markets were closed on 17 February"}
+    evidence_quality: A
+    why: "Covid-19 closed factories and stores in China."
+    afterwards: "Markets fell sharply in late February and March 2020 as the pandemic spread."
+  aapl-2024-03-21-doj-suit:
+    group: aapl-2024-03-21-doj-suit
+    country: US
+    region: US
+    mechanism: antitrust_regulation
+    secondary: []
+    magnitude: {level: medium, basis: "US Justice Department lawsuit alleging a smartphone monopoly"}
+    geopolitics: [none]
+    political: [us_biden]
+    timing_basis: documented
+    expectations: {status: anticipated, evidence: "Media had reported the planned suit shortly before the filing"}
+    evidence_quality: A
+    why: "US regulators challenged Apple's control of the iPhone ecosystem."
+    afterwards: "The case continued; the effect on revenue was not immediate."
+  all-2025-04-02-reciprocal-tariffs:
+    group: us-tariff-regime-2025
+    country: US
+    region: Global
+    mechanism: tariffs
+    secondary: [us_china_trade]
+    magnitude: {level: high, basis: "Broad reciprocal tariffs with headline rates higher than many expected"}
+    geopolitics: [us_tariff_regime_2025]
+    political: [us_trump_2]
+    timing_basis: documented
+    expectations: {status: partially_anticipated, evidence: "A tariff announcement was scheduled; the rates exceeded expectations"}
+    evidence_quality: B
+    why: "The US imposed reciprocal tariffs on most trading partners."
+    afterwards: "A 90-day pause followed on 9 April 2025."
+  mbg-2018-06-20-profit-warning:
+    group: mbg-2018-06-20-profit-warning
+    country: DE
+    region: Europe
+    mechanism: guidance_earnings
+    secondary: [tariffs, us_china_trade, china_demand]
+    magnitude: {level: high, basis: "Outlook cut for vans and cars; BMW and Volkswagen left outlooks unchanged"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: documented
+    expectations: {status: new, evidence: "BMW and Volkswagen left their outlooks unchanged"}
+    evidence_quality: A
+    why: "Higher costs, trade tensions and weaker van demand."
+    afterwards: "A second warning followed in October 2018."
+  mbg-2018-10-19-profit-warning:
+    group: mbg-2018-10-19-profit-warning
+    country: DE
+    region: Europe
+    mechanism: guidance_earnings
+    secondary: []
+    magnitude: {level: medium, basis: "Second profit warning of the year"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: documented
+    expectations: {status: new, evidence: "Second warning of the year"}
+    evidence_quality: A
+    why: "Weaker car margins and emissions-test related costs."
+    afterwards: "Further warnings followed in 2019."
+  mbg-2023-09-13-eu-ev-probe:
+    group: eu-china-ev-trade-2023-24
+    country: EU
+    region: EU-China
+    mechanism: ev_policy
+    secondary: [china_demand, us_china_trade]
+    magnitude: {level: medium, basis: "An anti-subsidy investigation into Chinese EV imports, with retaliation risk"}
+    geopolitics: [eu_china_trade]
+    political: [eu_green_deal]
+    timing_basis: assumed
+    expectations: {status: anticipated, evidence: "France had been pushing for an investigation beforehand"}
+    evidence_quality: B
+    why: "The EU opened an investigation into subsidies for Chinese electric vehicles."
+    afterwards: "Provisional duties were set in 2024 and approved in October 2024."
+  mbg-2024-09-19-guidance-cut:
+    group: mbg-2024-09-19-guidance-cut
+    country: DE
+    region: Europe
+    mechanism: guidance_earnings
+    secondary: [china_demand]
+    magnitude: {level: medium, basis: "Guidance cut following a smaller cut in July"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: unknown, evidence: "Following a smaller cut in July"}
+    evidence_quality: A
+    why: "Weaker sales in China and higher costs."
+    afterwards: "China sales fell about 19% in 2025."
+  mbg-2025-03-26-us-auto-tariffs:
+    group: us-tariff-regime-2025
+    country: US
+    region: Global
+    mechanism: tariffs
+    secondary: []
+    magnitude: {level: high, basis: "25% tariff on imported cars and parts"}
+    geopolitics: [us_tariff_regime_2025, eu_us_trade]
+    political: [us_trump_2]
+    timing_basis: documented
+    expectations: {status: anticipated, evidence: "Auto tariffs had been threatened before"}
+    evidence_quality: B
+    why: "The US applied a 25% tariff to imported vehicles."
+    afterwards: "The EU-US framework in July 2025 set the car rate at 15%."
+  nvda-2026-11-23-ceo-reinstated:
+    group: nvda-2026-11-ceo-episode
+    country: US
+    region: US
+    mechanism: corporate_governance
+    secondary: []
+    magnitude: {level: high, basis: "A board reinstated the co-founder as chief executive eleven days after removing him"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: new, evidence: "The reinstatement was not anticipated"}
+    evidence_quality: B
+    why: "A leadership dispute at the board level was reversed."
+    afterwards: "The shares closed up about 31% on the day."
+  nvda-2018-11-15-guidance-cut:
+    group: nvda-2018-11-15-guidance-cut
+    country: US
+    region: Global
+    mechanism: guidance_earnings
+    secondary: [consumer_demand]
+    magnitude: {level: high, basis: "Revenue guidance of about $2.7bn against about $3.4bn expected"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: documented
+    expectations: {status: new, evidence: "Guidance was about 20% below the analyst average"}
+    evidence_quality: B
+    why: "Channel inventory from the crypto-mining boom depressed gaming sales."
+    afterwards: "Management expected one or two quarters to work through the inventory."
+  nvda-2022-08-08-preliminary-q2:
+    group: nvda-2022-08-08-preliminary-q2
+    country: US
+    region: Global
+    mechanism: guidance_earnings
+    secondary: [consumer_demand]
+    magnitude: {level: high, basis: "Revenue of $6.70bn against its own outlook of $8.10bn"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: new, evidence: "A pre-announcement on the company's own initiative"}
+    evidence_quality: A
+    why: "Gaming sell-through weakened and channel inventory had to be adjusted."
+    afterwards: "Data Center revenue overtook gaming in the following quarters."
+  nvda-2023-08-23-q2-fy24:
+    group: nvda-2023-08-23-q2-fy24
+    country: US
+    region: Global
+    mechanism: guidance_earnings
+    secondary: [ai_capex]
+    magnitude: {level: high, basis: "Revenue of $13.51bn and guidance of $16.00bn, above analyst estimates"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: partially_anticipated, evidence: "Expectations were already high after the May 2023 guidance"}
+    evidence_quality: A
+    why: "Continued demand for AI accelerators."
+    afterwards: "Revenue guidance rose again in the following quarters."
+  nvda-2024-02-21-q4-fy24:
+    group: nvda-2024-02-21-q4-fy24
+    country: US
+    region: Global
+    mechanism: guidance_earnings
+    secondary: [ai_capex]
+    magnitude: {level: medium, basis: "Revenue of $22.1bn against about $20.6bn expected"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: partially_anticipated, evidence: "A beat against an elevated consensus"}
+    evidence_quality: A
+    why: "Continued demand for AI accelerators."
+    afterwards: "Guidance of $24bn for the next quarter."
+  nvda-2025-01-13-ai-diffusion-rule:
+    group: us-ai-chip-export-policy
+    country: US
+    region: Global
+    mechanism: export_controls
+    secondary: [ai_capex]
+    magnitude: {level: medium, basis: "A global framework restricting exports to most countries; NVIDIA called it an overreach"}
+    geopolitics: [us_china_tech_controls]
+    political: [us_biden]
+    timing_basis: assumed
+    expectations: {status: unknown, evidence: "Whether details leaked earlier was not verified"}
+    evidence_quality: A
+    why: "The outgoing administration set a tiered framework for exports of advanced chips and models."
+    afterwards: "The rule was rescinded in May 2025 before taking effect."
+  nvda-2025-05-13-diffusion-rescinded:
+    group: us-ai-chip-export-policy
+    country: US
+    region: Global
+    mechanism: export_controls
+    secondary: [ai_capex]
+    magnitude: {level: medium, basis: "Rule withdrawn; Gulf chip deals announced the same week"}
+    geopolitics: [us_china_tech_controls]
+    political: [us_trump_2]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "Axios reported on 7 May that the rule would be scrapped"}
+    evidence_quality: C
+    why: "The administration preferred bilateral deals to a global framework."
+    afterwards: "A replacement framework was promised and Gulf supply deals were announced."
+  nvda-2025-07-14-h20-resume:
+    group: us-ai-chip-export-policy
+    country: US
+    region: US-China
+    mechanism: export_controls
+    secondary: [us_china_trade, china_demand]
+    magnitude: {level: medium, basis: "Reversal of the April licence requirement on H20; estimates of revenue at risk ranged $10-16bn"}
+    geopolitics: [us_china_tech_controls]
+    political: [us_trump_2]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "Reports tied the change to a meeting between Jensen Huang and the US president the week before"}
+    evidence_quality: B
+    why: "The administration linked chip access to the ongoing trade negotiations with China."
+    afterwards: "Licences were to be granted; later policy remained changeable."
+  nvda-2022-02-07-arm-terminated:
+    group: nvda-2022-02-07-arm-terminated
+    country: UK
+    region: US-UK
+    mechanism: antitrust_regulation
+    secondary: []
+    magnitude: {level: medium, basis: "A roughly $40bn acquisition cancelled"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: anticipated, evidence: "Regulatory opposition had been public for months"}
+    evidence_quality: C
+    why: "UK and US regulators opposed the deal."
+    afterwards: "SoftBank listed Arm in 2023."
+  nvda-2024-04-03-taiwan-quake:
+    group: taiwan-quake-2024
+    country: TW
+    region: Taiwan
+    mechanism: taiwan_supply
+    secondary: []
+    magnitude: {level: medium, basis: "Taiwan's biggest earthquake in 25 years; tool recovery above 70% within 10 hours"}
+    geopolitics: [taiwan_risk]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: new, evidence: "A natural event"}
+    evidence_quality: B
+    why: "An earthquake briefly interrupted chip production at TSMC."
+    afterwards: "Equipment was largely recovered by 5 April; NVIDIA saw no supply impact."
+  aapl-2018-11-01-unit-sales:
+    group: aapl-2018-11-01-unit-sales
+    country: US
+    region: Global
+    mechanism: guidance_earnings
+    secondary: [consumer_demand]
+    magnitude: {level: medium, basis: "46.9m iPhones against about 47.6m expected and a weak holiday forecast"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: documented
+    expectations: {status: new, evidence: "The disclosure change surprised analysts"}
+    evidence_quality: B
+    why: "Softer demand for the higher-priced new iPhones and a decision to stop disclosing units."
+    afterwards: "Apple cut guidance again in January 2019."
+  aapl-2019-08-13-tariff-delay:
+    group: us-china-trade-war-2019
+    country: US
+    region: US-China
+    mechanism: tariffs
+    secondary: [us_china_trade]
+    magnitude: {level: medium, basis: "A 10% tariff on phones, laptops and consoles delayed from 1 September to 15 December"}
+    geopolitics: [us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: assumed
+    expectations: {status: unknown, evidence: "A tariff list change in an escalating trade war"}
+    evidence_quality: B
+    why: "The administration removed consumer electronics for the holiday season."
+    afterwards: "The December tariffs on these goods were later cancelled after a phase-one deal."
+  aapl-2021-09-10-epic-ruling:
+    group: aapl-2021-09-10-epic-ruling
+    country: US
+    region: US
+    mechanism: antitrust_regulation
+    secondary: []
+    magnitude: {level: low, basis: "Apple won nine of ten counts; an anti-steering injunction followed"}
+    geopolitics: [none]
+    political: [us_biden]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "A trial outcome that markets had weighed for months"}
+    evidence_quality: B
+    why: "A court found Apple's anti-steering rules anticompetitive."
+    afterwards: "The injunction was contested for years afterwards."
+  aapl-2022-11-06-zhengzhou:
+    group: aapl-2022-11-06-zhengzhou
+    country: CN
+    region: China
+    mechanism: china_manufacturing
+    secondary: [china_demand]
+    magnitude: {level: medium, basis: "The main iPhone 14 Pro plant operating at significantly reduced capacity"}
+    geopolitics: [covid_disruption]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: partially_anticipated, evidence: "Lockdown and worker-unrest reports had been public in the preceding days"}
+    evidence_quality: A
+    why: "Covid restrictions and unrest at the Zhengzhou assembly site."
+    afterwards: "Apple said demand remained strong; shipment delays eased later."
+  aapl-2023-09-06-china-iphone-officials:
+    group: aapl-2023-09-06-china-iphone-officials
+    country: CN
+    region: China
+    mechanism: china_demand
+    secondary: [us_china_trade]
+    magnitude: {level: medium, basis: "A reported ban for central-government officials, later reported to widen"}
+    geopolitics: [us_china_trade_war]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: new, evidence: "A press report, not an official announcement"}
+    evidence_quality: B
+    why: "Beijing restricted foreign phones in government work, in a period of US-China tech tension."
+    afterwards: "Reports of a widening restriction followed the next day."
+  aapl-2024-03-04-eu-music-fine:
+    group: aapl-2024-03-04-eu-music-fine
+    country: EU
+    region: EU
+    mechanism: antitrust_regulation
+    secondary: []
+    magnitude: {level: low, basis: "A EUR 1.8bn fine, small against Apple's cash flows"}
+    geopolitics: [none]
+    political: [eu_green_deal]
+    timing_basis: assumed
+    expectations: {status: anticipated, evidence: "The fine had been reported in advance"}
+    evidence_quality: B
+    why: "The European Commission found abuse of dominance in music streaming app distribution."
+    afterwards: "Apple said it would appeal; the Digital Markets Act took effect."
+  aapl-2024-06-10-wwdc-apple-intelligence:
+    group: aapl-2024-06-10-wwdc
+    country: US
+    region: Global
+    mechanism: product_cycle
+    secondary: [ai_capex]
+    magnitude: {level: high, basis: "Best single day for the shares since November 2022, per reports"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: partially_anticipated, evidence: "AI features had been widely expected; their form was the news"}
+    evidence_quality: B
+    why: "Apple set out its AI strategy and tied it to device upgrades."
+    afterwards: "Analysts raised price targets in the following weeks."
+  aapl-2025-04-09-tariff-pause:
+    group: us-tariff-regime-2025
+    country: US
+    region: Global
+    mechanism: tariffs
+    secondary: [us_china_trade]
+    magnitude: {level: high, basis: "A 90-day pause on most reciprocal tariffs and a China rate of 125%"}
+    geopolitics: [us_tariff_regime_2025]
+    political: [us_trump_2]
+    timing_basis: documented
+    expectations: {status: new, evidence: "A reversal announced mid-session"}
+    evidence_quality: B
+    why: "The administration paused tariffs amid a bond and equity sell-off."
+    afterwards: "Gains were partly given back the next day."
+  aapl-2025-05-23-iphone-tariff-threat:
+    group: us-tariff-regime-2025
+    country: US
+    region: US-India
+    mechanism: tariffs
+    secondary: [us_china_trade]
+    magnitude: {level: medium, basis: "A threatened tariff of at least 25% on iPhones not made in the US"}
+    geopolitics: [us_tariff_regime_2025]
+    political: [us_trump_2]
+    timing_basis: documented
+    expectations: {status: new, evidence: "A social-media post with no legal detail"}
+    evidence_quality: B
+    why: "The administration pressed for domestic iPhone manufacturing."
+    afterwards: "No such tariff was imposed in the period studied."
+  aapl-2025-08-06-us-investment-pledge:
+    group: us-tariff-regime-2025
+    country: US
+    region: US
+    mechanism: tariffs
+    secondary: []
+    magnitude: {level: medium, basis: "A $100bn addition to a $500bn pledge and an exemption from a planned chip tariff"}
+    geopolitics: [us_tariff_regime_2025]
+    political: [us_trump_2]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "Reporting of an expected announcement preceded the briefing"}
+    evidence_quality: B
+    why: "Apple traded US investment for protection from a planned chip tariff."
+    afterwards: "The exemption's final form was not verified."
+  mbg-2019-05-15-auto-tariff-delay:
+    group: us-china-trade-war-2019
+    country: US
+    region: EU-US
+    mechanism: tariffs
+    secondary: []
+    magnitude: {level: high, basis: "A threatened tariff of up to 25% on cars delayed by 180 days; German carmakers rose 5-7%"}
+    geopolitics: [eu_us_trade, us_china_trade_war]
+    political: [us_trump_1]
+    timing_basis: documented
+    first_public: {date: 2019-05-15, note: "Reports citing sources on 15 May preceded the official announcement of 17 May"}
+    expectations: {status: partially_anticipated, evidence: "The first reliable report preceded the official announcement by two days"}
+    evidence_quality: B
+    why: "The administration chose negotiation over imposing auto tariffs before the deadline."
+    afterwards: "The EU and US reached a framework only in July 2025."
+  mbg-2019-07-12-profit-warning:
+    group: mbg-2019-07-12-profit-warning
+    country: DE
+    region: Europe
+    mechanism: guidance_earnings
+    secondary: [ev_policy]
+    magnitude: {level: medium, basis: "Fourth outlook cut in 13 months; one-off charges of about EUR 4.2bn reported"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "Previous warnings in June had flagged high provisions"}
+    evidence_quality: B
+    why: "Diesel emissions probes and Takata airbag recall provisions."
+    afterwards: "The company announced a cost-cutting programme."
+  mbg-2021-04-21-chip-shortage-hours:
+    group: chip-shortage-2021
+    country: DE
+    region: Europe
+    mechanism: semiconductor_shortage
+    secondary: []
+    magnitude: {level: medium, basis: "Up to 18,500 workers on shorter hours"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: anticipated, evidence: "Chip-related stoppages had been reported since January"}
+    evidence_quality: B
+    why: "A semiconductor shortage after supplier disruptions in February 2021."
+    afterwards: "The shortage lasted through 2021 and into 2022."
+  mbg-2022-06-08-eu-combustion-vote:
+    group: eu-ice-phase-out
+    country: EU
+    region: EU
+    mechanism: ev_policy
+    secondary: []
+    magnitude: {level: medium, basis: "Parliament position for a 100% CO2 cut for new cars by 2035"}
+    geopolitics: [none]
+    political: [eu_green_deal]
+    timing_basis: assumed
+    expectations: {status: anticipated, evidence: "The Commission had proposed the rule in 2021"}
+    evidence_quality: B
+    why: "The EU Parliament backed the end of new combustion-engine car sales from 2035."
+    afterwards: "Member states agreed in 2023 with an e-fuels carve-out."
+  mbg-2023-12-16-german-ev-subsidy-end:
+    group: german-ev-subsidy-2023
+    country: DE
+    region: Germany
+    mechanism: ev_policy
+    secondary: []
+    magnitude: {level: medium, basis: "A subsidy of up to EUR 4,500 ended with immediate effect"}
+    geopolitics: [none]
+    political: [none]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "Budget uncertainty after the court ruling had been reported since mid-November"}
+    evidence_quality: B
+    why: "A Constitutional Court ruling left a hole in the federal budget."
+    afterwards: "Registrations of electric cars fell in Germany in 2024."
+  mbg-2024-10-04-eu-china-ev-tariff-vote:
+    group: eu-china-ev-trade-2023-24
+    country: EU
+    region: EU-China
+    mechanism: china_demand
+    secondary: [us_china_trade]
+    magnitude: {level: medium, basis: "Duties up to 35.3% on Chinese-built EVs; Germany voted against"}
+    geopolitics: [eu_china_trade]
+    political: [eu_green_deal]
+    timing_basis: assumed
+    expectations: {status: anticipated, evidence: "The outcome was widely expected; Germany's vote was the news"}
+    evidence_quality: B
+    why: "The EU responded to subsidised Chinese EV imports, with retaliation risk for German carmakers."
+    afterwards: "Talks with China continued until the end of October."
+  mbg-2025-07-27-eu-us-trade-deal:
+    group: us-tariff-regime-2025
+    country: US
+    region: EU-US
+    mechanism: tariffs
+    secondary: []
+    magnitude: {level: high, basis: "The US car tariff on EU vehicles cut from 27.5% to 15%"}
+    geopolitics: [us_tariff_regime_2025, eu_us_trade]
+    political: [us_trump_2]
+    timing_basis: assumed
+    expectations: {status: partially_anticipated, evidence: "A 15% outcome had been signalled in the days before; the deadline was 1 August"}
+    evidence_quality: B
+    why: "The US and EU agreed a framework before the 1 August deadline."
+    afterwards: "Steel and aluminium stayed at 50%."
+  mbg-2026-02-12-fy2025-results:
+    group: mbg-2026-02-12-fy2025-results
+    country: DE
+    region: Europe
+    mechanism: guidance_earnings
+    secondary: [china_demand, tariffs]
+    magnitude: {level: medium, basis: "Operating profit down 57% to EUR 5.8bn and a 3-5% cars margin target for 2026"}
+    geopolitics: [us_tariff_regime_2025]
+    political: [none]
+    timing_basis: documented
+    expectations: {status: partially_anticipated, evidence: "Sales had been reported in January; the profit miss and the 2026 range were new"}
+    evidence_quality: B
+    why: "Tariffs, currency effects and competition in China."
+    afterwards: "Management said China sales would stay below 2025 levels in 2026."

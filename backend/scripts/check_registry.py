@@ -3,7 +3,8 @@ CI guard for the forecast registry.
 
     python scripts/check_registry.py [BASE_REF]
 
-1. Verifies hashes, chains, snapshot numbering and immutable fields of forecasts/registry.jsonl.
+1. Verifies hashes, chains, snapshot numbering and immutable fields of forecasts/registry.jsonl, and the full chain of
+   forecasts/news_predictions.jsonl (the next-news ledger).
 2. If BASE_REF is given (e.g. origin/main), checks that registry.jsonl and resolutions.jsonl were only appended to.
 Exit code 1 on any problem.
 """
@@ -12,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from meridian import ledger as news_ledger  # noqa: E402
 from meridian import registry  # noqa: E402
 from meridian.paths import REGISTRY_FILE, REPO_ROOT, RESOLUTIONS_FILE  # noqa: E402
 
@@ -27,8 +29,9 @@ def main() -> int:
     for i, r in enumerate(registry.resolutions(RESOLUTIONS_FILE), 1):
         if r.get("hash") != registry.record_hash(r):
             problems.append(f"resolutions line {i}: hash mismatch")
+    problems += [f"{news_ledger.LEDGER_FILE.name}: {p}" for p in news_ledger.Ledger().verify()]
     if len(sys.argv) > 1:
-        for path in (REGISTRY_FILE, RESOLUTIONS_FILE):
+        for path in (REGISTRY_FILE, RESOLUTIONS_FILE, news_ledger.LEDGER_FILE):
             old = base_text(sys.argv[1], path)
             if old is not None:
                 new = path.read_text(encoding="utf-8") if path.exists() else ""

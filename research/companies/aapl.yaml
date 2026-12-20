@@ -3,7 +3,11 @@ series: aapl
 name: Apple Inc.
 exchange: NASDAQ
 currency: USD
-benchmarks: {primary: spx, sector: ndx, other: []}
+benchmarks: {primary: spx, sector: ndx, other: [rsp]}
+benchmark_contamination:
+  spx: "Contains AAPL (a large weight); market-adjusted returns understate its own news effect."
+  ndx: "Contains AAPL, one of its largest weights."
+  rsp: "Equal-weight S&P 500: AAPL is about 0.2% of it, so it is the least contaminated broad benchmark (used for robustness)."
 factors: [ndx, us_10y, usdcny, vix]
 factor_rationale: >
   NASDAQ-100 for the market Apple trades with, the US 10-year yield for valuation, USD/CNY because China is both a

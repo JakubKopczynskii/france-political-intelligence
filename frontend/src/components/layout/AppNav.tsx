@@ -13,6 +13,7 @@ const PRIMARY = [
   { href: '/radar', label: 'Probability Radar', short: 'Radar', icon: Target },
   { href: '/history', label: 'Historical Echoes', short: 'History', icon: History },
   { href: '/coverage', label: 'Stocks in the News', short: 'Stocks', icon: LineChart },
+  { href: '/news-evolution', label: 'News Evolution', short: 'Next', icon: LineChart },
   { href: '/markets', label: 'Market Impact', short: 'Markets', icon: LineChart },
   { href: '/scenarios', label: 'Economic Scenarios', short: 'Scenarios', icon: GitBranch },
   { href: '/tracker', label: 'Prediction Tracker', short: 'Tracker', icon: Gauge },

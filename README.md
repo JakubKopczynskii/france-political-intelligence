@@ -91,7 +91,7 @@ Every source, its licence, terms status and redistribution rule is in [`research
 | ECB Data Portal | Euro yields, FX, euro-area HICP | Values |
 | ONS | UK CPI | Values |
 | US EIA | Brent spot | Values |
-| Yahoo Finance (yfinance, unofficial) | Equity indices, gold | Changes and indexed paths only, never levels |
+| Yahoo Finance (yfinance, unofficial) | Equity indices, an equal-weight S&P 500 ETF, gold, prices of NVDA, AAPL and MBG.DE | Changes and indexed paths only, never levels |
 | Official RSS/Atom feeds | Today's Intelligence | Headline, link and official summary |
 | GDELT (optional) | Discovery of publisher coverage | Headline and link only |
 
@@ -102,6 +102,7 @@ No paywalled content is collected, nothing is sent to external services beyond t
 ## How it is built
 
 - `backend/meridian/`: the engine. `series.py` (data providers with polite caching), `news.py`, `research.py` (knowledge base, validation, matching), `markets.py` (board, event study, factor model), `forecasting.py` (models, resolution, scoring), `registry.py` (append-only hash chain), `publish.py` (static JSON).
+- Company coverage (NVDA, AAPL, MBG.DE, `/coverage`): `equity.py` (event studies, baselines, factor models), `events_meta.py` (event metadata, independence clusters, effective sample size), `similarity.py` (analogue scoring), `coverage.py` (relevance, importance, impact tiers), `forecast_validation.py` (walk-forward tests and promotion thresholds), `dataquality.py`, `bigcycle.py`, `sessions.py`. See `docs/NEWS_METHODOLOGY.md` and `docs/PHASE2_AUDIT.md`. No company model is validated; every number is labelled experimental or descriptive.
 - `research/`: content as code. Mechanisms, attributes, cases, themes, bibliography and source register in YAML, validated by tests.
 - `forecasts/`: the public forecast registry. Lines are only ever appended.
 - `frontend/`: Next.js 14. Meridian pages are rendered from the published JSON at build time.

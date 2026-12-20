@@ -4,6 +4,10 @@ name: Mercedes-Benz Group AG
 exchange: Xetra (Deutsche Börse)
 currency: EUR
 benchmarks: {primary: dax, sector: exv5, other: [stoxx600]}
+benchmark_contamination:
+  dax: "Contains MBG (a mid-sized weight, about 3-4%); mild contamination."
+  exv5: "Contains MBG as one of a handful of large holdings; the sector benchmark is strongly contaminated."
+  stoxx600: "Contains MBG at well under 1%, so it is the least contaminated benchmark (used for robustness)."
 factors: [dax, exv5, eurusd, usdcny, ea_10y_aaa, brent]
 factor_rationale: >
   DAX for the home market, the STOXX Europe 600 Automobiles & Parts ETF for the sector, EUR/USD and USD/CNY for

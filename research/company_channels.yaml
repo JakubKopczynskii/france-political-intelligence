@@ -72,3 +72,18 @@ channels:
     kind: corporate
     description: Changes of chief executive or board decisions that change how investors judge strategy and execution.
     keywords: ["chief executive", CEO, "board of directors", ousted, reinstated, succession, "steps down", resigns]
+  - id: china_manufacturing
+    label: China manufacturing and assembly disruption
+    kind: supply
+    description: Lockdowns, labour unrest or restrictions at assembly sites in China that delay shipments.
+    keywords: [Foxconn, Zhengzhou, "iPhone assembly", "assembly plant", "Covid restrictions", lockdown, "supply chain disruption", "factory shutdown"]
+  - id: semiconductor_shortage
+    label: Semiconductor shortage
+    kind: supply
+    description: Shortages of chips that stop or slow vehicle and device production.
+    keywords: ["chip shortage", "semiconductor shortage", "chips shortage", Nexperia, "short-time work", "production halt"]
+  - id: product_cycle
+    label: Product launches and cycles
+    kind: corporate
+    description: Developer conferences, new product launches and upgrade cycles that change expected demand.
+    keywords: [WWDC, "Apple Intelligence", "iPhone launch", "new iPhone", Blackwell, "product launch", GTC, keynote]

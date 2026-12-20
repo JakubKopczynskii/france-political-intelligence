@@ -258,3 +258,442 @@ events:
     sources:
       - {title: "Stock market today: Dow, S&P 500, Nasdaq post best day since April 2025 as Nvidia stock soars 31%", publisher: Yahoo Finance, url: "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-surge-after-nvidia-reinstates-jensen-huang-182039397.html"}
       - {title: "Nvidia's 31% Surge Exposes Wall Street's Growing Stock Trap", publisher: Bloomberg, url: "https://www.bloomberg.com/news/articles/2026-11-23/nvidia-s-comeback-exposes-the-trap-gripping-stock-investors"}
+
+  # ---- Phase 2 additions (researched 2026-12-20; each confirmed by at least two sources; timing_basis is in company_event_meta.yaml) ----
+  - id: nvda-2018-11-15-guidance-cut
+    date: 2018-11-15
+    title: NVIDIA guides fourth-quarter revenue far below expectations as crypto-era inventory weighs on gaming
+    kind: earnings
+    summary: >
+      NVIDIA forecast fourth-quarter revenue of about $2.7bn, against an analyst average of about $3.4bn. Management said
+      gaming was short of expectations because channel inventory left over from the crypto-mining boom took longer to sell
+      through than expected. Inventory had risen to $1.42bn from $1.09bn three months earlier.
+    companies:
+      NVDA: {role: direct, channels: [guidance_earnings, consumer_demand], direction: adverse, timing: after_close}
+    context: {surprise: high, anticipated: no, note: "Guidance was about 20% below the analyst average."}
+    confounders: ["A broad market sell-off followed on the next trading day."]
+    limits: ["Sources differ on the revenue growth rate; the $3.18bn quarterly revenue figure is consistent."]
+    sources:
+      - {title: "Nvidia stock plunges as crypto hangover weighs on revenue growth", publisher: Fortune, url: "https://fortune.com/2018/11/15/nvidia-stock-plunges-crypto-hangover-weighs-revenue-growth/"}
+      - {title: "Nvidia gives lackluster forecast on inventory, shares plunge", publisher: BNN Bloomberg, url: "https://www.bnnbloomberg.ca/nvidia-gives-lackluster-forecast-on-inventory-shares-plunge-1.1169123"}
+      - {title: "Why NVIDIA stock dropped 22% in November", publisher: Fox Business, url: "https://www.foxbusiness.com/markets/why-nvidia-stock-dropped-22-in-november"}
+  - id: nvda-2022-08-08-preliminary-q2
+    date: 2022-08-08
+    title: NVIDIA pre-announces second-quarter revenue of $6.7bn against an outlook of $8.1bn
+    kind: earnings
+    summary: >
+      NVIDIA published preliminary results: revenue of about $6.70bn versus its own outlook of $8.10bn, mainly because
+      gaming revenue fell about 44% sequentially to about $2.04bn as sell-through weakened. Data Center revenue was
+      $3.81bn. It expected about $1.32bn of charges, mostly inventory-related.
+    companies:
+      NVDA: {role: direct, channels: [guidance_earnings, consumer_demand], direction: adverse, timing: after_close}
+    context: {surprise: high, anticipated: no, note: "A pre-announcement on the company's own initiative."}
+    confounders: ["Other market news on the day is not separated."]
+    limits: ["The sources do not state whether the share fall happened in extended or regular trading, so the session is an assumption."]
+    sources:
+      - {title: "NVIDIA Announces Preliminary Financial Results for Second Quarter Fiscal 2023", publisher: NVIDIA, url: "https://nvidianews.nvidia.com/news/nvidia-announces-preliminary-financial-resultsfor-second-quarter-fiscal-2023"}
+      - {title: "Nvidia warns on second-quarter revenue, shares dip", publisher: CNBC, url: "https://www.cnbc.com/2022/08/08/nvidia-warns-on-second-quarter-revenue-shares-dip.html"}
+  - id: nvda-2023-08-23-q2-fy24
+    date: 2023-08-23
+    title: NVIDIA reports record $13.5bn revenue and guides the next quarter to $16bn
+    kind: earnings
+    summary: >
+      Second-quarter fiscal 2024 revenue was a record $13.51bn, Data Center revenue $10.32bn, and third-quarter revenue
+      was guided to $16.00bn plus or minus 2%, above analyst estimates. Shares rose about 8% in after-hours trading.
+    companies:
+      NVDA: {role: direct, channels: [guidance_earnings, ai_capex], direction: favourable, timing: after_close}
+    context: {surprise: high, anticipated: partly, note: "Expectations were already high after the May 2023 guidance."}
+    confounders: ["Other news in the window is not separated."]
+    limits: ["After-hours move is not the next-day close."]
+    sources:
+      - {title: "NVIDIA Announces Financial Results for Second Quarter Fiscal 2024", publisher: NVIDIA, url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2024"}
+      - {title: "Nvidia stock soars as AI-powered earnings and guidance crush estimates", publisher: Motley Fool, url: "https://www.fool.com/investing/2023/08/23/nvidia-stock-soars-as-ai-powered-earnings-and-guid"}
+  - id: nvda-2024-02-21-q4-fy24
+    date: 2024-02-21
+    title: NVIDIA reports $22.1bn quarterly revenue, up 265%, and guides to $24bn
+    kind: earnings
+    summary: >
+      Fourth-quarter fiscal 2024 revenue was $22.1bn against about $20.6bn expected, Data Center $18.4bn, and
+      first-quarter guidance was $24bn. Shares rose about 9% in after-hours trading and rallied the next day.
+    companies:
+      NVDA: {role: direct, channels: [guidance_earnings, ai_capex], direction: favourable, timing: after_close}
+    context: {surprise: medium, anticipated: partly, note: "A beat against an elevated consensus."}
+    confounders: ["Other news in the window is not separated."]
+    limits: ["The quarter ended 28 January 2024 per NVIDIA; one outlet says 31 January."]
+    sources:
+      - {title: "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2024", publisher: NVIDIA, url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024"}
+      - {title: "Nvidia's stock soars after AI boom lifts revenue 265%", publisher: Fox Business, url: "https://www.foxbusiness.com/markets/nvidias-revenue-soars-265-year-over-year-due-generative-ai-boom"}
+  - id: nvda-2025-01-13-ai-diffusion-rule
+    date: 2025-01-13
+    title: US issues the AI Diffusion rule limiting AI chip exports to most countries
+    kind: policy
+    summary: >
+      The Biden administration issued an interim final rule on AI chip and model exports, easing sales to 18 allies and
+      restricting countries of concern, effective after 120 days. NVIDIA called it a sweeping overreach and said global
+      AI progress was in jeopardy.
+    companies:
+      NVDA: {role: direct, channels: [export_controls, ai_capex], direction: adverse, timing: intraday}
+    context: {surprise: medium, anticipated: unknown, note: "Whether details leaked earlier was not verified."}
+    confounders: ["The day also had other macro news; the rule was set to take effect after a change of administration."]
+    limits: ["Not a ban on sales to China (already restricted); mainly a framework for third countries."]
+    sources:
+      - {title: "NVIDIA Statement on the Biden Administration's Misguided 'AI Diffusion' Rule", publisher: NVIDIA, url: "https://blogs.nvidia.com/blog/ai-policy/"}
+      - {title: "Nvidia blasts Biden's new AI restrictions as 'misguided'", publisher: Tom's Hardware, url: "https://www.tomshardware.com/pc-components/gpus/nvidia-blasts-bidens-new-ai-restrictions-as-misguided-gpu-giant-praises-trumps-hands-off-approach-to-tech-industry"}
+      - {title: "Nvidia says US wants to control global access to AI chips", publisher: The Register, url: "https://www.theregister.com/2025/01/13/nvidia_us_ai_chips/"}
+  - id: nvda-2025-05-13-diffusion-rescinded
+    date: 2025-05-13
+    title: US rescinds the AI Diffusion rule as Gulf chip deals are announced
+    kind: policy
+    summary: >
+      The Commerce Department's Bureau of Industry and Security rescinded the AI Diffusion rule before it took effect on
+      15 May, promising a replacement. The same week NVIDIA and AMD announced large chip supply deals with Saudi Arabia
+      during the US president's Middle East visit.
+    companies:
+      NVDA: {role: direct, channels: [export_controls, ai_capex], direction: favourable, timing: intraday}
+    context: {surprise: medium, anticipated: partly, note: "Axios reported on 7 May that the rule would be scrapped."}
+    confounders: ["Gulf chip deals and a US-China tariff truce announced around the same days."]
+    limits: ["Sources differ on 7 May (report) versus 13 May (formal rescission); 13 May is used."]
+    sources:
+      - {title: "Trump administration rescinds rule limiting AI chip exports to foreign markets", publisher: PBS NewsHour, url: "https://www.pbs.org/newshour/amp/nation/trump-administration-rescinds-rule-limiting-ai-chip-exports-to-foreign-markets"}
+      - {title: "Trump to scrap Biden's AI diffusion rule in win for chipmakers", publisher: Axios, url: "https://www.axios.com/2025/05/07/ai-rule-trump-biden-nvidia"}
+      - {title: "Nvidia celebrates dumping of Biden-era AI chip export rules", publisher: Tom's Hardware, url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-celebrates-dumping-of-biden-era-ai-chip-export-rules-simpler-new-policy-promised"}
+  - id: nvda-2025-07-14-h20-resume
+    date: 2025-07-14
+    title: NVIDIA says it will resume H20 sales to China after receiving US assurances on licences
+    kind: policy
+    summary: >
+      NVIDIA said on Monday 14 July it was filing applications to restart H20 sales to China and that the US government
+      had assured it licences would be granted, reversing the April requirement that had halted the chip's sales.
+    companies:
+      NVDA: {role: direct, channels: [export_controls, us_china_trade, china_demand], direction: favourable, timing: after_close}
+    context: {surprise: medium, anticipated: partly, note: "Reports tied the change to a meeting between Jensen Huang and the US president the week before."}
+    confounders: ["Linked to ongoing US-China trade negotiations."]
+    limits: ["The time of the company's post on 14 July was not verified; after close is assumed."]
+    sources:
+      - {title: "Nvidia is set to resume China chip sales after months of regulatory whiplash", publisher: TechCrunch, url: "https://techcrunch.com/2025/07/14/nvidia-is-set-to-resume-china-chip-sales-after-months-of-regulatory-whiplash"}
+      - {title: "Nvidia will resume H20 AI chip sales to China soon", publisher: NBC News, url: "https://www.nbcnews.com/tech/tech-news/nvidia-will-resume-h20-ai-chip-sales-china-soon-rcna218808"}
+  - id: nvda-2022-02-07-arm-terminated
+    date: 2022-02-07
+    title: NVIDIA and SoftBank terminate the $40bn Arm deal after regulatory challenges
+    kind: regulation
+    summary: >
+      NVIDIA and SoftBank called off the roughly $40bn acquisition of Arm, citing significant regulatory challenges from
+      the UK competition authority, the US FTC and others. SoftBank kept $2bn paid at signing and said it would pursue an
+      Arm IPO; NVIDIA kept its 20-year Arm licence.
+    companies:
+      NVDA: {role: direct, channels: [antitrust_regulation], direction: mixed, timing: after_close}
+    context: {surprise: low, anticipated: yes, note: "Regulatory opposition had been public for months."}
+    confounders: ["Early 2022 was a volatile market for technology stocks."]
+    limits: ["Sources disagree on 7 versus 8 February; direction for NVIDIA is ambiguous (growth option lost, cost avoided)."]
+    sources:
+      - {title: "Nvidia drops acquisition of Arm", publisher: Fortune, url: "https://fortune.com/2022/02/07/nvidia-drops-acquisition-arm-chips-softbank/"}
+      - {title: "SoftBank pulls plug on sale of Arm to Nvidia due to significant challenges", publisher: ITPro, url: "https://www.itpro.com/uk/business-strategy/mergers-and-acquisitions/362181/softbank-pulls-plug-on-arm-sale-over-competition"}
+  - id: nvda-2024-04-03-taiwan-quake
+    date: 2024-04-03
+    title: A magnitude 7.4 earthquake hits Taiwan and briefly halts parts of TSMC production
+    kind: geopolitical
+    summary: >
+      Taiwan's biggest earthquake in 25 years briefly disrupted chip factories. TSMC evacuated staff from some fabs and
+      recovered more than 70% of tool capacity within 10 hours. NVIDIA, TSMC's second-largest customer, said it expected
+      no impact on its supply.
+    companies:
+      NVDA: {role: direct, channels: [taiwan_supply], direction: adverse, timing: pre_market}
+      AAPL: {role: indirect, channels: [taiwan_supply], direction: adverse, timing: pre_market}
+    context: {surprise: high, anticipated: no, note: "A natural event; the risk was physical, not political."}
+    confounders: ["Other market news on the day."]
+    limits: ["A short disruption with no lasting supply effect; direction is the one a reader would have judged at the time.", "The quake struck in the Asian morning, before the US session; this is why the US session of 3 April is used."]
+    sources:
+      - {title: "Taiwan earthquake: chipmakers evacuate, Nvidia sees no supply impact", publisher: Fortune, url: "https://fortune.com/2024/04/03/nvidia-taiwan-earthquake-tsmc-semiconductor-chip-factory-evacuation-jensen-huang/"}
+      - {title: "How a Taiwan quake could affect the world's chip supply", publisher: NPR, url: "https://www.npr.org/2024/04/03/1242564161/taiwan-earthquake-semiconductor-chips-tech"}
+  - id: aapl-2018-11-01-unit-sales
+    date: 2018-11-01
+    title: Apple gives a weak holiday forecast and says it will stop reporting unit sales
+    kind: earnings
+    summary: >
+      Apple sold 46.9 million iPhones in the quarter against about 47.6 million expected, gave an underwhelming holiday
+      forecast, and said it would stop disclosing unit sales of iPhones, iPads and Macs from fiscal 2019. Shares fell as
+      much as 7.5% after hours.
+    companies:
+      AAPL: {role: direct, channels: [guidance_earnings, consumer_demand], direction: adverse, timing: after_close}
+    context: {surprise: medium, anticipated: no, note: "The disclosure change surprised analysts as much as the forecast."}
+    confounders: ["A volatile market in late 2018."]
+    limits: ["Two news items arrived together."]
+    sources:
+      - {title: "Apple will stop disclosing how many iPhones, iPads, and Macs it sells each quarter", publisher: Fortune, url: "https://fortune.com/2018/11/01/apple-stop-disclosing-iphones-ipads-macs-sells-quarter/"}
+      - {title: "Apple to stop reporting iPhone unit sales; stock drops despite record revenue", publisher: NBC News, url: "https://www.nbcnews.com/tech/tech-news/apple-stop-reporting-iphone-unit-sales-stock-drops-despite-record-n930076"}
+  - id: aapl-2019-08-13-tariff-delay
+    date: 2019-08-13
+    title: US delays tariffs on iPhones, laptops and consoles until 15 December
+    kind: policy
+    summary: >
+      The US Trade Representative delayed a planned 10% tariff on cell phones, laptops, game consoles and other consumer
+      goods from China from 1 September to 15 December, removing them for the start of the holiday product cycle.
+    companies:
+      AAPL: {role: direct, channels: [tariffs, us_china_trade], direction: favourable, timing: pre_market}
+    context: {surprise: medium, anticipated: unknown, note: "A tariff list change in an escalating trade war."}
+    confounders: ["Other trade-war headlines the same week."]
+    limits: ["The delay was temporary; the time of the announcement was not verified."]
+    sources:
+      - {title: "Trump delays China tariffs on electronics until December; Apple spikes", publisher: CNBC, url: "https://www.cnbc.com/2019/08/13/trump-delays-china-tariffs-on-electronics-until-december-apple-spikes.html"}
+      - {title: "Apple lifted by delay in US tariffs on electronics made in China", publisher: CBS News, url: "https://www.cbsnews.com/news/apple-lifted-by-delay-in-u-s-tariffs-on-electronics-made-in-china"}
+      - {title: "Tariffs on Apple iPhone and other products delayed until at least Dec. 15", publisher: AppleInsider, url: "https://appleinsider.com/articles/19/08/13/tariffs-on-apple-iphone-and-other-products-delayed-until-at-least-dec-15"}
+  - id: aapl-2021-09-10-epic-ruling
+    date: 2021-09-10
+    title: "Judge rules in Epic v. Apple: anti-steering rules unlawful, Apple wins most other counts"
+    kind: regulation
+    summary: >
+      A US district judge found Apple was not an antitrust monopolist in mobile gaming transactions but that its
+      anti-steering rules were anticompetitive, issuing a permanent injunction. Apple prevailed on nine of ten counts.
+    companies:
+      AAPL: {role: direct, channels: [antitrust_regulation], direction: mixed, timing: intraday}
+    context: {surprise: low, anticipated: partly, note: "A trial outcome that markets had weighed for months."}
+    confounders: ["Other news the same day."]
+    limits: ["Mixed outcome; the time of publication of the ruling was not verified."]
+    sources:
+      - {title: "Apple loses the battle against Epic and must allow alternate in-app purchase methods", publisher: Fortune, url: "https://fortune.com/2021/09/10/apple-epic-games-lawsuit-ruling-app-store/"}
+      - {title: "Judge rules in Fortnite case that Apple must make App Store changes", publisher: Axios, url: "https://www.axios.com/epic-apple-antitrust-suit-mixed-ruling-5b3278f3-1dae-414a-987e-a9269230ec05.html"}
+  - id: aapl-2022-11-06-zhengzhou
+    date: 2022-11-06
+    title: Apple warns that Covid restrictions at the Zhengzhou plant will delay iPhone 14 Pro shipments
+    kind: supply
+    summary: >
+      On Sunday 6 November Apple said Covid restrictions had temporarily affected the main iPhone 14 Pro and Pro Max
+      assembly facility in Zhengzhou, which was operating at significantly reduced capacity, so customers would face
+      longer waits. It said demand remained strong.
+    companies:
+      AAPL: {role: direct, channels: [china_manufacturing, china_demand], direction: adverse, timing: pre_market}
+    context: {surprise: medium, anticipated: partly, note: "Worker unrest and lockdown reports at the plant had been public in the preceding days."}
+    confounders: ["Wider market moves on 7 November."]
+    limits: ["Announced on a Sunday: the first tradable session is Monday 7 November."]
+    sources:
+      - {title: "Apple warns Covid restrictions in China are hurting iPhone production", publisher: CNBC, url: "https://www.cnbc.com/2022/11/06/apple-warns-covid-restrictions-in-china-are-hurting-iphone-production-.html"}
+      - {title: "Apple warns of lower iPhone 14 Pro shipments due to Covid-19 restrictions", publisher: TechCrunch, url: "https://techcrunch.com/2022/11/06/apple-warns-lower-iphone-14-pro-models-shipment-due-to-covid-19-restrictions"}
+      - {title: "Apple issues iPhone 14 Pro shipment warning ahead of holiday shopping season", publisher: MacRumors, url: "https://www.macrumors.com/2022/11/06/apple-warns-of-lower-iphone-14-pro-shipments/"}
+  - id: aapl-2023-09-06-china-iphone-officials
+    date: 2023-09-06
+    title: Wall Street Journal reports China is barring officials from using iPhones for work
+    kind: geopolitical
+    summary: >
+      The Wall Street Journal reported that China had ordered central-government officials not to bring iPhones into the
+      office or use them for work. Later reporting said Beijing planned to extend the restriction to state-backed
+      agencies and companies. Apple shares fell on two consecutive sessions.
+    companies:
+      AAPL: {role: direct, channels: [china_demand, us_china_trade], direction: adverse, timing: intraday}
+    context: {surprise: high, anticipated: no, note: "A press report, not an official announcement."}
+    confounders: ["Huawei's new phone launch the same week."]
+    limits: ["Scope of the ban was unclear; analysts' estimates of the sales effect varied widely."]
+    sources:
+      - {title: "China bans iPhone use at central government agencies, WSJ says", publisher: Bloomberg, url: "https://www.bloomberg.com/news/articles/2023-09-06/china-bans-iphone-use-at-central-government-agencies-wsj-says"}
+      - {title: "Apple shares fall after reports that China banned iPhone use by government employees", publisher: CNBC, url: "https://www.cnbc.com/2023/09/07/apple-shares-fall-after-reports-that-china-banned-iphone-use-by-government-employees.html"}
+      - {title: "Apple shares fall amid reports of China's increasing iPhone restrictions", publisher: Al Jazeera, url: "https://aljazeera.com/economy/2023/9/7/apple-shares-fall-amid-reports-of-chinas-increasing-iphone-restrictions"}
+  - id: aapl-2024-03-04-eu-music-fine
+    date: 2024-03-04
+    title: European Commission fines Apple EUR 1.8bn over music streaming rules on the App Store
+    kind: regulation
+    summary: >
+      The Commission fined Apple EUR 1.8bn for abusing its dominance in distributing music streaming apps, after a
+      complaint by Spotify, by banning developers from telling users about cheaper options outside the app. Apple said
+      it would appeal.
+    companies:
+      AAPL: {role: direct, channels: [antitrust_regulation], direction: adverse, timing: pre_market}
+    context: {surprise: low, anticipated: yes, note: "The fine had been reported in advance."}
+    confounders: ["The Digital Markets Act was taking effect the same month."]
+    limits: ["Size is small relative to Apple's cash flows; the time of the announcement was not verified."]
+    sources:
+      - {title: "Apple fined almost $2B by the EU in music streaming antitrust probe", publisher: CBC, url: "https://amp.cbc.ca/lite/story/1.7132896"}
+      - {title: "Apple hit with more than $1.95 billion E.U. antitrust fine over music streaming", publisher: NBC News, url: "https://www.nbcnews.com/news/rcna141607"}
+  - id: aapl-2024-06-10-wwdc-apple-intelligence
+    date: 2024-06-10
+    title: Apple unveils Apple Intelligence at its developer conference
+    kind: corporate
+    summary: >
+      At WWDC on Monday 10 June Apple introduced Apple Intelligence. Shares closed that Monday down 1.9% and then rose
+      about 7% on Tuesday to a record close of $207.15, the best single day since November 2022.
+    companies:
+      AAPL: {role: direct, channels: [product_cycle], direction: favourable, timing: intraday}
+    context: {surprise: medium, anticipated: partly, note: "AI features had been widely expected; their form was the news."}
+    confounders: ["Analyst upgrades followed on 11 June."]
+    limits: ["The market reaction came mostly on the second day, so the event-day window understates it."]
+    sources:
+      - {title: "Apple's stock price reaches all-time high after WWDC announcements", publisher: MacRumors, url: "https://www.macrumors.com/2024/06/11/aapl-all-time-high-wwdc-2024/"}
+      - {title: "Apple shares close at record high after company unveils AI software", publisher: NBC News, url: "https://www.nbcnews.com/business/markets/apple-shares-pop-record-high-company-unveils-ai-software-rcna156563"}
+  - id: aapl-2025-04-09-tariff-pause
+    date: 2025-04-09
+    title: US pauses reciprocal tariffs on most countries for 90 days and raises China to 125%
+    kind: policy
+    summary: >
+      The president paused most reciprocal tariffs for 90 days while raising the rate on China to 125%, with
+      exemptions for some products under consideration. Apple opened at $171.95 and closed at $198.85, its best day since
+      1998, after its worst four-day run since 2000.
+    companies:
+      AAPL: {role: direct, channels: [tariffs, us_china_trade], direction: favourable, timing: intraday}
+    context: {surprise: high, anticipated: no, note: "A reversal announced mid-session."}
+    confounders: ["The Nasdaq rose more than 12% the same day; the effect on Apple is mostly market-wide."]
+    limits: ["Gains were partly given back the next day.", "Related to the 2 April announcement; not an independent event."]
+    sources:
+      - {title: "Apple has best day since 1998 on Trump's 90-day tariff pause", publisher: CNBC, url: "https://www.nbcdfw.com/news/business/money-report/apple-has-best-day-since-1998-on-trumps-90-day-tariff-pause/3813119/?amp=1"}
+      - {title: "Apple stock jumps as Trump pauses some tariffs for 90 days", publisher: MacRumors, url: "https://www.macrumors.com/2025/04/09/apple-stock-up-tariff-pause/"}
+  - id: aapl-2025-05-23-iphone-tariff-threat
+    date: 2025-05-23
+    title: US president threatens a 25% tariff on iPhones not made in the US
+    kind: policy
+    summary: >
+      In a Truth Social post the president said he had told Tim Cook that iPhones sold in the US should be made
+      domestically or Apple would face a tariff of at least 25%, later saying it would also apply to Samsung and other
+      makers. Apple shares fell about 2.5-3% in early trading.
+    companies:
+      AAPL: {role: direct, channels: [tariffs, us_china_trade], direction: adverse, timing: pre_market}
+    context: {surprise: high, anticipated: no, note: "A social-media post with no legal detail."}
+    confounders: ["The same day he threatened a 50% tariff on EU goods, which also hit markets."]
+    limits: ["No tariff was imposed on that basis in the period studied."]
+    sources:
+      - {title: "Trump threatens 25% tariff on Apple if it does not start making iPhones in America", publisher: NBC News, url: "https://www.nbcnews.com/business/business-news/trump-threatens-25-tariff-apple-not-start-making-iphones-america-rcna208709"}
+      - {title: "Trump says Apple will owe a 25% tariff on iPhones not made in the US", publisher: Fortune, url: "https://fortune.com/2025/05/23/trump-apple-iphone-eu-tariffs-negotiations/"}
+  - id: aapl-2025-08-06-us-investment-pledge
+    date: 2025-08-06
+    title: Apple adds $100bn to its US investment pledge and is exempted from a planned chip tariff
+    kind: policy
+    summary: >
+      Apple raised its four-year US investment commitment to $600bn at an Oval Office briefing. The president said
+      companies investing in the US, including Apple, would be exempt from a planned 100% tariff on imported chips.
+    companies:
+      AAPL: {role: direct, channels: [tariffs], direction: favourable, timing: intraday}
+    context: {surprise: medium, anticipated: partly, note: "Reporting of an expected announcement preceded the briefing."}
+    confounders: ["Apple had also just reported earnings the previous Thursday."]
+    limits: ["Sources differ on the size of the share gain (3.8% to nearly 6%); the exemption's final form was not verified."]
+    sources:
+      - {title: "Trump announces Apple investing another $100 billion in US manufacturing", publisher: PBS NewsHour, url: "https://www.pbs.org/newshour/amp/politics/watch-trump-announces-apple-investment-of-additional-100b-in-u-s-manufacturing"}
+      - {title: "Apple to invest extra $100bn in the US as Trump announces tariffs on chips", publisher: Al Jazeera, url: "https://www.aljazeera.com/economy/2025/8/6/white-house-says-apple-to-invest-billions-in-us-manufacturing"}
+  - id: mbg-2019-05-15-auto-tariff-delay
+    date: 2019-05-15
+    title: Reports that the US will delay auto tariffs on the EU and Japan lift European carmakers
+    kind: policy
+    summary: >
+      On 15 May reports said the US would delay tariffs of up to 25% on imported vehicles and parts, and German carmakers
+      rose sharply (BMW +6.6%, Volkswagen +5.9%, Daimler +5.3% initially). The delay of 180 days was officially announced
+      on 17 May, ahead of a 18 May deadline.
+    companies:
+      MBG.DE: {role: direct, channels: [tariffs], direction: favourable, timing: intraday}
+    context: {surprise: medium, anticipated: partly, note: "The first reliable report preceded the official announcement by two days."}
+    confounders: ["US-China trade-war news in the same weeks."]
+    limits: ["The official announcement (17 May) is therefore partly priced in by the event day; the 15 May report is treated as first public information."]
+    sources:
+      - {title: "Trump administration to delay auto tariffs by up to six months: sources", publisher: CNBC, url: "https://www.cnbc.com/amp/2019/05/15/trump-administration-to-delay-auto-tariffs-amid-trade-war.html"}
+      - {title: "Trump delays imposing auto tariffs on auto imports and parts", publisher: PBS NewsHour, url: "https://www.pbs.org/newshour/politics/trump-delays-imposing-auto-tariffs-on-auto-imports-and-parts"}
+      - {title: "DAX soars with BMW, VW, Daimler on auto tariff delay", publisher: DailyFX, url: "https://www.dailyfx.com/forex/market_alert/2019/05/15/DAX-Soars-With-BMW-VW-Daimler-on-Auto-Tariff-Delay.html"}
+  - id: mbg-2019-07-12-profit-warning
+    date: 2019-07-12
+    title: Daimler cuts its 2019 profit outlook for the fourth time in 13 months on diesel and airbag costs
+    kind: earnings
+    summary: >
+      Daimler said full-year earnings would be significantly below last year's, adding provisions for diesel emissions
+      probes and Takata airbag recalls. Reports cite one-off charges of about EUR 4.2bn in the half-year and a
+      provision of EUR 2.6bn for diesel-related costs.
+    companies:
+      MBG.DE: {role: direct, channels: [guidance_earnings, ev_policy], direction: adverse, timing: pre_market}
+    context: {surprise: low, anticipated: partly, note: "Previous warnings in June had flagged high provisions."}
+    confounders: ["Other European market news on the day."]
+    limits: ["Reports differ on the charge amounts and on the size of the share fall (1.1% to 4.5% intraday)."]
+    sources:
+      - {title: "Daimler issues fourth profit warning in 12 months", publisher: Al Jazeera, url: "https://www.aljazeera.com/economy/2019/07/12/daimler-issues-fourth-profit-warning-in-12-months/"}
+      - {title: "Daimler gloom deepens with fourth profit warning this year", publisher: The Irish Times, url: "https://www.irishtimes.com/business/manufacturing/daimler-gloom-deepens-with-fourth-profit-warning-this-year-1.3954770"}
+      - {title: "Daimler cuts outlook again, blaming Takata airbag, diesel issues", publisher: BNN Bloomberg, url: "https://www.bnnbloomberg.ca/daimler-cuts-outlook-again-blaming-takata-airbag-diesel-issues-1.1286207"}
+  - id: mbg-2021-04-21-chip-shortage-hours
+    date: 2021-04-21
+    title: Daimler cuts working hours for up to 18,500 workers because of the chip shortage
+    kind: supply
+    summary: >
+      Daimler placed up to 18,500 Mercedes-Benz workers in Germany on shorter hours because of the semiconductor shortage.
+      Two days later the company warned of a second-quarter shortfall, blaming two February events at suppliers.
+    companies:
+      MBG.DE: {role: direct, channels: [semiconductor_shortage], direction: adverse, timing: pre_market}
+    context: {surprise: low, anticipated: yes, note: "Chip-related stoppages had been reported at Bremen, Rastatt and Kecskemet since January."}
+    confounders: ["First-quarter results on 23 April moved the shares as well."]
+    limits: ["An escalation of a known problem, not a first disclosure.", "The time of the report was not verified."]
+    sources:
+      - {title: "Daimler cuts hours for up to 18,500 workers over chip shortage", publisher: Reuters via Yahoo, url: "https://news.yahoo.com/daimler-cuts-hours-18-500-132446206.html"}
+      - {title: "Daimler to cut working hours over chip shortage", publisher: BusinessDay, url: "https://www.businessday.co.za/bd/companies/retail-and-consumer/2021-04-21-daimler-to-cut-working-hours-over-chip-shortage/"}
+      - {title: "Mercedes braces for Q2 shortfall as chips crisis roils luxury car market", publisher: Fortune, url: "https://fortune.com/2021/04/23/mercedes-braces-q2-shortfall-chips-crisis-roils-luxury-car-market/"}
+  - id: mbg-2022-06-08-eu-combustion-vote
+    date: 2022-06-08
+    title: European Parliament backs a 100% CO2 cut for new cars by 2035
+    kind: regulation
+    summary: >
+      Parliament backed the Commission's proposal that new cars and vans emit no CO2 from 2035, effectively ending new
+      combustion-engine sales, and rejected a 90% target and e-fuel credits. It was Parliament's position ahead of
+      negotiations with member states.
+    companies:
+      MBG.DE: {role: direct, channels: [ev_policy], direction: mixed, timing: intraday}
+    context: {surprise: low, anticipated: yes, note: "The Commission had proposed the rule in 2021."}
+    confounders: ["Other market news on the day."]
+    limits: ["Not final law; direction for a premium electrified carmaker is ambiguous."]
+    sources:
+      - {title: "EU lawmakers uphold ban on new combustion engine cars by 2035", publisher: Bloomberg, url: "https://www.bloomberg.com/news/articles/2022-06-08/eu-lawmakers-uphold-ban-on-new-combustion-engine-cars-by-2035"}
+      - {title: "Goodbye gasoline cars? EU lawmakers vote to ban new sales from 2035", publisher: NBC News, url: "https://www.nbcnews.com/science/environment/goodbye-gasoline-cars-eu-lawmakers-vote-ban-new-sales-2035-rcna32723"}
+      - {title: "EU lawmakers back ban on new fossil-fuel cars from 2035", publisher: Al Jazeera, url: "https://www.aljazeera.com/news/2022/6/8/eu-lawmakers-back-ban-on-new-fossil-fuel-cars-from-2035"}
+  - id: mbg-2023-12-16-german-ev-subsidy-end
+    date: 2023-12-16
+    title: Germany ends its electric-car purchase subsidy with immediate effect
+    kind: policy
+    summary: >
+      After a Constitutional Court ruling in November opened a budget hole, the economy ministry announced on Saturday 16
+      December that the EV subsidy of up to EUR 4,500 would end immediately. Volkswagen, Stellantis and Mercedes-Benz
+      passed the subsidy on to customers with earlier orders for a short period.
+    companies:
+      MBG.DE: {role: direct, channels: [ev_policy], direction: adverse, timing: intraday}
+    context: {surprise: medium, anticipated: partly, note: "Budget uncertainty after the court ruling had been reported since mid-November."}
+    confounders: ["Year-end trading."]
+    limits: ["A Saturday announcement: the first tradable session is Monday 18 December."]
+    sources:
+      - {title: "Germany cuts the EV purchase premium Umweltbonus with immediate effect", publisher: electrive, url: "https://www.electrive.com/2023/12/18/germany-cuts-all-zero-emission-vehicle-subsidies-with-immediate-effect"}
+      - {title: "Abrupt end of German electric car subsidies fuels doubts about green mobility target", publisher: Clean Energy Wire, url: "https://www.cleanenergywire.org/news/abrupt-end-german-electric-car-subsidies-fuels-doubts-about-green-mobility-target"}
+  - id: mbg-2024-10-04-eu-china-ev-tariff-vote
+    date: 2024-10-04
+    title: EU member states approve duties on Chinese electric vehicles; Germany votes against
+    kind: policy
+    summary: >
+      Ten member states backed, five opposed (including Germany) and twelve abstained on extra duties on Chinese-built
+      EVs of up to 35.3% on top of the 10% base duty. The Commission said it would proceed, with talks with China
+      continuing to 30 October.
+    companies:
+      MBG.DE: {role: direct, channels: [china_demand, us_china_trade], direction: adverse, timing: intraday}
+    context: {surprise: low, anticipated: yes, note: "The outcome was widely expected; Germany's vote was the news."}
+    confounders: ["Chinese retaliation risk mattered more than the duties themselves."]
+    limits: ["Direction is a judgement: German carmakers feared Chinese retaliation more than they gained from protection."]
+    sources:
+      - {title: "EU countries vote to impose duties on China EVs ahead of an end-of-October deadline", publisher: ABC News (AP), url: "https://abcnews.go.com/Business/wireStory/eu-countries-vote-impose-duties-china-evs-ahead-114495224"}
+      - {title: "Europe pushes ahead with China EV tariffs despite Germany's objection", publisher: Electrek, url: "https://electrek.co/2024/10/04/europe-pushes-ahead-with-china-ev-tariffs-despite-germanys-objection/"}
+      - {title: "EU votes in favor of Chinese EV tariffs but German carmakers hope for a settlement", publisher: Carscoops, url: "https://www.carscoops.com/2024/10/eu-votes-in-favor-of-chinese-ev-tariffs-but-german-carmakers-hope-for-a-settlement/"}
+  - id: mbg-2025-07-27-eu-us-trade-deal
+    date: 2025-07-27
+    title: US and EU agree a trade deal with a 15% tariff on European cars, down from 27.5%
+    kind: policy
+    summary: >
+      On Sunday 27 July the US and EU announced a framework with a 15% tariff on most EU goods including cars,
+      pharmaceuticals and semiconductors, replacing the 27.5% car tariff. Steel and aluminium stay at 50%.
+    companies:
+      MBG.DE: {role: direct, channels: [tariffs], direction: favourable, timing: pre_market}
+    context: {surprise: medium, anticipated: partly, note: "A 15% outcome had been signalled in the days before; the deadline was 1 August."}
+    confounders: ["Other European company earnings that week."]
+    limits: ["A Sunday announcement: the first tradable session is Monday 28 July.", "Many in Europe saw 15% as a poor outcome compared with the original ambition."]
+    sources:
+      - {title: "US and EU agree on 15 percent tariffs, averting transatlantic trade war", publisher: Al Jazeera, url: "https://www.aljazeera.com/economy/2025/7/27/us-and-eu-agree-on-trade-tariffs-to-avert-economic-standoff"}
+      - {title: "US reaches trade agreement with Europe with 15% tariff", publisher: Axios, url: "https://www.axios.com/2025/07/27/trump-eu-trade-deal-tariffs"}
+      - {title: "Trump says US has reached trade deal with European Union as Aug. 1 deadline loomed", publisher: CBS News, url: "https://www.cbsnews.com/amp/news/trump-european-union-trade-deal-reached-scotland"}
+  - id: mbg-2026-02-12-fy2025-results
+    date: 2026-02-12
+    title: Mercedes-Benz reports 2025 operating profit down 57% and guides 2026 cars margin to 3-5%
+    kind: earnings
+    summary: >
+      Operating profit fell 57% to EUR 5.8bn, missing expectations, with revenue down 9.2% to EUR 132.2bn. Management
+      blamed tariffs, currency effects and competition in China, where it sold about 575,000 vehicles, down about 19%.
+      The 2026 target for the cars adjusted return on sales is 3-5%. Shares fell about 4.3% in morning trading.
+    companies:
+      MBG.DE: {role: direct, channels: [guidance_earnings, china_demand, tariffs], direction: adverse, timing: pre_market}
+    context: {surprise: medium, anticipated: partly, note: "Sales had been reported in January; the profit miss and the 2026 range were new."}
+    confounders: ["Other European market news on the day."]
+    limits: ["China sales figures differ between sources (575,000 vs 551,900 cars)."]
+    sources:
+      - {title: "Mercedes-Benz annual results", publisher: RTE, url: "https://www.rte.ie/news/business/2026/0212/1558065-mercedes-benz-annual-results"}
+      - {title: "Mercedes-Benz profit fell more than 50% in 2025", publisher: Yahoo Finance, url: "https://finance.yahoo.com/news/mercedes-benz-profit-fell-more-013047880.html"}
+      - {title: "Mercedes reports 12bn hit from tariffs as 2025 profit plunges 57%", publisher: Anadolu, url: "https://aa.com.tr/en/economy/mercedes-reports-12b-hit-from-tariffs-as-2025-profit-plunges-57-/3827899"}

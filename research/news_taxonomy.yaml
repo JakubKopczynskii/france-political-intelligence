@@ -1,0 +1,54 @@
+# Event taxonomy for the Next-News engine (closed vocabulary; extend by adding rows, never by free text).
+# A development's category is derived deterministically from (primary mechanism, direction) by the first matching rule.
+# `absence_assessable`: true only where an official feed would publish the development, so a window with adequate feed
+# coverage and no match is meaningful evidence that nothing was REPORTED (still not proof it did not occur).
+version: taxonomy-v1
+categories:
+  - {id: export_control_tightening, label: "New or tighter export controls", absence_assessable: true}
+  - {id: export_control_easing, label: "Export controls eased or licences granted", absence_assessable: true}
+  - {id: tariff_escalation, label: "Tariffs imposed, raised or threatened", absence_assessable: true}
+  - {id: tariff_relief, label: "Tariffs delayed, cut, paused or exempted", absence_assessable: true}
+  - {id: guidance_cut, label: "Results or guidance below expectations, outlook cut", absence_assessable: false}
+  - {id: guidance_raise, label: "Results or guidance above expectations, outlook raised", absence_assessable: false}
+  - {id: regulatory_action, label: "Regulatory or legal action against the company", absence_assessable: false}
+  - {id: regulatory_ruling, label: "Mixed regulatory or court ruling, or deal blocked or ended", absence_assessable: false}
+  - {id: ev_policy_change, label: "EV, emissions or industrial-policy change", absence_assessable: true}
+  - {id: supply_disruption, label: "Supply-chain or production disruption", absence_assessable: false}
+  - {id: china_demand_pressure, label: "China demand or China-policy pressure", absence_assessable: false}
+  - {id: ai_demand_shock, label: "Shock to AI-spending expectations", absence_assessable: false}
+  - {id: product_launch, label: "Product launch or product-cycle news", absence_assessable: false}
+  - {id: governance_change, label: "Leadership or governance change", absence_assessable: false}
+rules:
+  - {mechanism: export_controls, direction: adverse, category: export_control_tightening}
+  - {mechanism: export_controls, direction: favourable, category: export_control_easing}
+  - {mechanism: [tariffs, us_china_trade], direction: adverse, category: tariff_escalation}
+  - {mechanism: [tariffs, us_china_trade], direction: favourable, category: tariff_relief}
+  - {mechanism: guidance_earnings, direction: adverse, category: guidance_cut}
+  - {mechanism: guidance_earnings, direction: favourable, category: guidance_raise}
+  - {mechanism: antitrust_regulation, direction: adverse, category: regulatory_action}
+  - {mechanism: antitrust_regulation, direction: [mixed, favourable], category: regulatory_ruling}
+  - {mechanism: ev_policy, category: ev_policy_change}
+  - {mechanism: [taiwan_supply, china_manufacturing, semiconductor_shortage], category: supply_disruption}
+  - {mechanism: china_demand, category: china_demand_pressure}
+  - {mechanism: ai_capex, direction: adverse, category: ai_demand_shock}
+  - {mechanism: product_cycle, category: product_launch}
+  - {mechanism: corporate_governance, category: governance_change}
+# Wording used to place a NEW story on the taxonomy (deterministic; no language model). Direction words decide
+# adverse vs favourable; when both kinds appear, or none, direction is 'uncertain' and a trigger is matched on mechanism alone.
+direction_words:
+  adverse: [restrict, restricts, restriction, restrictions, ban, bans, banned, curb, curbs, tighten, tightens, tighter, fine, fined, probe, investigation, sue, sues, lawsuit, warn, warns, warning, cut, cuts, slump, slumps, halt, halts, recall, shortage, delay, delays, impose, imposes, imposed, raises tariff, new tariff, new tariffs, threaten, threatens, blocked, blocks, falls, drops, plunge, plunges, miss, misses, downgrade, downgrades]
+  favourable: [ease, eases, easing, lift, lifts, lifted, exempt, exempts, exemption, approve, approves, approved, pause, pauses, paused, resume, resumes, record, beat, beats, raise, raises, raised, upgrade, upgrades, deal, agreement, settlement, wins, win, rises, surges, soars, relief, rescind, rescinds, rescinded, licence granted, licences granted]
+# Segments each mechanism affects, per company (judgement from the company profiles; not reported segment data).
+segments:
+  NVDA: {export_controls: [Data Center], ai_capex: [Data Center], taiwan_supply: [Data Center, Gaming], us_china_trade: [Data Center, Gaming], tariffs: [Gaming], antitrust_regulation: [Data Center], guidance_earnings: [Data Center, Gaming], corporate_governance: [Group], product_cycle: [Data Center, Gaming], rates_valuation: [Group], consumer_demand: [Gaming], china_demand: [Data Center, Gaming]}
+  AAPL: {tariffs: [iPhone, Mac and iPad, Wearables], us_china_trade: [iPhone], china_demand: [iPhone, Services], china_manufacturing: [iPhone], taiwan_supply: [iPhone, Mac and iPad], antitrust_regulation: [Services], guidance_earnings: [iPhone, Services], product_cycle: [iPhone, Services], consumer_demand: [iPhone], rates_valuation: [Group], corporate_governance: [Group]}
+  MBG.DE: {tariffs: [Mercedes-Benz Cars, Vans], us_china_trade: [Mercedes-Benz Cars], china_demand: [Mercedes-Benz Cars], ev_policy: [Mercedes-Benz Cars, Vans], semiconductor_shortage: [Mercedes-Benz Cars, Vans], guidance_earnings: [Mercedes-Benz Cars, Vans, Financial Services], energy_costs: [Mercedes-Benz Cars], fx: [Group], rates_valuation: [Financial Services], consumer_demand: [Mercedes-Benz Cars], corporate_governance: [Group]}
+# Words that place a story in a situation bucket (tags are additive).
+situation_words:
+  competitor: [AMD, Huawei, Intel, Qualcomm, Samsung, Broadcom, Google TPU, BYD, Tesla, BMW, Volkswagen, Xiaomi, "Chinese carmakers", Nio, Xpeng, Geely]
+  supply_chain: [TSMC, Foxconn, Nexperia, "supply chain", supplier, suppliers, shortage, "assembly plant", Zhengzhou, "rare earth", "rare earths", semiconductors]
+  regulatory: [antitrust, regulator, commission, "Justice Department", FTC, "Federal Register", BIS, "Department of Commerce", probe, investigation, fine, licence, license]
+  political: [Trump, "White House", Congress, Senate, Beijing, "European Parliament", tariffs, sanctions, election, Lutnick, Bessent]
+  announcement: [announces, announced, "results", earnings, guidance, outlook, "press release", reports quarter]
+  positive_words: [record, beat, beats, growth, rise, rises, gain, gains, surge, strong, win, wins, approve, approved, exempt, boost, upgrade, profit]
+  negative_words: [fall, falls, drop, drops, slump, cut, cuts, warn, warns, fine, fined, probe, ban, bans, restrict, restriction, loss, losses, decline, declines, delay, shortage, lawsuit, downgrade, miss]

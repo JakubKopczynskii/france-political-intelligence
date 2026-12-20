@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from meridian import coverage as C
+from meridian import similarity as SIM
 from meridian import equity as E
 from meridian.paths import PUBLIC_DATA_DIR
 
@@ -204,7 +205,7 @@ def test_analogue_explains_itself_and_states_why_it_may_fail():
     out = C.analogues("NVDA", ["export_controls"], [st], {"us_10y_pct": 4.0, "vix": 20})
     assert out and out[0]["similarity"]["strength"] in ("strong", "moderate", "weak")
     assert out[0]["similarities"] and out[0]["may_fail"]
-    assert set(out[0]["similarity"]["parts"]) == {"channels", "company", "kind", "market_regime"}
+    assert set(out[0]["similarity"]["parts"]) == set(SIM.DIMENSIONS)
 
 
 def test_different_market_regime_lowers_similarity():
@@ -252,3 +253,279 @@ def test_published_validation_admits_small_samples():
     v = _pub("validation.json")
     assert v["reference_class_backtest"]["verdict"] in ("insufficient_sample", "evaluated")
     assert v["observations"] and set(v["observations"]) == set(E.companies())
+
+
+# ------------------------------------------------------------------ illustrations
+
+def test_every_illustration_has_an_open_licence_credit_and_known_target():
+    m = C.media()
+    assert m
+    for key, pic in m.items():
+        assert key.startswith("company:") and key[8:] in E.companies() or key in E.channels(), key
+        assert pic["url"].startswith("https://upload.wikimedia.org/")
+        assert pic["page"].startswith("https://commons.wikimedia.org/")
+        assert pic["credit"].strip() and pic["caption"].strip()
+        assert pic["license"].startswith(("CC BY", "CC0", "Public domain")), pic["license"]
+
+
+def test_illustration_falls_back_to_the_company_picture_and_is_marked_as_an_illustration():
+    pic = C.image_for(["consumer_demand"], "AAPL")        # no picture for this channel
+    assert pic and pic["kind"] == "illustration" and "Apple" in pic["caption"]
+    assert C.image_for(["tariffs"], "AAPL")["caption"] != pic["caption"]
+
+
+# ================================================================== Phase 2 additions
+from datetime import datetime, timezone  # noqa: E402
+
+from meridian import bigcycle as BC  # noqa: E402
+from meridian import dataquality as DQ  # noqa: E402
+from meridian import events_meta as EM  # noqa: E402
+from meridian import forecast_validation as FV  # noqa: E402
+from meridian import sessions as SES  # noqa: E402
+
+
+def test_research_files_valid_including_metadata_and_bigcycle():
+    assert E.validate_research() == []
+    assert BC.validate() == []
+
+
+def test_every_event_has_unique_id_two_sources_and_meta():
+    ids = [e["id"] for e in E.events()]
+    assert len(ids) == len(set(ids))
+    for e in E.events():
+        assert len(e["sources"]) >= 2 or any("apple.com" in s["url"] for s in e["sources"])
+        assert e["id"] in EM.meta()
+    assert set(EM.meta()) == set(ids)
+
+
+def test_candidates_are_separate_from_verified_events():
+    verified = {e["id"] for e in E.events()}
+    for lst in EM.candidates().values():
+        for c in lst:
+            assert c["id"] not in verified
+            assert c["status"] in ("recalled", "partial")
+
+
+def test_preserves_original_sixteen_events():
+    ids = {e["id"] for e in E.events()}
+    for old in ("nvda-2022-08-31-export-licence", "aapl-2019-01-02-guidance-cut", "mbg-2018-06-20-profit-warning",
+                "all-2025-04-02-reciprocal-tariffs", "nvda-2026-11-23-ceo-reinstated"):
+        assert old in ids
+
+
+def test_multi_company_event_is_one_cluster():
+    assert EM.cluster_of("all-2025-04-02-reciprocal-tariffs") == EM.cluster_of("mbg-2025-03-26-us-auto-tariffs")
+    studies = [_study("all-2025-04-02-reciprocal-tariffs", t, ["tariffs"]) for t in ("NVDA", "AAPL", "MBG.DE")]
+    assert len(studies) == 3 and EM.effective_n(studies) == 1
+
+
+def test_distant_unrelated_events_are_separate_clusters():
+    assert EM.cluster_of("nvda-2023-05-24-guidance") != EM.cluster_of("aapl-2024-03-21-doj-suit")
+
+
+def test_cluster_means_use_one_value_per_cluster(monkeypatch):
+    mk = lambda eid, v: {"event_id": eid, "ticker": "NVDA", "windows": {"d0": {"abnormal": {"spx": v}}}}
+    rows = [mk("all-2025-04-02-reciprocal-tariffs", -2.0), mk("mbg-2025-03-26-us-auto-tariffs", -4.0), mk("nvda-2023-05-24-guidance", 10.0)]
+    assert sorted(EM.cluster_means(rows, "d1", "spx")) == [-3.0, 10.0]
+
+
+def test_cluster_bootstrap_needs_four_clusters():
+    assert EM.cluster_bootstrap_ci([1.0, 2.0, 3.0]) is None
+    ci = EM.cluster_bootstrap_ci([1.0, 2.0, 3.0, 4.0, 5.0])
+    assert ci["low"] <= 3.0 <= ci["high"]
+
+
+def test_pooling_limited_to_comparable_channels():
+    s_n = {"event_id": "x", "ticker": "NVDA", "direction": "adverse", "kind": "policy", "channels": ["export_controls"]}
+    s_m = {"event_id": "y", "ticker": "MBG.DE", "direction": "adverse", "kind": "policy", "channels": ["export_controls"]}
+    cls = E.reference_class("MBG.DE", ["export_controls"], "adverse", [s_n, s_m])
+    assert cls["pooled"] == cls["own"] and cls["poolable_channels"] == []
+    t_n = {**s_n, "channels": ["tariffs"]}
+    cls = E.reference_class("MBG.DE", ["tariffs"], "adverse", [t_n])
+    assert t_n in cls["pooled"]
+
+
+def test_tier_uses_effective_counts():
+    assert E.tier_for(7, 7) == ("D", "none") and E.tier_for(8, 0) == ("B", "own")
+
+
+def test_company_regime_variables_differ():
+    assert "dax_1y_pct" in E.regime_for("MBG.DE") and "sox_1y_pct" not in E.regime_for("MBG.DE")
+    assert "sox_1y_pct" in E.regime_for("NVDA") and "dax_1y_pct" not in E.regime_for("NVDA")
+
+
+def test_regime_has_no_lookahead():
+    early = E.regime_for("NVDA", pd.Timestamp("2015-06-30"))
+    assert early["as_of"] <= "2015-06-30"
+
+
+def test_similarity_weights_sum_to_one_and_cover_companies():
+    for t, w in SIM.WEIGHTS.items():
+        assert sum(w.values()) == pytest.approx(1.0) and set(w) == set(SIM.DIMENSIONS)
+    for w in SIM.ALT_SCHEMES.values():
+        assert sum(w.values()) == pytest.approx(1.0)
+
+
+def test_similarity_combine_redistributes_missing_dimensions():
+    vals = {d: 1.0 for d in SIM.DIMENSIONS}
+    vals["political"] = None
+    assert SIM.combine(vals, SIM.WEIGHTS["NVDA"]) == pytest.approx(1.0)
+
+
+def test_classification_requires_primary_mechanism_for_strong():
+    assert SIM.classify(0.8, True, False, True, True) == "moderate"
+    assert SIM.classify(0.8, True, True, True, True) == "strong"
+    assert SIM.classify(0.8, True, True, True, False) == "moderate"
+    assert SIM.classify(0.8, True, True, False, True) == "weak"      # no usable price data: cannot be better than weak
+    assert SIM.classify(0.9, False, False, True, True) == "insufficient"
+    assert SIM.classify(0.2, True, True, True, True) == "insufficient"
+
+
+def test_analogue_exposes_dimensions_evidence_and_sensitivity():
+    ev = next(e for e in E.events() if e["id"] == "nvda-2023-10-17-bis-rules")
+    st = _study(ev["id"], "NVDA", ["export_controls", "us_china_trade"])
+    out = C.analogues("NVDA", ["export_controls"], [st], {"us_10y_pct": 4.0, "vix": 20}, story_importance=0.5)
+    sim = out[0]["similarity"]
+    assert {"overall", "weights_used", "supporting", "contradicting", "sensitivity"} <= set(sim)
+    assert set(sim["sensitivity"]["ranks"]) == {"base", *SIM.ALT_SCHEMES}
+
+
+def test_unrelated_mechanism_gives_no_analogue():
+    ev = next(e for e in E.events() if e["id"] == "mbg-2023-12-16-german-ev-subsidy-end")
+    st = _study(ev["id"], "MBG.DE", ["ev_policy"])
+    assert C.analogues("MBG.DE", ["export_controls"], [st], {}) == []
+
+
+def test_session_classification_nasdaq_and_xetra():
+    assert SES.timing_for("NVDA", datetime(2023, 8, 23, 20, 20, tzinfo=timezone.utc)) == ("2023-08-23", "after_close")
+    assert SES.timing_for("NVDA", datetime(2025, 4, 9, 17, 18, tzinfo=timezone.utc))[1] == "intraday"
+    assert SES.timing_for("MBG.DE", datetime(2025, 7, 27, 15, 0, tzinfo=timezone.utc))[1] == "pre_market"   # Sunday
+    assert SES.timing_for("MBG.DE", datetime(2025, 7, 28, 6, 0, tzinfo=timezone.utc))[1] == "pre_market"   # 08:00 Berlin
+    with pytest.raises(ValueError):
+        SES.classify("AAPL", datetime(2025, 1, 1, 12, 0))
+
+
+def test_weekend_and_after_close_roll_to_next_trading_day():
+    idx = pd.bdate_range("2025-07-21", "2025-08-08")
+    assert idx[E.locate(idx, "2025-07-27", "pre_market")] == pd.Timestamp("2025-07-28")
+    assert idx[E.locate(idx, "2025-07-24", "after_close")] == pd.Timestamp("2025-07-25")
+
+
+def test_documented_timestamp_overrides_label(monkeypatch):
+    ev = {"id": "x", "date": "2025-01-02", "companies": {"NVDA": {"timing": "pre_market"}}}
+    monkeypatch.setattr(EM, "meta", lambda: {"x": {"timestamps": {"first_public_time": "2025-01-02T21:30:00+00:00"}}})
+    assert E.event_timing("NVDA", ev)[1:] == ("after_close", "documented_timestamp")
+    assert E.event_timing("NVDA", {**ev, "id": "y"})[2] == "label"
+
+
+def test_event_study_has_alternative_windows_and_anticipation():
+    st = E.all_event_studies()
+    assert st
+    s = st[0]
+    assert {"t10", "t30"} <= set(s["windows"]) and {"pre1", "pre5"} <= set(s["anticipation"])
+    assert "regime_company" in s
+
+
+def test_benchmark_contamination_is_documented_and_robust_benchmark_present():
+    for t, c in E.companies().items():
+        prim = c["benchmarks"]["primary"]
+        assert prim in c["benchmark_contamination"]
+    assert "rsp" in E.companies()["NVDA"]["benchmarks"]["other"]
+    assert "stoxx600" in E.companies()["MBG.DE"]["benchmarks"]["other"]
+
+
+def test_currency_matches_series_unit():
+    for t, c in E.companies().items():
+        assert S_UNIT(c["series"]) == c["currency"]
+
+
+def S_UNIT(sid):
+    from meridian import series as S
+    return S.SERIES[sid].unit
+
+
+def test_data_quality_report_structure_and_companies():
+    r = DQ.report()
+    assert r["overall"] in ("ok", "warning", "problem") and r["last_successful_update"]
+    assert {c["ticker"] for c in r["companies"]} == set(E.companies())
+    assert r["not_checked"]
+
+
+def test_data_quality_detects_stale_series(monkeypatch):
+    from meridian import series as S
+    idx = pd.bdate_range("2020-01-01", periods=50)
+    monkeypatch.setattr(S, "try_load", lambda sid, start="": (pd.Series(100.0, index=idx), None))
+    out = DQ.check_series("nvda", today=pd.Timestamp("2026-01-01"))
+    assert out["status"] == "problem" and "old" in out["problems"][0]
+
+
+def test_walk_forward_has_no_lookahead():
+    studies = E.all_event_studies()
+    rows = FV.predictions(studies)
+    assert rows
+    for r in rows:
+        assert r["n_prior_clusters"] >= E.MIN_FOR_BAYES
+        cut = pd.Timestamp(r["day"])
+        prior = [p for p in studies if p["event_id"] != r["event_id"] and p["ticker"] == r["ticker"]
+                 and pd.Timestamp(p["event_day"]) + pd.Timedelta(days=FV.CAL_DAYS[r["horizon"]]) < cut]
+        # every cluster used must come from this eligible set; the count can never exceed it
+        assert r["n_prior_clusters"] <= EM.effective_n(prior)
+
+
+def test_promotion_refuses_small_samples():
+    rows = FV.predictions(E.all_event_studies())
+    score = FV._score(rows)
+    status = FV.promotion_status(score, rows)
+    assert status["status"] == "experimental" and status["failing"]
+
+
+def test_wilson_bound_and_scoring_identities():
+    assert FV._wilson_low(9, 10) < 0.9 and FV._wilson_low(0, 0) == 0.0
+    rows = [{"actual_total": 1.0, "actual_abnormal": 1.0, "p_pos": 0.5, "cluster": "a", "vol": 2.0, "interval": [-2, 2],
+             "pred": {m: 0.0 for m in (*FV.BASELINES, *FV.MODELS)}, "abn_pred": {m: 1.0 for m in FV.MODELS}}]
+    sc = FV._score(rows)
+    assert sc["models"]["zero"]["mae"] == 1.0 and sc["probability"]["brier_model"] == 0.25
+    assert sc["interval_coverage_90"] == 1.0
+
+
+def test_bigcycle_has_no_score_and_internal_order_is_unmeasured():
+    d = {x["id"]: x for x in BC.build()["dimensions"]}
+    assert d["internal_order"]["measured"] == [] and d["internal_order"]["not_collected"]
+    assert not any("score" in x for x in d.values())
+    for x in d.values():
+        assert set(x["interpretation"]) == set(E.companies())
+
+
+def test_bigcycle_does_not_publish_derived_only_levels():
+    for x in BC.build()["dimensions"]:
+        for m in x["measured"]:
+            if m["id"] in ("gold", "usdcny", "vix"):
+                assert m["value"] is None
+
+
+def test_bigcycle_is_not_forced_on_every_channel():
+    m = BC.config()["channel_dimensions"]
+    assert "guidance_earnings" not in m and "corporate_governance" not in m
+    assert all(1 <= len(v) <= 2 for v in m.values())
+
+
+def test_published_validation_reports_raw_and_effective_counts():
+    data = _pub("validation.json")
+    if "sample_sizes" not in data:
+        pytest.skip("validation.json predates Phase 2; republish")
+    ss = data["sample_sizes"]
+    assert ss["effective_independent"] <= ss["events"] <= ss["observations"]
+    assert data["walk_forward"]["model_status"]["validated"] == []
+
+
+def test_fundamentals_cover_companies_and_cite_sources():
+    f = E.fundamentals()
+    assert set(f) == set(E.companies())
+    for t, x in f.items():
+        assert x["disclosed"] and x["drivers"]
+        for d in x["disclosed"]:
+            assert d["url"].startswith("http") and d["as_of"]
+        for dr in x["drivers"]:
+            for sid in dr["held_indicators"]:
+                from meridian import series as S
+                assert sid in S.SERIES

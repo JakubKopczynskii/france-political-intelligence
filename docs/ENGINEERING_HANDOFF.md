@@ -92,6 +92,21 @@ External: fr.wikipedia.org · Yahoo Finance · ECB Data Portal · RSS · Groq ·
 | `routers/election.py` | Presidential (+ market impact by bloc), calendar (static list, verified against fr.wikipedia), market risk (+ model comparison), history. |
 | `routers/portfolio.py` | `/election-exposure`: holding impacts (company → sector proxy → index proxy), scenario P&L, poll-weighted expectation. |
 
+### Company coverage modules (NVDA, AAPL, MBG.DE; `backend/meridian/`)
+
+| File | Role |
+|---|---|
+| `equity.py` | Loads company, channel, event and fundamentals research; event studies (windows d0..t30, c7..c365, anticipation, company regime), baselines (block bootstrap), factor model, benchmark and window sensitivity. |
+| `events_meta.py` | Event metadata validation, independence clusters, effective N, cluster means and bootstrap, inventory of candidates / verified / usable / eligible events. |
+| `similarity.py` | Analogue scoring: six dimensions, company-specific weights, evidence for and against, alternative-weight sensitivity, quality classes. |
+| `coverage.py` | News relevance, importance, analogue and impact output per story; Big Cycle dimension mapping; images. |
+| `forecast_validation.py` | Walk-forward evaluation, baselines, calibration, promotion thresholds (no model passes). |
+| `dataquality.py` | Data-quality report for every series the study uses. |
+| `bigcycle.py` | Big Cycle context (measured values plus interpretation; no score). |
+| `sessions.py` | Exchange sessions; maps a documented timestamp to the first tradable day. |
+
+Outputs: `frontend/public/data/coverage/{stories,events,companies,validation,data_quality,bigcycle}.json`. Audit and limits: `docs/PHASE2_AUDIT.md`; provider options: `docs/DATA_PROVIDER_ASSESSMENT.md`.
+
 ### Key endpoints
 
 | Endpoint | Returns |

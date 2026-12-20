@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { readData } from '@/lib/meridian/data'
-import type { CompaniesFile, EventsFile, StoriesFile } from '@/lib/coverage/types'
+import type { BigCycleFile, CompaniesFile, EventsFile, StoriesFile } from '@/lib/coverage/types'
+import { BigCyclePanel } from '@/components/coverage/BigCycle'
 import { Card, Empty, ExtLink, KV, PageHeader, Pill, Section, TableWrap } from '@/components/meridian/ui'
 import { EventChart } from '@/components/coverage/EventChart'
 import { ReturnTable } from '@/components/coverage/ReturnTable'
 import { Card as StoryCard } from '@/components/coverage/CoverageFeed'
 import { BENCH_LABEL, HORIZON_ORDER, fp, tone } from '@/components/coverage/format'
+import { Credit, Picture } from '@/components/coverage/Picture'
 
 const SLUGS: Record<string, string> = { nvda: 'NVDA', aapl: 'AAPL', mbg: 'MBG.DE' }
 export const dynamicParams = false
@@ -26,6 +28,7 @@ export default function CompanyPage({ params }: { params: { ticker: string } }) 
   if (!t || !c) notFound()
   const events = readData<EventsFile>('coverage/events.json')
   const stories = readData<StoriesFile>('coverage/stories.json')
+  const bigcycle = readData<BigCycleFile>('coverage/bigcycle.json')
   const mine = (events?.events ?? []).filter(e => e.observations.some(o => o.ticker === t))
   const news = (stories?.stories ?? []).filter(s => s.relevance.some(r => r.ticker === t)).slice(0, 6)
   const primary = c.benchmarks.primary
@@ -36,6 +39,7 @@ export default function CompanyPage({ params }: { params: { ticker: string } }) 
     <div className="mx-auto max-w-[1100px] px-4 pb-20 pt-6 md:px-6 md:pt-10">
       <Link href="/coverage" className="text-[12px] text-sys-muted hover:text-sys-text">← Coverage</Link>
       <PageHeader kicker={`${c.exchange} · ${c.ticker} · ${c.currency}`} title={c.name} intro={c.summary} />
+      {c.image && <figure className="-mt-2 mb-8"><Picture image={c.image} priority className="h-[200px] w-full rounded-md md:h-[320px]" /><Credit image={c.image} /></figure>}
 
       <Section title="Current news" kicker="Stories linked to this company">
         {news.length ? news.map(s => <StoryCard key={s.id} s={s} />) : <Empty>No current story has a documented link to {c.name}.</Empty>}
@@ -121,6 +125,27 @@ export default function CompanyPage({ params }: { params: { ticker: string } }) 
           </>
         )}
       </Section>
+
+      {c.fundamentals && (
+        <Section title="Medium and long-term drivers" kicker="From company disclosures" id="drivers">
+          <p className="mb-3 max-w-3xl text-[13px] leading-relaxed text-sys-muted">Facts below come from the company&apos;s own reporting. The drivers are questions to track over one to three years, not predictions; no valuation model is built because no estimate data is held. One-year views elsewhere are conditional scenarios.</p>
+          <ul className="mb-4 space-y-1 text-[13px]">{c.fundamentals.disclosed.map(d => <li key={d.fact}>{d.fact} <span className="text-sys-dim">(<ExtLink href={d.url}>{d.source}</ExtLink>, {d.as_of})</span></li>)}</ul>
+          <div className="grid gap-3 md:grid-cols-2">{c.fundamentals.drivers.map(d => (
+            <div key={d.name} className="rounded-md border border-sys-border bg-sys-surface p-3 text-[12px]">
+              <div className="text-[13px] font-medium text-sys-text">{d.name}</div>
+              <p className="mt-1 text-[#cfcabd]">{d.why}</p>
+              <p className="mt-1 text-sys-muted"><span className="sys-label">Watch</span> {d.watch}</p>
+              {d.not_collected.length > 0 && <p className="mt-1 text-sys-dim">Not collected here: {d.not_collected.join('; ')}.</p>}
+            </div>))}</div>
+        </Section>
+      )}
+
+      {bigcycle && (
+        <Section title="Wider context" kicker="Big Cycle lens" id="bigcycle">
+          <p className="mb-3 max-w-3xl text-[13px] leading-relaxed text-sys-muted">Five background forces, each with the numbers this project can measure and a separate interpretation for {c.ticker}. It is context for reading the news, not a score or a forecast.</p>
+          <BigCyclePanel data={bigcycle} ticker={c.ticker} />
+        </Section>
+      )}
 
       <Section title="Forecast record" kicker="Tracking" id="record">
         <Card><p className="text-[13px] leading-relaxed text-sys-muted">{c.forecast_history.note}</p>

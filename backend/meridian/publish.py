@@ -86,12 +86,93 @@ def analyse_official(intel: dict) -> None:
     story_analysis.analyse_stories(intel["stories"], BACKEND_DIR.parent / "data" / "story_cache.json")
 
 
+def build_news_evolution(intel: dict, cov: dict, studies: list[dict], baselines: dict) -> dict:
+    """Next-news predictions, ledger bookkeeping, outcome checks, track record and backtest. Never edits existing ledger records."""
+    from meridian import bigcycle as BC
+    from meridian import ledger as LG
+    from meridian import newsclass as NC
+    from meridian import newsseq as NS
+    from meridian import nextnews as NN
+    from meridian import outcomes as OC
+    from meridian import prediction_eval as PE
+
+    now = datetime.now(timezone.utc)
+    ledger = LG.Ledger()
+    by_story: dict[str, list] = {}
+    notes: list[str] = []
+    gen = {"created": 0, "already_recorded": 0, "updated": 0, "entries": []}
+    try:
+        feeds = intel.get("feeds", [])
+        per_company = {t: sum(1 for s in cov["stories"] if any(r["ticker"] == t for r in s["relevance"])) for t in E_companies()}
+        ledger.add_heartbeat(now.date().isoformat(), per_company, sum(1 for f in feeds if f.get("ok")), len(feeds), now)
+    except Exception as exc:                      # a bookkeeping failure must not stop publishing
+        notes.append(f"heartbeat failed: {type(exc).__name__}: {exc}")
+    try:
+        gen = NN.generate(cov["stories"], studies, baselines, ledger, now)
+    except Exception as exc:
+        notes.append(f"generation failed: {type(exc).__name__}: {exc}")
+    preds = ledger.predictions()
+    for e in gen["entries"]:
+        rows = []
+        for pid in e["prediction_ids"] + e["linked_existing"]:
+            p = preds.get(pid)
+            if p:
+                rows.append({"id": pid, "target": p["target"], "label": p["target_label"], "horizon": p["horizon"], "probability": p["probability"],
+                             "interval_90": p.get("interval_90"), "confidence": p["grades"]["confidence"], "explanation": p["explanation"],
+                             "linked": pid in e["linked_existing"], "impact_status": (p.get("conditional_market_impact") or {}).get("status")})
+        by_story.setdefault(e["story_id"], []).append({"ticker": e["ticker"], "status": e["status"], "reason": e["reason"], "trigger_label": e["trigger_label"],
+                                                       "n_independent_triggers": e["n_independent_triggers"], "pooled": e["pooled"], "predictions": rows,
+                                                       "scenario_id": e["scenario_id"], "scenario": e["scenario"]})
+    eval_counts = {}
+    try:
+        eval_counts = OC.evaluate(ledger, cov["stories"], now)
+    except Exception as exc:                      # evaluation can fail without touching any forecast
+        notes.append(f"evaluation failed: {type(exc).__name__}: {exc}")
+    rows = ledger.rows()
+    problems = ledger.verify(rows)
+    track = PE.track_record(ledger)
+    backtest = PE.backtest()
+    bc = BC.build()
+    situations = {t: NC.situation(t, cov["stories"], now, bc) for t in E_companies()}
+    detail = {}
+    for pid, p in ledger.predictions().items():
+        detail[pid] = {**p, "updates": [r for r in ledger.of_type("update", rows) if r["prediction_id"] == pid],
+                       "evaluations": [r for r in ledger.of_type("evaluation", rows) + ledger.of_type("review", rows) if r["prediction_id"] == pid],
+                       "status": ledger.latest_status(pid, rows)["status"], "latest": ledger.latest_probability(pid, rows)}
+    write("coverage/predictions.json", {"generated_at": now.isoformat(timespec="seconds"), "predictions": detail,
+                                        "ledger": {"records": len(rows), "problems": problems, "head_hash": rows[-1]["hash"] if rows else None,
+                                                   "heartbeat_days": len(ledger.of_type("heartbeat", rows)),
+                                                   "model_versions": [{k: r[k] for k in ("name", "version", "config_hash", "description", "created_at")} for r in ledger.of_type("model_version", rows)]}})
+    write("coverage/next_news.json", {
+        "generated_at": now.isoformat(timespec="seconds"), "model_version": NN.MODEL_VERSION, "caveat": NN.CAVEAT,
+        "situations": situations, "taxonomy": {"version": NS.taxonomy()["version"], "categories": NS.categories()},
+        "sequences": NS.sequences(), "track_record": track, "backtest": backtest,
+        "generation": {k: v for k, v in gen.items() if k != "entries"}, "evaluation": eval_counts, "notes": notes,
+        "ledger_problems": problems, "windows": CONFIG_WINDOWS(),
+        "statement_kinds": ["confirmed_fact", "reported_claim", "analyst_interpretation", "model_hypothesis", "predicted_development"]})
+    return {"by_story": by_story}
+
+
+def E_companies():
+    from meridian import equity as E
+    return list(E.companies())
+
+
+def CONFIG_WINDOWS():
+    from meridian import newsseq as NS
+    return {k: v for k, v in NS.WINDOWS_DAYS.items()}
+
+
 def build_coverage(intel: dict) -> dict:
     """NVDA / AAPL / MBG.DE: event studies, baselines, factor models, backtests and the relevant news."""
     from meridian import coverage as C
+    from meridian import bigcycle as BC
+    from meridian import dataquality as DQ
     from meridian import equity as E
+    from meridian import events_meta as EM
+    from meridian import forecast_validation as FV
 
-    problems = E.validate_research()
+    problems = E.validate_research() + BC.validate()
     if problems:
         raise RuntimeError("company research invalid: " + "; ".join(problems[:5]))
     studies = E.all_event_studies()
@@ -99,7 +180,14 @@ def build_coverage(intel: dict) -> dict:
     factors = {t: E.factor_report(t) for t in E.companies()}
     bt_base = {t: E.backtest_baseline(t) for t in E.companies()}
     bt_ref = E.backtest_reference_class(studies)
+    walk = FV.run(studies)
+    dq = DQ.report()
+    write("coverage/data_quality.json", dq)
+    write("coverage/bigcycle.json", BC.build())
     cov = C.build(intel["stories"], studies, baselines)
+    news_evolution = build_news_evolution(intel, cov, studies, baselines)
+    for s in cov["stories"]:
+        s["next_news"] = news_evolution["by_story"].get(s["id"], [])
     channels = E.channels()
     write("coverage/stories.json", {"generated_at": cov["generated_at"], "regime_now": cov["regime_now"],
                                     "stories": cov["stories"], "impacts": cov["impacts"],
@@ -108,6 +196,7 @@ def build_coverage(intel: dict) -> dict:
     by_event: dict[str, dict] = {}
     for e in E.events():
         by_event[e["id"]] = {"id": e["id"], "date": str(e["date"]), "title": e["title"], "kind": e["kind"],
+                             "meta": {k: v for k, v in EM.meta()[e["id"]].items()}, "cluster": EM.cluster_of(e["id"]),
                              "summary": e["summary"].strip(), "context": e["context"], "confounders": e.get("confounders", []),
                              "limits": e.get("limits", []), "sources": e["sources"], "observations": []}
     for s in studies:
@@ -118,18 +207,24 @@ def build_coverage(intel: dict) -> dict:
     comp = {}
     for t, c in E.companies().items():
         comp[t] = {"ticker": t, "name": c["name"], "exchange": c["exchange"], "currency": c["currency"],
-                   "summary": c["summary"].strip(), "benchmarks": c["benchmarks"],
+                   "summary": c["summary"].strip(), "benchmarks": c["benchmarks"], "image": C.image_for([], t),
                    "exposures": [{**x, "channel_label": channels[x["channel"]]["label"]} for x in c["exposures"]],
                    "unknown": c.get("not_exposed_or_unknown", []),
                    "events": [s["event_id"] for s in studies if s["ticker"] == t],
-                   "baseline": baselines[t], "factors": factors[t],
+                   "baseline": baselines[t], "factors": factors[t], "fundamentals": E.fundamentals()[t],
                    "forecast_history": {"entries": 0, "note": "No equity forecast has been registered. The registry only holds macro forecasts; "
                                                               "company forecasts will not be registered until the validation tests in this section pass."}}
     write("coverage/companies.json", {"companies": comp, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     counts = {t: sum(1 for s in studies if s["ticker"] == t) for t in E.companies()}
     write("coverage/validation.json", {
-        "baseline_backtests": bt_base, "reference_class_backtest": bt_ref, "observations": counts,
+        "baseline_backtests": bt_base, "reference_class_backtest": bt_ref, "walk_forward": walk, "observations": counts,
         "distinct_events": len({s["event_id"] for s in studies}),
+        "sample_sizes": {**EM.sample_sizes(studies), "by_company": {t: EM.sample_sizes([s for s in studies if s["ticker"] == t]) for t in E.companies()}},
+        "inventory": EM.inventory(studies),
+        "clusters": {c: [e for e, x in EM.clusters().items() if x == c] for c in sorted(set(EM.clusters().values()))},
+        "benchmark_sensitivity": {h: E.benchmark_sensitivity(studies, h) for h in ("d1", "t5")},
+        "window_sensitivity": E.window_sensitivity(studies),
+        "data_quality_overall": dq["overall"],
         "data": {"last_price_dates": {t: E.prices(E.companies()[t]["series"]).index[-1].date().isoformat() for t in E.companies()},
                  "flags": [{"event_id": s["event_id"], "ticker": s["ticker"], "flags": s["data_flags"]} for s in studies if s["data_flags"]],
                  "notes": ["Prices are Yahoo Finance adjusted closes in local currency (unofficial source, prototype grade).",

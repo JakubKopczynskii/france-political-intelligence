@@ -74,8 +74,8 @@ export function ImpactDashboard({ ticker, impact, hint }: { ticker: Ticker; impa
         </div>
       </div>
       <p className="mb-3 text-[12px] leading-relaxed text-sys-muted">
-        The headline does not say which way the news cuts, so both are shown. This class has {d.events_own} earlier event(s) for {ticker} and {d.events_pooled} across all three companies;
-        a numerical estimate needs at least 8 independent events. <Pill tone={d.tier === 'B' ? 'info' : 'warning'}>{d.tier === 'B' ? `Tier B (${d.basis})` : 'Tier D · history only'}</Pill>
+        The headline does not say which way the news cuts, so both are shown. This class has {d.events_own} independent earlier episode(s) for {ticker}{d.raw_observations ? ` (${d.raw_observations.own} observations)` : ''} and {d.events_pooled} across the companies{d.raw_observations ? ` (${d.raw_observations.pooled} observations)` : ''}{d.poolable_channels && d.poolable_channels.length === 0 ? ', but this mechanism is not pooled across companies' : ''};
+        a numerical estimate needs at least 8 independent episodes. <Pill tone={d.tier === 'B' ? 'info' : 'warning'}>{d.tier === 'B' ? `Tier B (${d.basis})` : 'Tier D · history only'}</Pill>
       </p>
       <Rows d={d} all={all} />
       <button onClick={() => setAll(!all)} className="mt-2 text-[12px] text-[#7db6f5] hover:underline">{all ? 'Show fewer horizons' : 'Show all 12 horizons'}</button>

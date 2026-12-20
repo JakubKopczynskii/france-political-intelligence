@@ -218,7 +218,15 @@ On `/coverage/validation`:
 
 `company_scenarios.yaml` holds qualitative templates per channel: first-, second- and third-order effects, and Upside / Central / Downside / Tail scenarios each with trigger, what would confirm it, what would rule it out, and a timeframe. Each is marked **conditional** (depends on a decision not yet taken) or **speculative**. **There are no probabilities and no price targets.** The implication line cites computed numbers from the event library. These are AI-assisted drafts for review.
 
-## 13. Known limits
+## 13. Pictures
+
+Stories carry an **illustration**, never a photo of the event. `research/coverage_media.yaml` maps each transmission channel (and each company) to one openly licensed picture from Wikimedia Commons, with author, licence and a link to the file page, as reported by the Commons API. A story uses the picture of its first matched channel that has one, otherwise the company picture. Channels with no suitable open picture (governance, energy costs, consumer demand, Taiwan) fall back to the company picture.
+
+- Each picture is captioned "Illustration: …" with credit and licence; the main page lists all credits.
+- Publisher photographs are not used: their licences do not allow redistribution, and the feeds are used for headline and link only.
+- A test checks every entry has an open licence, a credit and a Commons file page.
+
+## 14. Known limits
 
 - 16 events and 19 company observations: small samples, no Tier A.
 - Relevance and similarity are rule-based, so wording outside the keyword lists is missed and loose wording can still match.
@@ -230,3 +238,20 @@ On `/coverage/validation`:
 - Ray Dalio Big Cycle context and the daily email are not implemented (the email is architecture-only in `COMPANY_INTELLIGENCE_AUDIT.md`).
 
 Research and educational tool, not investment advice.
+
+---
+
+## 15. Phase 2 updates (2026-12-20)
+
+These supersede the earlier text where they differ. Full audit: `docs/PHASE2_AUDIT.md`.
+
+- **Events**: 43 verified events (each with at least two sources) and structured metadata. Unverified candidates are kept apart and never used.
+- **Independence**: observations are grouped into clusters (same event; same development within 30 days; any events within 7 days). Tiers, Bayesian updates and bootstrap intervals use clusters; pages show raw and effective counts. Pooling across companies is limited to tariffs, US-China trade, China demand and rates.
+- **Analogues**: score = weighted sum over mechanism, exposure, macro, regime, political setting and size, with company-specific weights (NVDA 35/15/10/10/20/10, AAPL 35/20/10/15/10/10, MBG.DE 30/15/15/15/15/10 per cent in that order). Missing dimensions are dropped and weights renormalised. Each match lists supporting and contradicting evidence and its rank under three alternative weightings. Strong needs a shared primary mechanism, usable price data, evidence quality A or B and rank stability. It is a heuristic index, not a probability.
+- **Market regime** is company-specific and point-in-time: NVDA and AAPL use US yields (10-year, 2-year), VIX, Nasdaq-100, S&P 500 and semiconductors; MBG.DE uses Bund and euro-area yields, DAX, STOXX 600, European autos, EUR/USD and Brent.
+- **Windows**: event day, +1, +2, +3, +5, +10, +30 trading days and calendar windows to 365 days; plus the previous session and previous five sessions to reveal anticipation. Windows are compared in `validation.json.window_sensitivity`.
+- **Benchmarks**: each company file documents which benchmarks contain the stock. Abnormal returns are available against the primary, sector and less-contaminated benchmarks (equal-weight S&P 500 ETF; STOXX 600); `benchmark_sensitivity` shows how much the choice moves the result. Currency: NVDA and AAPL in USD against USD benchmarks; MBG.DE in EUR against EUR benchmarks. Prices are provider-adjusted closes (corporate-action adjustment unverified; the Daimler Truck spin-off is flagged).
+- **Sessions**: `sessions.py` maps a documented timestamp to the first tradable session (NASDAQ 09:30-16:00 New York; Xetra 09:00-17:30 Berlin). No event has a documented timestamp yet, so labels are used and marked `assumed`.
+- **Validation**: strict walk-forward test with MAE, RMSE, volatility-scaled error, directional accuracy, Brier score, log loss, calibration bands and interval coverage, against zero-return, market-drift and historical-mean baselines, split by company, horizon, category, mechanism and model. A model is promoted only if all `PROMOTION` thresholds pass (at least 30 predictions from at least 20 clusters, beats the best baseline in both halves, directional lower bound above 0.5, coverage 80-97%, calibration gap at most 0.15). None passes.
+- **Data quality**: `coverage/data_quality.json` with the time of the last update.
+- **Big Cycle**: a context panel (short-term cycle, long-term debt, internal order, external order, monetary order): measured values from held series, separate interpretation, no score, shown on a story only for linked channels.

@@ -12,6 +12,9 @@ import { EventChart } from '@/components/coverage/EventChart'
 import { ReturnTable } from '@/components/coverage/ReturnTable'
 import { ImpactDashboard } from '@/components/coverage/ImpactDashboard'
 import { ScenarioTree } from '@/components/coverage/ScenarioTree'
+import { Credit, Picture } from '@/components/coverage/Picture'
+import { BigCycleLoader } from '@/components/coverage/BigCycle'
+import { NextForStory } from '@/components/evolution/NewsEvolution'
 
 type Bundle = { stories: StoriesFile; events: EventsFile; companies: CompaniesFile }
 
@@ -52,6 +55,35 @@ function Comparison({ story, a, ev, primary, regimeNow }: { story: CoverageStory
   )
 }
 
+const JUMP: [string, string][] = [['news', 'News'], ['mechanism', 'Why'], ['impact', 'Stock impact'], ['history', 'History'], ['future', 'What next'], ['watch', 'Watch'], ['methods', 'Method']]
+
+function Glance({ story, b }: { story: CoverageStory; b: Bundle }) {
+  const lines: { k: string; v: string }[] = []
+  lines.push({ k: 'Linked to', v: `${story.relevance.map(r => COMPANY_NAME[r.ticker]).join(' and ')} through ${story.entities.channels.slice(0, 2).map(c => c.label).join(' and ') || 'its coverage'}.` })
+  const a = story.analogues[0]
+  if (a) {
+    const ev = b.events.events.find(e => e.id === a.event_id)
+    const o = ev?.observations.find(x => x.ticker === a.company)
+    const pb = b.companies.companies[a.company].benchmarks.primary
+    const d0 = o?.windows.d0, c30 = o?.windows.c30
+    lines.push({ k: 'Closest precedent', v: `${a.title} (${a.date}, ${a.similarity.strength} match). ${COMPANY_NAME[a.company]} moved ${fp(d0?.stock)} on the day (${fp(d0?.abnormal[pb])} beyond the market)${c30 ? ` and ${fp(c30.stock)} over 30 days` : ''}.` })
+  } else {
+    lines.push({ k: 'Closest precedent', v: 'None reliable in the verified event library.' })
+  }
+  const im = story.relevance.map(r => b.stories.impacts[story.impact_keys[r.ticker]]?.adverse).find(Boolean)
+  if (im) lines.push({ k: 'What the evidence supports', v: im.tier === 'B' ? 'Enough comparable events for a reference-class estimate (Tier B).' : `Only ${Math.max(im.events_own, im.events_pooled)} comparable earlier event${Math.max(im.events_own, im.events_pooled) === 1 ? '' : 's'}, so history is shown but no forecast is made. The normal range of the stock is shown for context.` })
+  const rs = Object.entries(story.reaction_so_far).find(([, r]) => r)
+  if (rs && rs[1]) lines.push({ k: 'Since publication', v: `${rs[0]} ${fp(rs[1].stock_pct)} versus ${BENCH_LABEL[rs[1].benchmark] ?? rs[1].benchmark} ${fp(rs[1].benchmark_pct)} (to ${rs[1].until}).` })
+  return (
+    <div className="mb-8 rounded-md border border-sys-border bg-sys-surface p-4 md:p-5">
+      <div className="sys-label mb-2">At a glance</div>
+      <dl className="space-y-2 text-[14px] leading-relaxed">
+        {lines.map(l => (<div key={l.k} className="grid gap-x-4 md:grid-cols-[170px_1fr]"><dt className="text-sys-muted">{l.k}</dt><dd className="text-[#e6e1d3]">{l.v}</dd></div>))}
+      </dl>
+    </div>
+  )
+}
+
 function StoryPage() {
   const id = useSearchParams().get('id')
   const { b, err } = useBundle()
@@ -71,7 +103,13 @@ function StoryPage() {
     <div className="mx-auto max-w-[980px] px-4 pb-20 pt-6 md:px-6 md:pt-8">
       <Link href="/coverage" className="text-[12px] text-sys-muted hover:text-sys-text">← Coverage</Link>
 
-      <header className="mb-8 mt-3">
+      <header className="mb-6 mt-3">
+        {story.image && (
+          <figure className="mb-5">
+            <Picture image={story.image} priority className="h-[180px] w-full rounded-md md:h-[300px]" />
+            <Credit image={story.image} />
+          </figure>
+        )}
         <div className="sys-label mb-2">{story.publisher} · published {fmtDateTime(story.published_at)}</div>
         <h1 className="font-serif text-[28px] font-medium leading-tight text-[#f5f1e8] md:text-[38px]">{story.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -81,7 +119,12 @@ function StoryPage() {
         </div>
       </header>
 
-      <Section title="A. The news" kicker="Facts first">
+      <Glance story={story} b={b} />
+      <nav aria-label="On this page" className="sticky top-[52px] z-20 -mx-4 mb-8 flex gap-1 overflow-x-auto border-b border-sys-border bg-sys-bg/95 px-4 py-2 backdrop-blur md:top-[56px] md:mx-0 md:px-0">
+        {JUMP.map(([id, label]) => <a key={id} href={`#${id}`} className="shrink-0 rounded-sm px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-sys-muted hover:bg-sys-elevated hover:text-sys-text">{label}</a>)}
+      </nav>
+
+      <Section title="A. The news" kicker="Facts first" id="news">
         <div className="grid gap-6 md:grid-cols-[1fr_280px]">
           <div className="space-y-3 text-[14px] leading-[1.7] text-[#d4d4d4]">
             {story.summary && <p><span className="text-sys-muted">Official summary: </span>{story.summary}</p>}
@@ -111,7 +154,7 @@ function StoryPage() {
         </div>
       </Section>
 
-      <Section title="B. Economic mechanism" kicker="Why these companies">
+      <Section title="B. Economic mechanism" kicker="Why these companies" id="mechanism">
         <div className="space-y-4">
           {story.relevance.map(r => {
             const c = companies[r.ticker]
@@ -147,7 +190,7 @@ function StoryPage() {
         </details>
       </Section>
 
-      <Section title="C. Stock impact" kicker="What the evidence supports">
+      <Section title="C. Stock impact" kicker="What the evidence supports" id="impact">
         {Object.values(story.reaction_so_far).some(Boolean) && (
           <div className="mb-4 rounded-md border border-[#338ced]/30 bg-[#338ced]/[0.05] px-4 py-3 text-[13px] leading-relaxed">
             <span className="sys-label">Observed since publication</span>
@@ -174,7 +217,7 @@ function StoryPage() {
         </details>
       </Section>
 
-      <Section title="D. Historical echoes" kicker="Closest verified precedents">
+      <Section title="D. Historical echoes" kicker="Closest verified precedents" id="history">
         {story.analogues.length === 0 ? <Empty>{story.analogue_note}</Empty> : (
           <div className="space-y-6">
             {story.analogues.map(a => {
@@ -202,6 +245,14 @@ function StoryPage() {
                       <details className="text-[13px]"><summary className="cursor-pointer text-sys-muted">Side by side with today</summary>
                         <div className="mt-2"><Comparison story={story} a={a} ev={ev} primary={primary(a.company)} regimeNow={b.stories.regime_now} /></div>
                         <p className="mt-2 text-[12px] text-sys-dim">{a.similarity.method}. A previous event is context, not a guarantee of repetition.</p>
+                        {a.similarity.weights_used && (
+                          <div className="mt-2 text-[12px] text-sys-muted">
+                            <div className="sys-label mb-1">How this match was scored</div>
+                            <ul className="space-y-0.5">{Object.entries(a.similarity.parts).map(([k, v]) => <li key={k}>{k}: <span className="font-mono">{v == null ? 'not measurable' : v.toFixed(2)}</span>{a.similarity.weights_used?.[k] != null && <span className="text-sys-dim"> (weight {Math.round(a.similarity.weights_used[k] * 100)}%)</span>}</li>)}</ul>
+                            {a.similarity.sensitivity && <p className="mt-1">Rank under alternative weights: {Object.entries(a.similarity.sensitivity.ranks).map(([k, v]) => `${k.replace(/_/g, ' ')} #${v}`).join(', ')}. {a.similarity.sensitivity.stable_under_alternative_weights ? 'Stable.' : 'Not stable: the ranking depends on the weights.'}</p>}
+                            <p className="mt-1 text-sys-dim">A heuristic index of similarity, not a probability and not statistically calibrated.</p>
+                          </div>
+                        )}
                       </details>
                       <p className="text-[12px] text-sys-muted">Sources: {a.sources.map((s, i) => <span key={s.url}>{i > 0 && ' · '}<ExtLink href={s.url}>{s.publisher}</ExtLink></span>)}</p>
                     </div>
@@ -213,6 +264,20 @@ function StoryPage() {
         )}
       </Section>
 
+      {story.next_news && story.next_news.length > 0 && (
+        <Section title="What might be reported next" kicker="Experimental · historical frequency" id="next">
+          {story.classification && <p className="mb-3 text-[12px] text-sys-muted">Classified as: {story.classification.companies.map(c => `${c.ticker}: ${c.category_label ?? 'no category'}, expected direction ${c.financial_direction}, ${c.classification_confidence} confidence`).join('; ')}. Tone: {story.classification.linguistic_sentiment.label}. {story.classification.market_surprise.note}</p>}
+          <NextForStory entries={story.next_news} />
+          <p className="mt-3 text-[12px]"><Link href="/news-evolution" className="text-[#7db6f5] hover:underline">All forecasts and the public track record</Link></p>
+        </Section>
+      )}
+
+      {story.bigcycle_dimensions && story.bigcycle_dimensions.length > 0 && (
+        <Section title="Wider context" kicker="Big Cycle lens">
+          <BigCycleLoader ticker={story.relevance[0].ticker} only={story.bigcycle_dimensions} />
+        </Section>
+      )}
+
       <Section title="E. What the market had already priced in" kicker="Anticipation">
         <p className="max-w-3xl text-[13px] leading-relaxed text-sys-muted">
           Meridian has no consensus estimates or options data, so it cannot say whether this news was expected. Where a precedent was partly anticipated that is stated in its context.
@@ -220,13 +285,13 @@ function StoryPage() {
         </p>
       </Section>
 
-      <Section title="F. Future unfolding" kicker="Scenarios, not forecasts">
+      <Section title="F. Future unfolding" kicker="Scenarios, not forecasts" id="future">
         {story.scenario_channels.length === 0 ? <Empty>No scenario template exists for this kind of story yet.</Empty> : (
           <div className="space-y-4">{story.scenario_channels.slice(0, 2).map(c => <ScenarioTree key={c} label={b.stories.channels[c].label} tpl={b.stories.scenarios[c]} />)}</div>
         )}
       </Section>
 
-      <Section title="G. What to watch next" kicker="Official sources">
+      <Section title="G. What to watch next" kicker="Official sources" id="watch">
         <ul className="space-y-1.5 text-[13px]">
           {story.scenario_channels.flatMap(c => b.stories.scenarios[c].watch).filter((w, i, a) => a.findIndex(x => x.item === w.item) === i).map(w => (
             <li key={w.item}><Pill tone={w.type === 'scheduled' ? 'info' : 'neutral'}>{w.type}</Pill> {w.source ? <ExtLink href={w.source}>{w.item}</ExtLink> : w.item}</li>
@@ -236,7 +301,7 @@ function StoryPage() {
         <p className="mt-2 text-[11px] text-sys-dim">No dates are shown because none have been verified.</p>
       </Section>
 
-      <Section title="H. Methodology" kicker="Sources and limits">
+      <Section title="H. Methodology" kicker="Sources and limits" id="methods">
         <div className="grid gap-6 md:grid-cols-2 text-[13px]">
           <div>
             <KV k="Collected" v={fmtDateTime(b.stories.generated_at)} />

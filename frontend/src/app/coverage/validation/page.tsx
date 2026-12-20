@@ -19,6 +19,33 @@ export default function Validation() {
           <Section title="Reliability tiers">
             <ul className="space-y-2 text-[13px]">{Object.entries(v.tiers).map(([k, d]) => <li key={k}><Pill tone={k === 'A' ? 'warning' : 'info'}>Tier {k}</Pill> <span className="ml-1 text-[#d4d4d4]">{d}</span></li>)}</ul>
           </Section>
+          {v.sample_sizes && (
+            <Section title="Sample sizes" kicker="Raw count and effective independent count">
+              <p className="mb-3 max-w-3xl text-[13px] leading-relaxed text-sys-muted">
+                One news episode can produce several observations, and related announcements (for example the 2025 tariff steps) are not independent. Observations that share an event, or a development within 30 days, count as one independent cluster. Estimates use clusters, not rows.
+              </p>
+              <TableWrap><table className="w-full min-w-[520px] border-collapse text-[12px]">
+                <thead><tr className="text-left font-mono text-[11px] uppercase tracking-wider text-sys-muted"><th className="py-1.5 pr-3 font-normal">Company</th><th className="px-2 text-right font-normal">Unverified candidates</th><th className="px-2 text-right font-normal">Verified events</th><th className="px-2 text-right font-normal">With price data</th><th className="px-2 text-right font-normal">Class-eligible</th><th className="px-2 text-right font-normal">Independent clusters</th></tr></thead>
+                <tbody>{Object.entries(v.inventory ?? {}).map(([t, i]) => <tr key={t} className="border-t border-[#1a1a1a]"><th scope="row" className="py-1.5 pr-3 text-left font-normal">{t}</th><td className="px-2 text-right font-mono">{i.research_candidates_unverified}</td><td className="px-2 text-right font-mono">{i.verified_events}</td><td className="px-2 text-right font-mono">{i.with_usable_price_data}</td><td className="px-2 text-right font-mono">{i.reference_class_eligible}</td><td className="px-2 text-right font-mono">{i.eligible_clusters}</td></tr>)}</tbody>
+              </table></TableWrap>
+              <p className="mt-2 text-[12px] text-sys-muted">All companies: {v.sample_sizes.observations} observations, {v.sample_sizes.events} events, {v.sample_sizes.effective_independent} effective independent clusters.</p>
+            </Section>
+          )}
+          {v.walk_forward && (
+            <Section title="Walk-forward validation" kicker="Strict chronological test">
+              <p className="mb-3 max-w-3xl text-[13px] leading-relaxed text-sys-muted">
+                {v.walk_forward.n_predictions} out-of-sample predictions in total. {v.walk_forward.model_status.note}
+              </p>
+              <ul className="space-y-1 text-[12px]">{Object.entries(v.walk_forward.promotion).map(([h, p]) => <li key={h}><Pill tone="warning">{h}: {p.status}</Pill> <span className="text-sys-muted">{p.failing.slice(0, 3).join('; ')}</span></li>)}</ul>
+              {v.walk_forward.overall.models && (
+                <TableWrap><table className="mt-3 w-full min-w-[520px] border-collapse text-[12px]">
+                  <thead><tr className="text-left font-mono text-[11px] uppercase tracking-wider text-sys-muted"><th className="py-1.5 pr-3 font-normal">Forecaster</th><th className="px-2 text-right font-normal">MAE (pp)</th><th className="px-2 text-right font-normal">RMSE (pp)</th><th className="px-2 text-right font-normal">Direction right</th></tr></thead>
+                  <tbody>{Object.entries(v.walk_forward.overall.models).map(([m, s]) => <tr key={m} className="border-t border-[#1a1a1a]"><th scope="row" className="py-1.5 pr-3 text-left font-normal">{m.replace(/_/g, ' ')}</th><td className="px-2 text-right font-mono">{s.mae}</td><td className="px-2 text-right font-mono">{s.rmse}</td><td className="px-2 text-right font-mono">{s.directional_accuracy != null ? `${Math.round(s.directional_accuracy * 100)}%` : '—'}</td></tr>)}</tbody>
+                </table></TableWrap>
+              )}
+              <p className="mt-2 text-[11px] text-sys-dim">Too few predictions to conclude anything: the table describes the test, it does not show skill.</p>
+            </Section>
+          )}
           <Section title="Event-based estimates" kicker="Reference-class backtest">
             <p className="mb-3 max-w-3xl text-[13px] leading-relaxed text-sys-muted">
               {v.distinct_events} verified events and {Object.values(v.observations).reduce((a, b) => a + b, 0)} company observations ({Object.entries(v.observations).map(([t, n]) => `${t} ${n}`).join(', ')}).

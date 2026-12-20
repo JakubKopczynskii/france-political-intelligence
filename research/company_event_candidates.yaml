@@ -1,0 +1,33 @@
+# Research CANDIDATES: events that may qualify but are NOT verified.
+# Nothing in this file is used in any statistic, reference class or forecast. A candidate moves to company_events.yaml
+# (with company_event_meta.yaml) only after two independent sources confirm the date and the facts.
+# "recalled" means the item is listed from general knowledge and has not been checked against a source in this project.
+# "partial" means a source was found but the date, the company link or the time of day is unresolved.
+candidates:
+  NVDA:
+    - {id: nvda-c-2022-10-07-bis-rules, approx_date: "2022-10-07", status: recalled, topic: "US export rules on advanced computing and chip equipment to China", to_verify: "date, wording for A100/H100, company's own statement"}
+    - {id: nvda-c-2023-09-arm-ipo, approx_date: "2023-09-14", status: recalled, topic: "Arm initial public offering (NVIDIA's former acquisition target)", to_verify: "whether it moved NVIDIA's shares"}
+    - {id: nvda-c-2024-03-gtc-blackwell, approx_date: "2024-03-18", status: recalled, topic: "Blackwell platform unveiled at GTC", to_verify: "date and the market reaction by session"}
+    - {id: nvda-c-2024-08-blackwell-delay, approx_date: "2024-08-03", status: recalled, topic: "Reports that Blackwell would be delayed", to_verify: "first report date and publisher"}
+    - {id: nvda-c-2024-08-28-q2-fy25, approx_date: "2024-08-28", status: recalled, topic: "Second-quarter fiscal 2025 results", to_verify: "primary release, consensus"}
+    - {id: nvda-c-2024-09-doj-subpoena, approx_date: "2024-09-03", status: recalled, topic: "Reports of a US antitrust subpoena; a large one-day share fall", to_verify: "the report date and whether the fall was market-wide"}
+    - {id: nvda-c-2025-08-h20-revenue-share, approx_date: "2025-08-11", status: partial, topic: "Agreement to pay the US government a share of China chip revenue", to_verify: "date, terms"}
+    - {id: nvda-c-2025-09-china-antitrust, approx_date: "2025-09", status: partial, topic: "Chinese regulator findings against NVIDIA over the Mellanox deal", to_verify: "date and the exact finding"}
+    - {id: nvda-c-2025-10-gulf-or-china-ban, approx_date: "2025-10", status: partial, topic: "Chinese guidance against buying NVIDIA chips", to_verify: "date, sources"}
+  AAPL:
+    - {id: aapl-c-2019-12-phase-one-deal, approx_date: "2019-12-13", status: recalled, topic: "US-China phase-one trade deal cancels December tariffs", to_verify: "date and Apple-specific effect"}
+    - {id: aapl-c-2020-11-app-store-fee-cut, approx_date: "2020-11-18", status: recalled, topic: "Small-developer App Store commission cut to 15%", to_verify: "date, market reaction"}
+    - {id: aapl-c-2021-04-att, approx_date: "2021-04-26", status: recalled, topic: "App Tracking Transparency introduced", to_verify: "date, relevance to the share price"}
+    - {id: aapl-c-2024-04-china-sales, approx_date: "2024-04", status: partial, topic: "Reports of falling iPhone sales in China", to_verify: "date, source"}
+    - {id: aapl-c-2024-08-google-search-ruling, approx_date: "2024-08-05", status: recalled, topic: "Ruling that Google's search deals broke antitrust law; Apple's payments at stake", to_verify: "date; heavily confounded by the market sell-off that week"}
+    - {id: aapl-c-2025-04-30-epic-contempt, approx_date: "2025-04-30", status: recalled, topic: "Court finds Apple in contempt in the Epic case", to_verify: "date, reaction"}
+    - {id: aapl-c-2025-04-11-tariff-exemption, approx_date: "2025-04-11", status: recalled, topic: "Smartphones and computers exempted from reciprocal tariffs", to_verify: "date and wording; belongs to the 2025 tariff cluster"}
+  MBG.DE:
+    - {id: mbg-c-2018-2019-diesel, approx_date: "2019-09", status: partial, topic: "Diesel emissions settlement and provisions", to_verify: "dates; overlaps the July 2019 profit warning"}
+    - {id: mbg-c-2020-03-covid-plant-closures, approx_date: "2020-03-18", status: recalled, topic: "Production stopped across European plants because of Covid-19", to_verify: "date; confounded by the market crash"}
+    - {id: mbg-c-2021-12-truck-spin-off, approx_date: "2021-12-10", status: recalled, topic: "Daimler Truck spin-off (corporate action, not a news shock)", to_verify: "price adjustment; not suitable as a news event"}
+    - {id: mbg-c-2022-10-russia-exit, approx_date: "2022-10-26", status: partial, topic: "Exit from Russia", to_verify: "date confirmed by one source; March 2022 suspension unresolved"}
+    - {id: mbg-c-2023-07-eu-ice-compromise, approx_date: "2023-03-28", status: recalled, topic: "EU agrees the 2035 rule with an e-fuels exemption", to_verify: "date"}
+    - {id: mbg-c-2024-07-guidance, approx_date: "2024-07", status: recalled, topic: "Smaller guidance cut before the September 2024 cut", to_verify: "date"}
+    - {id: mbg-c-2025-10-nexperia, approx_date: "2025-10", status: partial, topic: "Dutch seizure of Nexperia and the chip-supply scare", to_verify: "dates; no Mercedes-specific source yet"}
+    - {id: mbg-c-2025-11-china-sales, approx_date: "2025-10", status: partial, topic: "Quarterly China sales decline", to_verify: "date, source"}
