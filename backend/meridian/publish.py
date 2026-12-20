@@ -134,6 +134,27 @@ def build_news_evolution(intel: dict, cov: dict, studies: list[dict], baselines:
     backtest = PE.backtest()
     bc = BC.build()
     situations = {t: NC.situation(t, cov["stories"], now, bc) for t in E_companies()}
+    briefs = {t: NC.brief(t, situations[t], cov["stories"], now) for t in E_companies()}
+    for t, b in briefs.items():          # what to monitor next: the highest-probability open binary forecasts for this company
+        open_p = sorted((p for p in ledger.predictions().values() if p["company"] == t and p["target"] != "scenario_set" and ledger.latest_status(p["prediction_id"], rows)["status"] == "pending"),
+                        key=lambda p: -(ledger.latest_probability(p["prediction_id"], rows)["probability"] or 0))
+        b["monitor"] = [{"prediction_id": p["prediction_id"], "label": p["target_label"], "horizon": p["horizon"]} for p in open_p[:2]]
+        if b["monitor"]:
+            b["summary"] += " Next developments to monitor: " + "; ".join(f"{m['label'][0].lower() + m['label'][1:]} (within {m['horizon']})" for m in b["monitor"]) + "."
+    for s in cov["stories"]:
+        if s["id"] not in by_story:
+            imp = s["importance"]["score"]
+            nov = s["classification"].get("novelty", {}).get("status")
+            top_rel = max((r["score"] for r in s["relevance"]), default=0)
+            if nov == "repeat":
+                code, text = "repeat", "This story repeats earlier coverage, so no new forecast is created from it."
+            elif imp < NN.CONFIG["min_importance"]:
+                code, text = "below_threshold", f"The story is below the importance threshold for forecasts ({NN.CONFIG['min_importance']}; this one scores {imp})."
+            elif top_rel < NN.CONFIG["min_relevance"]:
+                code, text = "weak_link", "The link to the three companies is too weak to base a forecast on."
+            else:
+                code, text = "not_generated", "No forecast was generated for this story in the latest run."
+            s["next_news_skipped"] = {"code": code, "text": text}
     detail = {}
     for pid, p in ledger.predictions().items():
         detail[pid] = {**p, "updates": [r for r in ledger.of_type("update", rows) if r["prediction_id"] == pid],
@@ -145,7 +166,7 @@ def build_news_evolution(intel: dict, cov: dict, studies: list[dict], baselines:
                                                    "model_versions": [{k: r[k] for k in ("name", "version", "config_hash", "description", "created_at")} for r in ledger.of_type("model_version", rows)]}})
     write("coverage/next_news.json", {
         "generated_at": now.isoformat(timespec="seconds"), "model_version": NN.MODEL_VERSION, "caveat": NN.CAVEAT,
-        "situations": situations, "taxonomy": {"version": NS.taxonomy()["version"], "categories": NS.categories()},
+        "situations": situations, "briefs": briefs, "taxonomy": {"version": NS.taxonomy()["version"], "categories": NS.categories()},
         "sequences": NS.sequences(), "track_record": track, "backtest": backtest,
         "generation": {k: v for k, v in gen.items() if k != "entries"}, "evaluation": eval_counts, "notes": notes,
         "ledger_problems": problems, "windows": CONFIG_WINDOWS(),

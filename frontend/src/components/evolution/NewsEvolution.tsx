@@ -7,6 +7,7 @@ import type { NextNewsFile, NextNewsEntry, SituationItem, Ticker } from '@/lib/c
 import { Empty, Pill, Section, TableWrap } from '@/components/meridian/ui'
 import { fmtDateTime } from '@/lib/meridian/format'
 import { COMPANY_NAME } from '@/components/coverage/format'
+import { BacktestLinks } from '@/components/evolution/NextVisual'
 
 const TICKERS: Ticker[] = ['NVDA', 'AAPL', 'MBG.DE']
 export const pct = (p: number | null | undefined) => (p == null ? 'n/a' : `${Math.round(p * 100)}%`)
@@ -85,13 +86,17 @@ function Situation({ d, t }: { d: NextNewsFile; t: Ticker }) {
         <div className="rounded-md border border-sys-border p-2.5"><div className="sys-label">Market volatility</div><div>{s.market.volatility.reading}</div><div className="text-sys-dim">Volume: {s.market.volume.status.replace(/_/g, ' ')}</div></div>
       </div>
       <p className="text-[11px] text-sys-dim">{s.news_volume.note}</p>
-      <Group title="Most important developments" items={s.top_developments} />
-      <div className="grid gap-5 md:grid-cols-2"><Group title="Risks" items={s.risks} /><Group title="Opportunities" items={s.opportunities} /></div>
-      <div className="grid gap-5 md:grid-cols-2"><Group title="Announcements" items={s.announcements} /><Group title="Regulatory and political" items={s.regulatory_political} /></div>
-      <div className="grid gap-5 md:grid-cols-2"><Group title="Competitors" items={s.competitors} /><Group title="Supply chain" items={s.supply_chain} /></div>
+      <Group title="Most important developments" items={s.top_developments.slice(0, 3)} />
+      <details className="rounded-md border border-sys-border p-3"><summary className="cursor-pointer text-[13px] text-[#7db6f5]">More: all developments, risks, opportunities, regulatory, competitors, supply chain</summary>
+        <div className="mt-4 space-y-5">
+          <Group title="All developments" items={s.top_developments.slice(3)} />
+          <div className="grid gap-5 md:grid-cols-2"><Group title="Risks" items={s.risks} /><Group title="Opportunities" items={s.opportunities} /></div>
+          <div className="grid gap-5 md:grid-cols-2"><Group title="Announcements" items={s.announcements} /><Group title="Regulatory and political" items={s.regulatory_political} /></div>
+          <div className="grid gap-5 md:grid-cols-2"><Group title="Competitors" items={s.competitors} /><Group title="Supply chain" items={s.supply_chain} /></div>
+        </div></details>
       <div className="rounded-md border border-sys-border p-3 text-[12px]"><div className="sys-label mb-1">Scheduled catalysts</div>{s.scheduled_catalysts.note}</div>
-      {s.macro_geopolitical.length > 0 && <div className="text-[12px]"><div className="sys-label mb-1">Macro, geopolitics and Big Cycle context</div>
-        <ul className="list-disc space-y-1 pl-5">{s.macro_geopolitical.map(m => <li key={m.id}><b>{m.label}</b>{m.interpretation ? `: ${m.interpretation}` : ''}</li>)}</ul></div>}
+      {s.macro_geopolitical.length > 0 && <details className="text-[12px]"><summary className="cursor-pointer text-[#7db6f5]">Macro, geopolitics and Big Cycle context</summary>
+        <ul className="mt-2 list-disc space-y-1 pl-5">{s.macro_geopolitical.map(m => <li key={m.id}><b>{m.label}</b>{m.interpretation ? `: ${m.interpretation}` : ''}</li>)}</ul></details>}
     </div>
   )
 }
@@ -203,6 +208,25 @@ function Validation({ d }: { d: NextNewsFile }) {
   )
 }
 
+function Strip({ d, t }: { d: NextNewsFile; t: Ticker }) {
+  const b = d.briefs?.[t]
+  if (!b) return null
+  const open = d.track_record.predictions.filter(p => p.company === t && p.status === 'pending')
+  const top = open.filter(p => p.target !== 'scenario_set').sort((x, y) => (y.original_probability ?? 0) - (x.original_probability ?? 0))[0]
+  const bt = d.backtest
+  const cell = (k: string, v: React.ReactNode, sub?: string) => <div className="rounded-md border border-sys-border bg-sys-surface p-2.5"><div className="sys-label">{k}</div><div className="text-[14px]">{v}</div>{sub && <div className="text-[11px] text-sys-dim">{sub}</div>}</div>
+  return (
+    <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+      {cell('News tone', b.tone.label.replace(/_/g, ' '))}
+      {cell('Financial tilt', b.financial_tilt.label.replace(/_/g, ' '), `${b.financial_tilt.stories_counted} stories`)}
+      {cell('News activity', `${b.news_flow.last_7d} in 7 days`, `previous week ${b.news_flow.previous_7d}`)}
+      {cell('Open predictions', open.length)}
+      {cell('Most likely next', top ? <Link className="text-[#7db6f5] hover:underline" href={`/news-evolution/prediction?id=${top.prediction_id}`}>{top.target_label} · {pct(top.original_probability)}</Link> : 'none supported')}
+      {cell('Model evidence', <Link className="text-[#7db6f5] hover:underline" href="/news-evolution/backtest">{bt.label.replace(/_/g, ' ')}</Link>, `${bt.independent_trigger_clusters ?? 0} independent clusters`)}
+    </div>
+  )
+}
+
 export function NewsEvolutionView() {
   const { d, err } = useNextNews()
   const [t, setT] = useState<Ticker>('NVDA')
@@ -214,12 +238,13 @@ export function NewsEvolutionView() {
       <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Company">
         {TICKERS.map(x => <button key={x} role="tab" aria-selected={x === t} onClick={() => setT(x)} className={`rounded-md border px-3 py-1.5 text-[13px] ${x === t ? 'border-[#7db6f5] bg-[#7db6f5]/10 text-sys-text' : 'border-sys-border text-sys-muted'}`}>{COMPANY_NAME[x]}</button>)}
       </div>
+      <Strip d={d} t={t} />
       <Section title="A · Current situation" kicker={`${COMPANY_NAME[t]} · as of ${fmtDateTime(d.situations[t].as_of)}`}><Situation d={d} t={t} /></Section>
       <Section title="B · News impact" kicker="Tone is not financial effect"><Impact d={d} t={t} /></Section>
       <Section title="C · What happens next?" kicker="Open forecasts"><Next d={d} t={t} /></Section>
       <Section title="D · News evolution map" kicker="Click a step to read the record"><EvolutionMap d={d} t={t} /></Section>
-      <Section title="E · Prediction track record" kicker="Append-only ledger"><TrackRecord d={d} company={t} /></Section>
-      <Section title="F · Model validation" kicker="What can and cannot be claimed"><Validation d={d} /></Section>
+      <Section title="E · Prediction track record" kicker="Append-only ledger" id="track"><TrackRecord d={d} company={t} /></Section>
+      <Section title="F · Model validation" kicker="What can and cannot be claimed" id="validation" right={<Link href="/news-evolution/backtest" className="text-[#7db6f5] hover:underline">Full backtest →</Link>}><Validation d={d} /><BacktestLinks /></Section>
     </>
   )
 }

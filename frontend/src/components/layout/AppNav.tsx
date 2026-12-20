@@ -12,8 +12,8 @@ const PRIMARY = [
   { href: '/intelligence', label: "Today's Intelligence", short: 'Today', icon: Newspaper },
   { href: '/radar', label: 'Probability Radar', short: 'Radar', icon: Target },
   { href: '/history', label: 'Historical Echoes', short: 'History', icon: History },
-  { href: '/coverage', label: 'Stocks in the News', short: 'Stocks', icon: LineChart },
-  { href: '/news-evolution', label: 'News Evolution', short: 'Next', icon: LineChart },
+  { href: '/coverage', label: 'Company Brief', short: 'Brief', icon: LineChart },
+  { href: '/news-evolution', label: 'News Evolution', short: 'Evolution', icon: GitBranch },
   { href: '/markets', label: 'Market Impact', short: 'Markets', icon: LineChart },
   { href: '/scenarios', label: 'Economic Scenarios', short: 'Scenarios', icon: GitBranch },
   { href: '/tracker', label: 'Prediction Tracker', short: 'Tracker', icon: Gauge },
@@ -28,7 +28,7 @@ const SECONDARY = [
 ]
 
 // Mobile bottom bar: four destinations plus "More".
-const MOBILE = [PRIMARY[0], PRIMARY[1], PRIMARY[2], PRIMARY[3]]
+const MOBILE = [PRIMARY[0], PRIMARY[1], PRIMARY[4], PRIMARY[5]]
 
 function isActive(pathname: string, href: string) {
   const p = pathname.replace(/\/$/, '') || '/'

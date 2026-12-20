@@ -95,6 +95,7 @@ export interface TrackRow { prediction_id: string; company: Ticker; target: stri
   model_version: string; trigger_id: string; trigger_title: string; confidence: string; needs_review: boolean }
 export interface CalBin { bin: string; n: number; mean_predicted: number; observed_frequency: number }
 export interface NextNewsFile {
+  briefs: Record<Ticker, CompanyBriefData>
   generated_at: string; model_version: string; caveat: string; situations: Record<Ticker, Situation>
   taxonomy: { version: string; categories: Record<string, { id: string; label: string }> }
   sequences: { group: string; tickers: string[]; steps: { event_id: string; date: string; title: string; category: string; gap_days: number | null; evidence_quality: string }[]; data_quality: { status: string; note: string } }[]
@@ -107,6 +108,9 @@ export interface NextNewsFile {
     method?: string; reading?: string; model?: { brier: number; log_loss: number }; baselines?: { unconditional_any_trigger: { brier: number; log_loss: number }; constant_sample_rate: { p: number; brier: number; note: string } }
     model_minus_unconditional_brier?: { mean: number; ci90: number[]; clusters: number } | null; calibration?: CalBin[]; calibration_error?: number | null
     observed_frequency?: number; mean_predicted?: number; by_window?: Record<string, { n_forecasts: number; clusters: number; brier_model: number; brier_unconditional: number; label: string }>
+    by_company?: Record<string, { n_forecasts: number; clusters: number; brier_model: number; brier_unconditional: number; label: string }>
+    by_target_category?: Record<string, { n_forecasts: number; clusters: number; brier_model: number; brier_unconditional: number; label: string }>
+    events_in_catalogue?: number; stability?: Record<string, number | null>
     limitations?: string[]; promotion?: { status: string; requirements: string } }
   generation: { created: number; already_recorded: number; updated: number }; evaluation: Record<string, number>; notes: string[]; ledger_problems: string[]
 }
@@ -160,6 +164,7 @@ export interface StoryClassification {
 }
 export interface CoverageStory {
   next_news?: NextNewsEntry[]
+  next_news_skipped?: { code: string; text: string }
   classification?: StoryClassification
   available_at?: string
   bigcycle_dimensions?: string[]
@@ -249,4 +254,17 @@ export interface ValidationFile {
     promotion: Record<string, { status: string; failing: string[] }>
     model_status: { validated: string[]; experimental: string[]; note: string }
   }
+}
+
+export interface BriefStory { id: string; title: string; url: string; publisher: string; published_at: string; importance: number; relevance: number; sentiment: string
+  financial_direction: string; novelty?: string; classification_confidence: string; mechanism: string | null; segments: string[]; why?: string | null; magnitude: string; category_label: string | null }
+export interface CompanyBriefData {
+  ticker: Ticker; name: string; version: string; as_of: string; situation_label: string; summary: string; why: string
+  tone: { label: string; counts: Record<string, number>; stories: number }
+  financial_tilt: { label: string; method: string; stories_counted: number; stories_total: number; weight_by_direction: Record<string, number>; directional_share?: number; reading?: string
+    rows: { id: string; title: string; direction: string; weight: number; novelty?: string; confidence: string }[] }
+  top3: BriefStory[]; news_flow: Situation['news_volume']; risks: SituationItem[]; opportunities: SituationItem[]
+  market: { as_of: string; benchmark: string; '1d'?: { stock_pct: number; benchmark_pct: number; excess_pct: number }; '5d'?: { stock_pct: number; benchmark_pct: number; excess_pct: number }
+    '20d'?: { stock_pct: number; benchmark_pct: number; excess_pct: number }; volatility: { reading: string; realised_20d_annualised_pct: number | null; realised_1y_annualised_pct: number | null }; note: string }
+  monitor: { prediction_id: string; label: string; horizon: string }[]; stories: number
 }

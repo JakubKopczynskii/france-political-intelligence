@@ -14,7 +14,7 @@ import { ImpactDashboard } from '@/components/coverage/ImpactDashboard'
 import { ScenarioTree } from '@/components/coverage/ScenarioTree'
 import { Credit, Picture } from '@/components/coverage/Picture'
 import { BigCycleLoader } from '@/components/coverage/BigCycle'
-import { NextForStory } from '@/components/evolution/NewsEvolution'
+import { BacktestLinks, NextPanel } from '@/components/evolution/NextVisual'
 
 type Bundle = { stories: StoriesFile; events: EventsFile; companies: CompaniesFile }
 
@@ -55,7 +55,7 @@ function Comparison({ story, a, ev, primary, regimeNow }: { story: CoverageStory
   )
 }
 
-const JUMP: [string, string][] = [['news', 'News'], ['mechanism', 'Why'], ['impact', 'Stock impact'], ['history', 'History'], ['future', 'What next'], ['watch', 'Watch'], ['methods', 'Method']]
+const JUMP: [string, string][] = [['brief', 'Brief'], ['news', 'News'], ['mechanism', 'Why it matters'], ['next', 'Next news'], ['impact', 'Stock impact'], ['history', 'Historical evidence'], ['future', 'Scenarios'], ['validation', 'Backtest']]
 
 function Glance({ story, b }: { story: CoverageStory; b: Bundle }) {
   const lines: { k: string; v: string }[] = []
@@ -84,6 +84,46 @@ function Glance({ story, b }: { story: CoverageStory; b: Bundle }) {
   )
 }
 
+const DIR_TXT: Record<string, string> = { bullish: 'Bullish', bearish: 'Bearish', neutral: 'Neutral', uncertain: 'Uncertain', mixed: 'Mixed' }
+
+function ExecBrief({ story }: { story: CoverageStory }) {
+  const cls = story.classification
+  const rs = Object.entries(story.reaction_so_far).find(([, r]) => r)
+  return (
+    <section id="brief" aria-label="Story brief" className="mb-6 scroll-mt-28 rounded-md border border-sys-border bg-sys-surface p-4 md:p-5">
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <div className="sys-label mb-1.5">Company exposure</div>
+          <ul className="space-y-1.5 text-[13px]">
+            {story.relevance.map(r => {
+              const c = cls?.companies.find(x => x.ticker === r.ticker)
+              return <li key={r.ticker}><b>{COMPANY_NAME[r.ticker]}</b> · relevance {Math.round(r.score * 100)}%{c?.affected_segments.length ? ` · ${c.affected_segments.join(', ')}` : ''}</li>
+            })}
+          </ul>
+        </div>
+        <div>
+          <div className="sys-label mb-1.5">Tone and expected financial impact</div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {cls && <Pill title="What the wording says">{cls.linguistic_sentiment.label} tone</Pill>}
+            {cls?.companies.map(c => <Pill key={c.ticker} tone={c.financial_direction === 'bullish' ? 'good' : c.financial_direction === 'bearish' ? 'critical' : 'warning'} title="Expected effect on the company, read from the mechanism, not the wording">{c.ticker}: {DIR_TXT[c.financial_direction] ?? c.financial_direction}</Pill>)}
+          </div>
+          {cls && <p className="mt-1.5 text-[11px] text-sys-dim">{cls.companies.some(c => c.sentiment_vs_financial !== 'consistent_or_unclear') ? 'Tone and financial direction differ here. ' : ''}{cls.evidence.note} Classification confidence: {cls.companies.map(c => c.classification_confidence).join(', ')}.</p>}
+        </div>
+      </div>
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div><div className="sys-label mb-1">Why this matters</div><p className="text-[14px] leading-relaxed text-[#e6e1d3]">{story.entities.channels.length ? `Linked to ${story.relevance.map(r => COMPANY_NAME[r.ticker]).join(' and ')} through ${story.entities.channels.slice(0, 2).map(c => c.label.toLowerCase()).join(' and ')}.` : 'Linked through direct company coverage.'}{cls?.companies.some(c => c.affected_segments.length) ? ` Exposure: ${Array.from(new Set(cls.companies.flatMap(c => c.affected_segments))).join(', ')}.` : ''}</p></div>
+        <div><div className="sys-label mb-1">Market reaction so far</div>
+          {rs && rs[1] ? <p className="text-[14px] leading-relaxed text-[#e6e1d3]">{rs[0]} {fp(rs[1].stock_pct)} vs {BENCH_LABEL[rs[1].benchmark] ?? rs[1].benchmark} {fp(rs[1].benchmark_pct)} to {rs[1].until}.<span className="block text-[11px] text-sys-dim">Observed, includes everything else that happened. Not attributed to this story.</span></p> : <p className="text-[13px] text-sys-muted">Not available yet (needs a trading session after publication).</p>}</div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[12px]">
+        <a href="#next" className="text-[#7db6f5] hover:underline">What might happen next ↓</a>
+        <a href="#history" className="text-[#7db6f5] hover:underline">Full historical and market research ↓</a>
+        <Link href="/news-evolution/backtest" className="text-[#7db6f5] hover:underline">View backtest</Link>
+      </div>
+    </section>
+  )
+}
+
 function StoryPage() {
   const id = useSearchParams().get('id')
   const { b, err } = useBundle()
@@ -92,7 +132,7 @@ function StoryPage() {
 
   if (err) return <div className="mx-auto max-w-[980px] px-4 py-10"><Empty>The coverage data could not be loaded.</Empty></div>
   if (!b) return <div className="mx-auto max-w-[980px] px-4 py-10 text-sys-muted">Loading…</div>
-  if (!story) return <div className="mx-auto max-w-[980px] px-4 py-10"><Link href="/coverage" className="text-[12px] text-sys-muted hover:text-sys-text">← Coverage</Link><p className="mt-6 text-sys-muted">That story is no longer in the current news window.</p></div>
+  if (!story) return <div className="mx-auto max-w-[980px] px-4 py-10"><Link href="/coverage" className="text-[12px] text-sys-muted hover:text-sys-text">← Company Brief</Link><p className="mt-6 text-sys-muted">That story is no longer in the current news window.</p></div>
 
   const events = Object.fromEntries(b.events.events.map(e => [e.id, e]))
   const companies = b.companies.companies
@@ -101,7 +141,7 @@ function StoryPage() {
 
   return (
     <div className="mx-auto max-w-[980px] px-4 pb-20 pt-6 md:px-6 md:pt-8">
-      <Link href="/coverage" className="text-[12px] text-sys-muted hover:text-sys-text">← Coverage</Link>
+      <Link href="/coverage" className="text-[12px] text-sys-muted hover:text-sys-text">← Company Brief</Link>
 
       <header className="mb-6 mt-3">
         {story.image && (
@@ -119,12 +159,18 @@ function StoryPage() {
         </div>
       </header>
 
-      <Glance story={story} b={b} />
+      <ExecBrief story={story} />
       <nav aria-label="On this page" className="sticky top-[52px] z-20 -mx-4 mb-8 flex gap-1 overflow-x-auto border-b border-sys-border bg-sys-bg/95 px-4 py-2 backdrop-blur md:top-[56px] md:mx-0 md:px-0">
         {JUMP.map(([id, label]) => <a key={id} href={`#${id}`} className="shrink-0 rounded-sm px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-sys-muted hover:bg-sys-elevated hover:text-sys-text">{label}</a>)}
       </nav>
 
-      <Section title="A. The news" kicker="Facts first" id="news">
+      <Section title="What might happen next?" kicker="Experimental · historical frequency · not validated" id="next">
+        <NextPanel entries={story.next_news} skipped={story.next_news_skipped} title={story.title} classification={story.classification} />
+        <BacktestLinks />
+        <p className="mt-2 max-w-3xl text-[11px] text-sys-dim">Forecasts estimate that a development is reported, not that the stock moves. Each is stored permanently in a public ledger at the moment it is made. <Link href="/news-evolution#track" className="text-[#7db6f5] hover:underline">Live track record</Link></p>
+      </Section>
+
+      <Section title="The news" kicker="Facts first" id="news">
         <div className="grid gap-6 md:grid-cols-[1fr_280px]">
           <div className="space-y-3 text-[14px] leading-[1.7] text-[#d4d4d4]">
             {story.summary && <p><span className="text-sys-muted">Official summary: </span>{story.summary}</p>}
@@ -154,7 +200,7 @@ function StoryPage() {
         </div>
       </Section>
 
-      <Section title="B. Economic mechanism" kicker="Why these companies" id="mechanism">
+      <Section title="Why it matters: the economic mechanism" kicker="Why these companies" id="mechanism">
         <div className="space-y-4">
           {story.relevance.map(r => {
             const c = companies[r.ticker]
@@ -190,7 +236,7 @@ function StoryPage() {
         </details>
       </Section>
 
-      <Section title="C. Stock impact" kicker="What the evidence supports" id="impact">
+      <Section title="Stock impact" kicker="What the evidence supports" id="impact">
         {Object.values(story.reaction_so_far).some(Boolean) && (
           <div className="mb-4 rounded-md border border-[#338ced]/30 bg-[#338ced]/[0.05] px-4 py-3 text-[13px] leading-relaxed">
             <span className="sys-label">Observed since publication</span>
@@ -217,7 +263,8 @@ function StoryPage() {
         </details>
       </Section>
 
-      <Section title="D. Historical echoes" kicker="Closest verified precedents" id="history">
+      <Section title="Historical evidence" kicker="Closest verified precedents" id="history">
+        <Glance story={story} b={b} />
         {story.analogues.length === 0 ? <Empty>{story.analogue_note}</Empty> : (
           <div className="space-y-6">
             {story.analogues.map(a => {
@@ -264,34 +311,26 @@ function StoryPage() {
         )}
       </Section>
 
-      {story.next_news && story.next_news.length > 0 && (
-        <Section title="What might be reported next" kicker="Experimental · historical frequency" id="next">
-          {story.classification && <p className="mb-3 text-[12px] text-sys-muted">Classified as: {story.classification.companies.map(c => `${c.ticker}: ${c.category_label ?? 'no category'}, expected direction ${c.financial_direction}, ${c.classification_confidence} confidence`).join('; ')}. Tone: {story.classification.linguistic_sentiment.label}. {story.classification.market_surprise.note}</p>}
-          <NextForStory entries={story.next_news} />
-          <p className="mt-3 text-[12px]"><Link href="/news-evolution" className="text-[#7db6f5] hover:underline">All forecasts and the public track record</Link></p>
-        </Section>
-      )}
-
       {story.bigcycle_dimensions && story.bigcycle_dimensions.length > 0 && (
         <Section title="Wider context" kicker="Big Cycle lens">
           <BigCycleLoader ticker={story.relevance[0].ticker} only={story.bigcycle_dimensions} />
         </Section>
       )}
 
-      <Section title="E. What the market had already priced in" kicker="Anticipation">
+      <Section title="What the market had already priced in" kicker="Anticipation">
         <p className="max-w-3xl text-[13px] leading-relaxed text-sys-muted">
           Meridian has no consensus estimates or options data, so it cannot say whether this news was expected. Where a precedent was partly anticipated that is stated in its context.
           The “observed since publication” box above shows what the stock has actually done, which is the only market evidence available.
         </p>
       </Section>
 
-      <Section title="F. Future unfolding" kicker="Scenarios, not forecasts" id="future">
+      <Section title="Future unfolding" kicker="Hand-written scenarios, not forecasts" id="future">
         {story.scenario_channels.length === 0 ? <Empty>No scenario template exists for this kind of story yet.</Empty> : (
           <div className="space-y-4">{story.scenario_channels.slice(0, 2).map(c => <ScenarioTree key={c} label={b.stories.channels[c].label} tpl={b.stories.scenarios[c]} />)}</div>
         )}
       </Section>
 
-      <Section title="G. What to watch next" kicker="Official sources" id="watch">
+      <Section title="What to watch next" kicker="Official sources" id="watch">
         <ul className="space-y-1.5 text-[13px]">
           {story.scenario_channels.flatMap(c => b.stories.scenarios[c].watch).filter((w, i, a) => a.findIndex(x => x.item === w.item) === i).map(w => (
             <li key={w.item}><Pill tone={w.type === 'scheduled' ? 'info' : 'neutral'}>{w.type}</Pill> {w.source ? <ExtLink href={w.source}>{w.item}</ExtLink> : w.item}</li>
@@ -301,7 +340,15 @@ function StoryPage() {
         <p className="mt-2 text-[11px] text-sys-dim">No dates are shown because none have been verified.</p>
       </Section>
 
-      <Section title="H. Methodology" kicker="Sources and limits" id="methods">
+      <Section title="Three different kinds of evidence" kicker="Backtest and validation" id="validation">
+        <div className="grid gap-3 md:grid-cols-3 text-[13px]">
+          <div className="rounded-md border border-sys-border p-3"><div className="sys-label mb-1">1 · Historical precedent for this story</div><p className="text-sys-muted">Similar past events and how the stocks actually moved. See Historical evidence above and the <Link className="text-[#7db6f5] hover:underline" href="/coverage/validation">stock-reaction backtest</Link>.</p></div>
+          <div className="rounded-md border border-sys-border p-3"><div className="sys-label mb-1">2 · News-sequence model backtest</div><p className="text-sys-muted">How well the next-news model did across all historical triggers. A single story has no backtest of its own. <Link className="text-[#7db6f5] hover:underline" href="/news-evolution/backtest">View backtest</Link></p></div>
+          <div className="rounded-md border border-sys-border p-3"><div className="sys-label mb-1">3 · Live prediction track record</div><p className="text-sys-muted">Forecasts made in real time, scored once their window ends. <Link className="text-[#7db6f5] hover:underline" href="/news-evolution#track">See the track record</Link></p></div>
+        </div>
+      </Section>
+
+      <Section title="Methodology" kicker="Sources and limits" id="methods">
         <div className="grid gap-6 md:grid-cols-2 text-[13px]">
           <div>
             <KV k="Collected" v={fmtDateTime(b.stories.generated_at)} />

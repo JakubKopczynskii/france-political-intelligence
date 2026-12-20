@@ -235,3 +235,108 @@ def situation(ticker: str, stories: list[dict], now: datetime, bigcycle: dict | 
             "scheduled_catalysts": {"status": "not_collected", "note": "No verified calendar of earnings dates or regulatory deadlines is held."},
             "macro_geopolitical": dims,
             "kinds_of_statement": ["confirmed_fact", "reported_claim", "analyst_interpretation", "model_hypothesis", "predicted_development"]}
+
+
+# ------------------------------------------------------------------ company brief
+
+BRIEF_VERSION = "brief-v1"
+MIN_STORIES_FOR_TILT = 3
+NOVELTY_WEIGHT = {"new": 1.0, "continuation": 0.5, "repeat": 0.0}
+CONFIDENCE_WEIGHT = {"high": 1.0, "medium": 2 / 3, "low": 1 / 3}
+DIRECTION_VALUE = {"bullish": 1.0, "bearish": -1.0, "neutral": 0.0}
+
+
+def tilt(items: list[dict]) -> dict:
+    """Aggregate expected financial direction. Documented, inspectable, not a score.
+
+    weight = company relevance x importance/100 x novelty (new 1, continuation 0.5, repeat 0) x classification confidence
+    (high 1, medium 2/3, low 1/3: equal steps on the ordinal scale). Repeats therefore carry no weight, so one event reported
+    many times cannot dominate. Stories whose direction is "uncertain" carry weight in the uncertain share but no direction.
+    Label: needs at least 3 weighted stories; "uncertain" when under half the weight has a direction; "mixed" when both
+    bullish and bearish each hold at least a quarter of the directional weight; otherwise the larger side.
+    """
+    rows = []
+    for i in items:
+        w = i["relevance"] * (i["importance"] / 100) * NOVELTY_WEIGHT.get(i.get("novelty") or "new", 1.0) * CONFIDENCE_WEIGHT.get(i["classification_confidence"], 1 / 3)
+        rows.append({"id": i["id"], "title": i["title"], "direction": i["financial_direction"], "weight": round(w, 3),
+                     "novelty": i.get("novelty"), "confidence": i["classification_confidence"]})
+    counted = [r for r in rows if r["weight"] > 0]
+    total = sum(r["weight"] for r in counted)
+    by = {k: round(sum(r["weight"] for r in counted if r["direction"] == k), 3) for k in ("bullish", "bearish", "neutral", "uncertain")}
+    directional = by["bullish"] + by["bearish"] + by["neutral"]
+    out = {"method": tilt.__doc__.strip(), "stories_counted": len(counted), "stories_total": len(rows), "weight_by_direction": by, "rows": rows}
+    if len(counted) < MIN_STORIES_FOR_TILT or total == 0:
+        return {**out, "label": "insufficient_evidence", "reading": f"Only {len(counted)} non-repeat stories: too few to summarise."}
+    if directional / total < 0.5:
+        label = "uncertain"
+    elif by["bullish"] >= 0.25 * directional and by["bearish"] >= 0.25 * directional:
+        label = "mixed"
+    elif by["bullish"] > by["bearish"] and by["bullish"] > by["neutral"]:
+        label = "bullish"
+    elif by["bearish"] > by["bullish"] and by["bearish"] > by["neutral"]:
+        label = "bearish"
+    else:
+        label = "neutral"
+    return {**out, "label": label, "directional_share": round(directional / total, 2)}
+
+
+def tone(items: list[dict]) -> dict:
+    counted = [i for i in items if i.get("novelty") != "repeat"]
+    c = {k: sum(1 for i in counted if i["sentiment"] == k) for k in ("positive", "neutral", "negative", "mixed")}
+    if len(counted) < MIN_STORIES_FOR_TILT:
+        return {"label": "insufficient_evidence", "counts": c, "stories": len(counted)}
+    pos, neg = c["positive"] + 0.5 * c["mixed"], c["negative"] + 0.5 * c["mixed"]
+    label = "mixed" if pos and neg and min(pos, neg) >= 0.4 * max(pos, neg) else "positive" if pos > neg else "negative" if neg > pos else "neutral"
+    return {"label": label, "counts": c, "stories": len(counted)}
+
+
+def brief(ticker: str, sit: dict, stories: list[dict], now: datetime) -> dict:
+    """Executive brief for one company, built only from the classified stories and the market snapshot."""
+    from meridian import equity as E
+    name = E.companies()[ticker]["name"]
+    items = [i for i in sit["top_developments"]]          # already importance-ordered
+    mine = [s for s in stories if any(r["ticker"] == ticker for r in s["relevance"])]
+    rows = []
+    for s in mine:
+        c = next(x for x in s["classification"]["companies"] if x["ticker"] == ticker)
+        rows.append({"id": s["id"], "title": s["title"], "url": s["url"], "publisher": s["publisher"], "published_at": s["published_at"],
+                     "importance": s["importance"]["score"], "relevance": c["relevance"], "sentiment": s["classification"]["linguistic_sentiment"]["label"],
+                     "financial_direction": c["financial_direction"], "novelty": s["classification"].get("novelty", {}).get("status"),
+                     "classification_confidence": c["classification_confidence"], "mechanism": c["mechanism"], "segments": c["affected_segments"],
+                     "why": None, "magnitude": c["financial_magnitude"], "category_label": c["category_label"]})
+    t, tn = tilt(rows), tone(rows)
+    # materiality = relevance x importance, repeats and weakly linked stories excluded
+    key = [r for r in rows if r.get("novelty") != "repeat" and r["relevance"] >= 0.5]
+    if len(key) < 3:      # thin feed: admit moderately linked stories (relevance 0.3+) rather than show nothing
+        key += [r for r in rows if r.get("novelty") != "repeat" and 0.3 <= r["relevance"] < 0.5]
+    key.sort(key=lambda r: -(r["relevance"] * r["importance"]))
+    top3 = key[:3]
+    chans = E.channels()
+    topics: dict[str, int] = {}
+    for r in key:
+        if r["mechanism"]:
+            topics[r["mechanism"]] = topics.get(r["mechanism"], 0) + 1
+    lead = sorted(topics, key=lambda m: -topics[m])[:2]
+    lead_l = [(l[0].lower() + l[1:]) if l[1:2].islower() else l for l in (chans[m]["label"] for m in lead)]
+    labels = {"bullish": "Constructive", "bearish": "Cautious", "mixed": "Mixed", "uncertain": "Unclear", "neutral": "Neutral", "insufficient_evidence": "Insufficient evidence"}
+    label = labels[t["label"]]
+    if t["label"] == "insufficient_evidence" or not key:
+        label = labels["insufficient_evidence"]
+        summary = f"{name}: {label.lower()}. The current feed holds {len(rows)} linked stor{'y' if len(rows) == 1 else 'ies'}, too few new ones to summarise the situation."
+        why = "A summary needs at least three non-repeat stories with a documented link to the company."
+    else:
+        d = t["weight_by_direction"]
+        summary = (f"{name}: {label.lower()} outlook. News flow centres on {' and '.join(lead_l) if lead_l else 'company developments'}; "
+                   f"the expected financial direction is {'unclear because the stories point both ways or cannot be read' if t['label'] in ('mixed', 'uncertain') else t['label']} "
+                   f"({t['stories_counted']} non-repeat stories).")
+        seg = next((s for r in key[:3] for s in r["segments"]), None)
+        top_mech = chans[lead[0]]["label"] if lead else None
+        why = (f"{top_mech} is the main channel in current coverage" + (f", and it bears on {seg}" if seg else "") + ". "
+               "Expected direction is read from the story's mechanism, not from its wording.") if top_mech else "Linked through direct company coverage."
+    mk = sit["market"]
+    return {"ticker": ticker, "name": name, "version": BRIEF_VERSION, "as_of": sit["as_of"], "situation_label": label,
+            "summary": summary, "why": why, "tone": tn, "financial_tilt": t,
+            "top3": top3, "news_flow": sit["news_volume"], "risks": sit["risks"][:2], "opportunities": sit["opportunities"][:2],
+            "market": {"as_of": mk["as_of"], "benchmark": mk["benchmark"], "1d": mk.get("1d"), "5d": mk.get("5d"), "20d": mk.get("20d"), "volatility": mk["volatility"],
+                       "note": "Observed price moves against the benchmark. They include everything else that happened and are not attributed to any one story."},
+            "stories": len(rows)}

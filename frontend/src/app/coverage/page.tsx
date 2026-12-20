@@ -3,10 +3,11 @@ import Link from 'next/link'
 import { readData } from '@/lib/meridian/data'
 import type { StoriesFile } from '@/lib/coverage/types'
 import { CoverageFeed } from '@/components/coverage/CoverageFeed'
+import { CompanyBrief } from '@/components/coverage/CompanyBrief'
 import { Empty, ExtLink, PageHeader, Section } from '@/components/meridian/ui'
 
 export const metadata: Metadata = {
-  title: 'Stocks in the news: NVIDIA, Apple, Mercedes-Benz',
+  title: 'Company Brief: NVIDIA, Apple, Mercedes-Benz',
   description: 'Global news that matters for NVDA, AAPL and MBG.DE, with the closest historical precedents and what history says about the stocks.',
 }
 
@@ -19,12 +20,13 @@ export default function CoveragePage() {
   const unique = watch.filter(w => (seen.has(w.item) ? false : (seen.add(w.item), true)))
   return (
     <div className="mx-auto max-w-[1100px] px-4 pb-16 pt-6 md:px-6 md:pt-10">
-      <PageHeader kicker="Coverage · NVDA · AAPL · MBG.DE" title="What matters today for NVIDIA, Apple and Mercedes-Benz"
-        intro={<>Global news filtered to stories with a documented link to one of three companies, each opened into the closest verified historical precedents and what the stocks actually did. {' '}
-          <Link href="/coverage/validation" className="text-[#7db6f5] hover:underline">How reliable is this?</Link></>} />
+      <PageHeader kicker="Company Brief · NVDA · AAPL · MBG.DE" title="What matters today, and what may come next"
+        intro={<>Pick a company. First the situation, then what history says may be reported next. Evidence on demand. {' '}
+          <Link href="/news-evolution/backtest" className="text-[#7db6f5] hover:underline">View backtest</Link>{' · '}
+          <Link href="/coverage/validation" className="text-[#7db6f5] hover:underline">Stock-reaction validation</Link></>} />
       {!data ? <Empty>Coverage data has not been built yet. Run <code>python -m meridian.publish</code>.</Empty> : (
         <>
-          <CoverageFeed data={data} />
+          <CompanyBrief feed={<CoverageFeed data={data} />} />
           <Section title="Upcoming catalysts" kicker="Where to look next" id="catalysts">
             <p className="mb-3 max-w-3xl text-[13px] leading-relaxed text-sys-muted">
               Meridian does not hold a verified calendar of future dates, so none are invented. These are the official sources where the next decisions and filings appear.

@@ -31,6 +31,16 @@ export default function Overview() {
         </p>
       </div>
 
+      <section aria-label="Company Brief" className="mb-8 rounded-md border border-sys-border bg-sys-surface p-4 md:mb-10 md:p-5">
+        <div className="sys-label mb-2">Company Brief</div>
+        <p className="mb-3 max-w-2xl text-[14px] text-sys-muted">The situation, what may be reported next, and the evidence, for three companies. Thirty seconds to read.</p>
+        <div className="flex flex-wrap gap-2">
+          {[['NVDA', 'NVIDIA'], ['AAPL', 'Apple'], ['MBG.DE', 'Mercedes-Benz']].map(([t, n]) => (
+            <Link key={t} href={`/coverage?c=${t}`} className="rounded-md border border-sys-border px-3 py-2 text-[13px] hover:bg-sys-elevated">{n} <span className="font-mono text-[11px] text-sys-dim">{t}</span></Link>))}
+          <Link href="/news-evolution/backtest" className="rounded-md px-3 py-2 text-[13px] text-[#7db6f5] hover:underline">View backtest →</Link>
+        </div>
+      </section>
+
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
         <div>
           <Section kicker="Today's Intelligence" title="Most significant developments" right={<Link href="/intelligence" className="hover:text-sys-text">All items →</Link>}>

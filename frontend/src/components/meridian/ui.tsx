@@ -15,7 +15,7 @@ export function PageHeader({ kicker, title, intro, children }: { kicker: string;
 
 export function Section({ title, kicker, right, children, id }: { title?: string; kicker?: string; right?: ReactNode; children: ReactNode; id?: string }) {
   return (
-    <section id={id} className="mb-8 md:mb-10 scroll-mt-20">
+    <section id={id} className="mb-8 md:mb-10 scroll-mt-28">
       {(title || kicker) && (
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 mb-3 border-b border-sys-border pb-2">
           <div>

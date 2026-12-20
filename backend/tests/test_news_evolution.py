@@ -403,3 +403,53 @@ def test_published_predictions_match_ledger_chain():
     if "ledger" not in d:
         pytest.skip("older build")
     assert d["ledger"]["problems"] == []
+
+
+# ---------------------------------------------------------------- company brief (synthetic items)
+
+def _item(i, direction, novelty="new", conf="high", imp=80, rel=1.0, sent="neutral"):
+    return {"id": f"S{i}", "title": f"Synthetic {i}", "financial_direction": direction, "novelty": novelty, "classification_confidence": conf,
+            "importance": imp, "relevance": rel, "sentiment": sent}
+
+
+def test_tilt_needs_enough_stories():
+    t = NC.tilt([_item(1, "bullish"), _item(2, "bullish")])
+    assert t["label"] == "insufficient_evidence"
+
+
+def test_tilt_repeats_cannot_dominate():
+    items = [_item(1, "bearish"), _item(2, "bullish"), _item(3, "bullish")] + [_item(10 + i, "bearish", novelty="repeat") for i in range(20)]
+    t = NC.tilt(items)
+    assert t["stories_counted"] == 3 and t["weight_by_direction"]["bearish"] == pytest.approx(t["weight_by_direction"]["bullish"] / 2)
+    assert t["label"] in ("bullish", "mixed")
+
+
+def test_tilt_mixed_and_uncertain():
+    assert NC.tilt([_item(1, "bullish"), _item(2, "bearish"), _item(3, "bullish"), _item(4, "bearish")])["label"] == "mixed"
+    assert NC.tilt([_item(1, "uncertain"), _item(2, "uncertain"), _item(3, "bullish")])["label"] == "uncertain"
+    assert NC.tilt([_item(1, "bearish"), _item(2, "bearish"), _item(3, "bearish")])["label"] == "bearish"
+
+
+def test_tone_and_tilt_are_independent():
+    items = [_item(i, "bullish", sent="negative") for i in range(4)]
+    assert NC.tone(items)["label"] == "negative" and NC.tilt(items)["label"] == "bullish"
+
+
+def test_published_briefs_are_complete():
+    d = _pub("next_news.json")
+    if "briefs" not in d:
+        pytest.skip("older build")
+    assert set(d["briefs"]) == {"NVDA", "AAPL", "MBG.DE"}
+    for b in d["briefs"].values():
+        assert b["summary"] and b["why"] and len(b["top3"]) <= 3
+        assert all(r["novelty"] != "repeat" for r in b["top3"])
+        assert b["financial_tilt"]["label"] and b["tone"]["label"]
+
+
+def test_every_story_has_a_forecast_or_a_stated_reason():
+    d = _pub("stories.json")
+    for s in d["stories"]:
+        if "classification" not in s:
+            pytest.skip("older build")
+        has = any(e["status"] == "estimated" for e in s.get("next_news", [])) or any(e["status"] != "estimated" and e["reason"] for e in s.get("next_news", []))
+        assert has or s.get("next_news_skipped", {}).get("text"), s["id"]
