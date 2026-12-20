@@ -15,6 +15,35 @@ An independent research tool that links today's economic events to the mechanism
 | **Market Impact** | Two independent methods per theme: an event study of past episodes and a factor model of measured sensitivities, with an explicit agree / disagree / inconclusive cross-check. A market board of 25 series. |
 | **Probability Radar** | Forecasts with method, baseline, inputs, drivers, evidence for and against, and what would change them. Tiers: A model, B reference class, C market comparator, D qualitative (no number). |
 | **Prediction Tracker** | Append-only, hash-chained forecast registry in `forecasts/`. Brier score, log loss and calibration against baselines; a warning until 30 forecasts have resolved. |
+| **Company Brief** (`/coverage`) | For NVIDIA, Apple and Mercedes-Benz: a one-paragraph situation, news tone kept separate from expected financial direction, news flow, observed market reaction against the benchmark, and the three stories that matter (repeats removed). |
+| **News Evolution** (`/news-evolution`) | What kind of news history says tends to be *reported* next after a story, as separate probability bars with intervals and an evidence grade, plus a branching first-development scenario set. Every forecast is written to a permanent ledger, `forecasts/news_predictions.jsonl`. |
+| **Backtest** (`/news-evolution/backtest`) | Two tests kept apart: the news-sequence backtest and the stock-reaction backtest, plus the live track record. Counts rows, unique events and independent clusters separately; labelled insufficient data until enough independent evidence exists. |
+
+---
+
+## Screenshots
+
+Taken from the static build of the current data (20 Dec 2026).
+
+**Company Brief** — situation, tone vs financial direction, three things to know, and what may be reported next.
+
+![Company Brief for NVIDIA](docs/images/brief-nvda.png)
+
+**Story page** — executive brief first, then forecasts, the news, the mechanism and the stock-reaction evidence.
+
+![Story page: Lutnick grilled in US Senate over Nvidia scandal](docs/images/story-lutnick.png)
+
+**News Evolution** — current situation, open forecasts, evolution map and the prediction track record.
+
+![News Evolution](docs/images/news-evolution.png)
+
+**Backtest** — what the sequence backtest does and does not show. Its 280 rows come from only 5 independent clusters, so it is marked insufficient data, not validated.
+
+![Backtest](docs/images/backtest.png)
+
+**Home** — today's official-source intelligence, open forecasts, themes and key prices.
+
+![Home](docs/images/home.png)
 
 ---
 
@@ -102,6 +131,7 @@ No paywalled content is collected, nothing is sent to external services beyond t
 ## How it is built
 
 - `backend/meridian/`: the engine. `series.py` (data providers with polite caching), `news.py`, `research.py` (knowledge base, validation, matching), `markets.py` (board, event study, factor model), `forecasting.py` (models, resolution, scoring), `registry.py` (append-only hash chain), `publish.py` (static JSON).
+- News Evolution (`/news-evolution`): `newsseq.py`, `newsclass.py` (classification and the brief-v1 financial-tilt rules), `nextnews.py`, `ledger.py`, `outcomes.py`, `prediction_eval.py`. Forecasts are about a development being *reported*, never about price. Fewer than 5 independent triggers gives no estimate. See `docs/NEWS_EVOLUTION.md`.
 - Company coverage (NVDA, AAPL, MBG.DE, `/coverage`): `equity.py` (event studies, baselines, factor models), `events_meta.py` (event metadata, independence clusters, effective sample size), `similarity.py` (analogue scoring), `coverage.py` (relevance, importance, impact tiers), `forecast_validation.py` (walk-forward tests and promotion thresholds), `dataquality.py`, `bigcycle.py`, `sessions.py`. See `docs/NEWS_METHODOLOGY.md` and `docs/PHASE2_AUDIT.md`. No company model is validated; every number is labelled experimental or descriptive.
 - `research/`: content as code. Mechanisms, attributes, cases, themes, bibliography and source register in YAML, validated by tests.
 - `forecasts/`: the public forecast registry. Lines are only ever appended.
