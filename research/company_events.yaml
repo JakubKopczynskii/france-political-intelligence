@@ -1,0 +1,260 @@
+# Dated events that moved, or could have moved, NVDA, AAPL or MBG.DE. Every entry was checked against at least two
+# published sources on 2026-12-20. Only the event, its date and timing are recorded here; price reactions are always
+# computed from market data (backend/meridian/equity.py) and never typed in.
+#
+# timing is relative to the company's own exchange session:
+#   pre_market   news was public before the open, so the event day is that day
+#   intraday     news arrived during the session; the event day is that day
+#   after_close  news arrived after the close, so the event day is the next trading day
+# If the date is not a trading day, the next trading day is used whatever the timing.
+#
+# kind groups events for reference classes: policy | regulation | earnings | demand | geopolitical
+# direction is the sign of the news for the company as a reader would have judged it at the time.
+events:
+  - id: nvda-2022-08-31-export-licence
+    date: 2022-08-31
+    title: US requires a licence for NVIDIA A100 and H100 sales to China
+    kind: policy
+    summary: >
+      NVIDIA disclosed in an 8-K that the US government had informed it on 26 August of a new licence requirement for
+      A100, forthcoming H100 and similar products to China (including Hong Kong) and Russia, effective immediately.
+      It said about $400m of China sales in the quarter could be affected.
+    companies:
+      NVDA: {role: direct, channels: [export_controls, us_china_trade], direction: adverse, timing: after_close}
+    context: {surprise: high, anticipated: unknown, note: "Government notice was five days older than the public disclosure."}
+    confounders: ["Other market news on the day is not separated."]
+    limits: ["Single event; later rules were more detailed.", "The disclosure date, not the notice date, is when investors learned of it."]
+    sources:
+      - {title: "NVIDIA Form 8-K, 31 Aug 2022", publisher: SEC, url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000151/nvda-20220831.htm"}
+      - {title: "Nvidia stock falls after US government restricts chip sales to China", publisher: CNBC, url: "https://www.cnbc.com/2022/08/31/nvidia-stock-falls-after-us-government-restricts-chip-sales-to-china.html"}
+  - id: nvda-2023-05-24-guidance
+    date: 2023-05-24
+    title: NVIDIA guides second-quarter revenue to about $11bn on AI demand
+    kind: earnings
+    summary: >
+      First-quarter fiscal 2024 results showed Data Center revenue of $4.28bn. NVIDIA guided second-quarter revenue to
+      about $11bn, more than 50% above analyst expectations of about $7.15bn.
+    companies:
+      NVDA: {role: direct, channels: [guidance_earnings, ai_capex], direction: favourable, timing: after_close}
+    context: {surprise: high, anticipated: no, note: "Guidance was far above consensus."}
+    confounders: ["Other news in the window is not separated."]
+    limits: ["Earnings surprises of this size are rare.", "Valuation and the base of expectations were much lower than today."]
+    sources:
+      - {title: "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", publisher: NVIDIA, url: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2024"}
+      - {title: "Nvidia shares spike on huge forecast beat driven by A.I. chip demand", publisher: CNBC, url: "https://www.cnbc.com/amp/2023/05/24/nvidia-nvda-earnings-report-q1-2024.html"}
+  - id: nvda-2023-10-17-bis-rules
+    date: 2023-10-17
+    title: US tightens export rules on AI chips, covering NVIDIA's China-specific versions
+    kind: policy
+    summary: >
+      The Commerce Department's Bureau of Industry and Security updated export controls so that slower versions of
+      the A100 and H100 designed for China also need licences. NVIDIA said it complied and did not expect a meaningful
+      hit to near-term results.
+    companies:
+      NVDA: {role: direct, channels: [export_controls, us_china_trade], direction: adverse, timing: pre_market}
+    context: {surprise: medium, anticipated: unknown, note: "Whether details leaked before publication was not verified."}
+    confounders: ["Other market news on the day is not separated."]
+    limits: ["Company said the near-term effect would be small."]
+    sources:
+      - {title: "Nvidia stock falls after US announces new restrictions on AI chip exports", publisher: CNBC, url: "https://www.cnbc.com/amp/2023/10/17/nvidia-stock-falls-after-us-announces-new-chip-export-restrictions.html"}
+      - {title: "US curbs export of more AI chips, including Nvidia H800, to China", publisher: NBC News, url: "https://www.nbcnews.com/news/world/us-curbs-export-ai-chips-nvidia-h800-china-rcna120976"}
+  - id: nvda-2025-01-27-deepseek
+    date: 2025-01-27
+    title: DeepSeek's low-cost AI model prompts an AI-chip sell-off
+    kind: demand
+    summary: >
+      Reports that the Chinese start-up DeepSeek trained a competitive model with much less computing power triggered
+      a global technology sell-off on Monday 27 January; NVIDIA's market value fell by about $589bn, then a record
+      one-day loss.
+    companies:
+      NVDA: {role: direct, channels: [ai_capex], direction: adverse, timing: pre_market}
+    context: {surprise: high, anticipated: no, note: "News built up before the Monday open."}
+    confounders: ["Same-day sell-off across technology stocks."]
+    limits: ["A technology shock, not a policy decision; reversal depended on later spending announcements."]
+    sources:
+      - {title: "Nvidia's $589 Billion DeepSeek Rout Is Largest in Market History", publisher: Bloomberg, url: "https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks"}
+      - {title: "Nvidia loses $589 billion in market cap", publisher: Tom's Hardware, url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-loses-usd589-billion-in-market-cap-broad-stock-plunge-triggered-by-deepseek-ai-release"}
+  - id: nvda-2025-04-15-h20-licence
+    date: 2025-04-15
+    title: NVIDIA discloses a licence requirement for H20 sales to China and a $5.5bn charge
+    kind: policy
+    summary: >
+      NVIDIA disclosed in a filing after the close that the US government had told it on 9 April that exporting H20
+      chips to China needed a licence for the indefinite future, and that it expected about $5.5bn of charges.
+    companies:
+      NVDA: {role: direct, channels: [export_controls, us_china_trade], direction: adverse, timing: after_close}
+    context: {surprise: medium, anticipated: unknown, note: "Government notice preceded disclosure by six days."}
+    confounders: ["Tariff-driven market volatility in the same weeks (2 April 2025 and after)."]
+    limits: ["Overlaps with the April 2025 tariff period."]
+    sources:
+      - {title: "Nvidia faces $5.5 billion charge as US restricts chip sales to China", publisher: Reuters via Fidelity, url: "https://fidelity.com/news/article/technology/202504152238RTRSNEWSCOMBINED_L4N3QT1OA_1"}
+      - {title: "Nvidia says it will record $5.5 billion quarterly charge tied to H20 processors", publisher: CNBC via NBC Connecticut, url: "https://www.nbcconnecticut.com/news/business/money-report/nvidia-says-it-will-record-5-5-billion-quarterly-charge-tied-to-h20-processors-exported-to-china/3544633/"}
+  - id: aapl-2019-01-02-guidance-cut
+    date: 2019-01-02
+    title: Apple cuts quarterly revenue guidance, citing weakness in Greater China
+    kind: earnings
+    summary: >
+      In a letter to investors Apple revised first-quarter revenue guidance to about $84bn, saying the shortfall was
+      mainly lower iPhone revenue in Greater China, as well as weaker demand for other products there.
+    companies:
+      AAPL: {role: direct, channels: [guidance_earnings, china_demand], direction: adverse, timing: after_close}
+    context: {surprise: high, anticipated: no, note: "A rare mid-quarter revision."}
+    confounders: ["The broad market had fallen sharply in late 2018 (not quantified here)."]
+    limits: ["Single event; the market was already fragile after the late-2018 fall."]
+    sources:
+      - {title: "Letter from Tim Cook to Apple investors", publisher: Apple, url: "https://www.apple.com/newsroom/2019/01/letter-from-tim-cook-to-apple-investors/"}
+  - id: aapl-2019-05-05-china-tariffs
+    date: 2019-05-05
+    title: US announces higher tariffs on Chinese goods after trade talks stall
+    kind: policy
+    summary: >
+      On Sunday 5 May 2019 the US president announced he would raise tariffs on $200bn of Chinese goods from 10% to
+      25% and extend 25% duties to the remaining imports. Stocks fell on Monday 6 May; companies with large China
+      revenue fell further over the following week.
+    companies:
+      AAPL: {role: direct, channels: [us_china_trade, tariffs], direction: adverse, timing: pre_market}
+    context: {surprise: high, anticipated: no, note: "Markets had been calm; the announcement came by social media on a weekend."}
+    confounders: ["Further trade news in the following days (the AP described a five-day slide)."]
+    limits: ["The tariffs were announced and then changed repeatedly."]
+    sources:
+      - {title: "Stocks plummet on fears of U.S.-China trade war", publisher: PBS NewsHour / AP, url: "https://www.pbs.org/newshour/economy/stocks-plummet-on-fears-of-u-s-china-trade-war"}
+      - {title: "With Two Tweets, Trump Shatters Historic Calm in Global Markets", publisher: Bloomberg, url: "https://www.bloomberg.com/news/articles/2019-05-06/with-two-tweets-trump-shatters-historic-calm-in-global-markets"}
+  - id: aapl-2020-02-17-covid-guidance
+    date: 2020-02-17
+    title: Apple warns it will miss March-quarter guidance because of coronavirus
+    kind: earnings
+    summary: >
+      Apple said it would not meet its March-quarter revenue guidance because iPhone supply was temporarily limited
+      and demand in China weakened while its stores there were closed. It said demand outside China was in line.
+    companies:
+      AAPL: {role: direct, channels: [guidance_earnings, china_demand, taiwan_supply], direction: adverse, timing: after_close}
+    context: {surprise: medium, anticipated: unknown, note: "The US market was closed on 17 February (Presidents' Day)."}
+    confounders: ["The pandemic sell-off of late February and March 2020 falls inside the longer windows."]
+    limits: ["The longer windows are dominated by the March 2020 pandemic crash."]
+    sources:
+      - {title: "Investor update on quarterly guidance", publisher: Apple, url: "https://www.apple.com/newsroom/2020/02/investor-update-on-quarterly-guidance/"}
+  - id: aapl-2024-03-21-doj-suit
+    date: 2024-03-21
+    title: US Justice Department sues Apple over alleged smartphone monopoly
+    kind: regulation
+    summary: >
+      The Justice Department and 16 state attorneys general filed an antitrust suit in New Jersey accusing Apple of
+      illegally maintaining a smartphone monopoly. Apple said it would vigorously defend itself.
+    companies:
+      AAPL: {role: direct, channels: [antitrust_regulation], direction: adverse, timing: intraday}
+    context: {surprise: low, anticipated: yes, note: "Media had reported the planned suit shortly before the filing."}
+    confounders: ["Part of the move may reflect the earlier reports."]
+    limits: ["A suit is a long process; the effect on revenue is uncertain."]
+    sources:
+      - {title: "DOJ sues Apple over iPhone monopoly", publisher: CNBC via NBC New York, url: "https://www.nbcnewyork.com/news/business/money-report/doj-sues-apple-over-iphone-monopoly/"}
+      - {title: "Apple antitrust lawsuit: smartphones, Department of Justice, iPhone", publisher: Fortune, url: "https://www.fortune.com/2024/03/21/apple-antitrust-lawsuit-smartphones-department-of-justice-iphone"}
+  - id: all-2025-04-02-reciprocal-tariffs
+    date: 2025-04-02
+    title: US announces sweeping reciprocal tariffs
+    kind: policy
+    summary: >
+      On 2 April 2025 the US announced a 10% baseline tariff and higher country rates, including 34% for China (on
+      top of an existing 20%), 46% for Vietnam, 26% for India and 20% for the EU. China answered with matching
+      tariffs, which took effect on 10 April.
+    companies:
+      NVDA: {role: indirect, channels: [tariffs, us_china_trade], direction: adverse, timing: after_close}
+      AAPL: {role: direct, channels: [tariffs, us_china_trade], direction: adverse, timing: after_close}
+      MBG.DE: {role: indirect, channels: [tariffs], direction: adverse, timing: after_close}
+    context: {surprise: high, anticipated: unknown, note: "The headline rates were higher than many had expected."}
+    confounders: ["Later changes to the tariffs, such as the pause announced on 9 April, reversed part of the move."]
+    limits: ["One shared event: the three company observations are not independent."]
+    sources:
+      - {title: "Apple Stock Falls as Trump Tariffs Target Supply Chain", publisher: MacRumors, url: "https://www.macrumors.com/2025/04/02/apple-stock-trump-tariffs/"}
+      - {title: "Apple leads decline in tech stocks after Trump's sweeping new tariffs", publisher: Fortune, url: "https://fortune.com/2025/04/03/apple-leads-decline-tech-stocks-trump-sweeping-new-tariffs/"}
+  - id: mbg-2018-06-20-profit-warning
+    date: 2018-06-20
+    title: Daimler cuts 2018 profit forecast on US-China tariffs
+    kind: earnings
+    summary: >
+      Daimler said Mercedes-Benz Cars EBIT would be slightly lower than in 2017 instead of slightly higher, because
+      Chinese tariffs on US-built vehicles would hurt sales of Mercedes SUVs made in Alabama.
+    companies:
+      MBG.DE: {role: direct, channels: [guidance_earnings, tariffs, us_china_trade, china_demand], direction: adverse, timing: after_close}
+    context: {surprise: high, anticipated: no, note: "BMW and Volkswagen left their outlooks unchanged."}
+    confounders: ["Other trade news in June 2018 is not separated."]
+    limits: ["The company was then called Daimler AG; the series is continuous under today's ticker."]
+    sources:
+      - {title: "Daimler predicts lower 2018 profits, blames trade war and emissions clampdown", publisher: CNBC, url: "https://www.cnbc.com/2018/06/20/daimler-predicts-lower-2018-profits-blames-trade-war-and-emissions-clampdown.html"}
+      - {title: "Daimler warns US-China trade war will hit its profits", publisher: CNN Business, url: "https://money.cnn.com/2018/06/20/investing/daimler-profit-us-china-trade/index.html"}
+  - id: mbg-2018-10-19-profit-warning
+    date: 2018-10-19
+    title: Daimler issues a second 2018 profit warning on diesel costs
+    kind: earnings
+    summary: >
+      Daimler said 2018 group EBIT would be significantly below the prior year, citing government proceedings and
+      measures on diesel and a weaker third quarter; analysts noted China growth was also slowing.
+    companies:
+      MBG.DE: {role: direct, channels: [guidance_earnings], direction: adverse, timing: pre_market}
+    context: {surprise: high, anticipated: no, note: "Second warning of the year."}
+    confounders: ["Cause was largely company-specific (diesel), not trade policy."]
+    limits: ["Included as an earnings-warning comparator; the cause differs from the other events."]
+    sources:
+      - {title: "Daimler's diesel troubles trigger new profit warning", publisher: Reuters via Business Standard, url: "https://www.business-standard.com/amp/article/reuters/daimler-s-diesel-troubles-trigger-new-profit-warning-118101901081_1.html"}
+      - {title: "Daimler adjusts its earnings guidance - preliminary Q3 2018", publisher: Daimler ad hoc release, url: "https://group.mercedes-benz.com/investors/reports-news/ad-hoc/adhoc-release-341132.html"}
+  - id: mbg-2023-09-13-eu-ev-probe
+    date: 2023-09-13
+    title: EU announces an anti-subsidy investigation into Chinese electric vehicles
+    kind: policy
+    summary: >
+      In her State of the Union speech the European Commission president announced an investigation into subsidies
+      for Chinese-made electric vehicles. Opening the probe did not commit the Commission to duties.
+    companies:
+      MBG.DE: {role: indirect, channels: [ev_policy, china_demand, us_china_trade], direction: mixed, timing: intraday}
+    context: {surprise: low, anticipated: unknown, note: "France had been pushing for an investigation beforehand."}
+    confounders: ["Broad European market moves that day."]
+    limits: ["Direction is ambiguous for Mercedes: protection from rivals versus retaliation risk in China."]
+    sources:
+      - {title: "EU launches anti-subsidy probe in Chinese EVs", publisher: CNBC, url: "https://www.cnbc.com/2023/09/13/eu-launches-anti-subsidy-probe-in-chinese-evs.html"}
+      - {title: "Making the most of Europe's anti-subsidy probe into Chinese electric vehicles", publisher: Bruegel, url: "https://bruegel.org/first-glance/making-most-europes-anti-subsidy-probe-chinese-electric-vehicles"}
+  - id: mbg-2024-09-19-guidance-cut
+    date: 2024-09-19
+    title: Mercedes-Benz cuts its 2024 margin outlook on weak China demand
+    kind: earnings
+    summary: >
+      Mercedes-Benz Cars lowered its 2024 adjusted return-on-sales forecast to 7.5-8.5% from 10-11%, citing weaker
+      Chinese consumption and the property downturn. It was the second cut in under two months.
+    companies:
+      MBG.DE: {role: direct, channels: [guidance_earnings, china_demand], direction: adverse, timing: after_close}
+    context: {surprise: medium, anticipated: unknown, note: "Following a smaller cut in July."}
+    confounders: ["Fed rate-cut day (18 September 2024) and sector-wide weakness."]
+    limits: ["Part of the move was shared by other European carmakers."]
+    sources:
+      - {title: "Mercedes-Benz shares fall as German carmaker lowers full-year outlook", publisher: Euronews, url: "https://www.euronews.com/business/2024/09/20/mercedes-benz-shares-fall-as-german-carmaker-lowers-full-year-outlook"}
+      - {title: "Mercedes cuts earnings outlook as auto sales in China falter", publisher: Bloomberg via BNN, url: "https://www.bnnbloomberg.ca/business/international/2024/09/19/mercedes-cuts-earnings-outlook-as-auto-sales-in-china-falter/"}
+  - id: mbg-2025-03-26-us-auto-tariffs
+    date: 2025-03-26
+    title: US announces a 25% tariff on imported cars
+    kind: policy
+    summary: >
+      The US president said late on Wednesday 26 March 2025 that the US would charge a 25% tariff on cars not made in
+      the US, to be collected from 3 April. European carmakers fell on 27 March.
+    companies:
+      MBG.DE: {role: direct, channels: [tariffs], direction: adverse, timing: after_close}
+      AAPL: {role: indirect, channels: [tariffs], direction: adverse, timing: after_close}
+    context: {surprise: medium, anticipated: yes, note: "Auto tariffs had been threatened before."}
+    confounders: ["Analyst estimates of the cost for carmakers appeared the same day."]
+    limits: ["Later negotiations cut the rate for EU cars to 15%, then raised it again in 2026."]
+    sources:
+      - {title: "Trump's 25% car tariff rattles markets", publisher: Euronews, url: "https://www.euronews.com/2025/03/27/trumps-25-car-tariff-rattles-markets-eu-industry-leaders-analysts-react"}
+      - {title: "US auto tariffs shake global industry as higher prices, job losses loom", publisher: Reuters via Fidelity, url: "https://fidelity.com/news/article/default/202503262055RTRSNEWSCOMBINED_KCN3G401Z-OUSBS_1"}
+  - id: nvda-2026-11-23-ceo-reinstated
+    date: 2026-11-23
+    title: NVIDIA's board reinstates Jensen Huang as chief executive
+    kind: corporate
+    summary: >
+      NVIDIA's board unanimously reinstated its co-founder as chief executive, president and director about eleven
+      days after he had been removed. The shares closed up about 31% at $165.05 on Monday 23 November 2026 and the
+      S&P 500 and Nasdaq also had their best day since April 2025.
+    companies:
+      NVDA: {role: direct, channels: [corporate_governance], direction: favourable, timing: pre_market}
+    context: {surprise: high, anticipated: no, note: "The exact time of the announcement was not verified; the move happened during the Monday session."}
+    confounders: ["NVIDIA is a large part of the S&P 500, which also rose about 4.6% that day, so the market benchmark partly reflects the same news.", "The removal and reinstatement are one episode; only the reinstatement is measured here."]
+    limits: ["A leadership shock is not a policy or demand shock; it is unlikely to repeat in this form.", "The first removal date was not verified."]
+    sources:
+      - {title: "Stock market today: Dow, S&P 500, Nasdaq post best day since April 2025 as Nvidia stock soars 31%", publisher: Yahoo Finance, url: "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-surge-after-nvidia-reinstates-jensen-huang-182039397.html"}
+      - {title: "Nvidia's 31% Surge Exposes Wall Street's Growing Stock Trap", publisher: Bloomberg, url: "https://www.bloomberg.com/news/articles/2026-11-23/nvidia-s-comeback-exposes-the-trap-gripping-stock-investors"}

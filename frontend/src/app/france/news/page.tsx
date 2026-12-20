@@ -1,12 +1,14 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState, useCallback } from 'react'
-import { RefreshCw, ExternalLink, X } from 'lucide-react'
+import { RefreshCw, ExternalLink } from 'lucide-react'
 import { api } from '@/lib/api'
 import type { Article } from '@/lib/types'
 import { Header } from '@/components/layout/Header'
 import { InfoTypeLabel } from '@/components/ui/InfoTypeLabel'
 
+const PAGE = 25
 const TOPICS = ['All', 'politics', 'fiscal', 'ecb', 'energy', 'defence', 'trade', 'macro', 'companies']
 
 function Spinner() {
@@ -32,14 +34,14 @@ export default function NewsPage() {
   const [error, setError] = useState<string | null>(null)
   const [topic, setTopic] = useState('All')
   const [search, setSearch] = useState('')
-  const [selected, setSelected] = useState<Article | null>(null)
+  const [shown, setShown] = useState(PAGE)
   const [connected, setConnected] = useState(true)
 
   const load = useCallback((topicFilter: string) => {
     setLoading(true)
     const t = topicFilter !== 'All' ? topicFilter : undefined
     api
-      .getNews({ topic: t, limit: 100 })
+      .getNews({ topic: t, limit: 200 })
       .then((data) => {
         setArticles(data)
         setConnected(true)
@@ -56,6 +58,7 @@ export default function NewsPage() {
 
   const handleTopic = (t: string) => {
     setTopic(t)
+    setShown(PAGE)
     load(t)
   }
 
@@ -71,9 +74,10 @@ export default function NewsPage() {
     }
   }
 
+  // Synthetic demo items are test data, not news.
   const filtered = articles.filter((a) =>
-    search ? a.title.toLowerCase().includes(search.toLowerCase()) : true
-  )
+    !a.is_synthetic && (search ? a.title.toLowerCase().includes(search.toLowerCase()) : true)
+  ).sort((x, y) => (y.published_at ?? '').localeCompare(x.published_at ?? ''))
 
   return (
     <div className="flex flex-col h-full">
@@ -93,10 +97,10 @@ export default function NewsPage() {
               <button
                 key={t}
                 onClick={() => handleTopic(t)}
-                className="font-mono text-[10px] tracking-wide uppercase px-2 py-1 transition-colors"
+                className="font-mono text-[11px] tracking-wide uppercase px-2 py-1 transition-colors"
                 style={{
-                  color: topic === t ? '#F5F5F5' : '#606060',
-                  border: `1px solid ${topic === t ? '#606060' : '#262626'}`,
+                  color: topic === t ? '#F5F5F5' : '#8c8c8c',
+                  border: `1px solid ${topic === t ? '#8c8c8c' : '#262626'}`,
                   borderRadius: '2px',
                   background: 'transparent',
                 }}
@@ -108,8 +112,9 @@ export default function NewsPage() {
           <input
             type="text"
             placeholder="SEARCH HEADLINES"
+            aria-label="Search headlines"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setShown(PAGE) }}
             className="flex-1 min-w-48 font-mono text-[11px] px-3 py-1.5 outline-none"
             style={{
               background: '#101010',
@@ -121,7 +126,7 @@ export default function NewsPage() {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="flex items-center gap-1.5 font-mono text-[10px] tracking-wide uppercase px-3 py-1.5 transition-opacity disabled:opacity-40"
+            className="flex items-center gap-1.5 font-mono text-[11px] tracking-wide uppercase px-3 py-1.5 transition-opacity disabled:opacity-40"
             style={{
               color: '#F5F5F5',
               border: '1px solid #262626',
@@ -135,24 +140,23 @@ export default function NewsPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+          <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
             <Spinner />
             <span className="font-mono text-[11px] tracking-widest uppercase">SCANNING</span>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="font-mono text-[11px] py-8" style={{ color: '#3a3a3a' }}>
-            NO ARTICLES — SCAN FEEDS TO INGEST
+          <div className="font-mono text-[11px] py-8" style={{ color: '#808080' }}>
+            {articles.length ? `No headlines match “${search}”` : 'No articles yet — scan feeds to load them'}
           </div>
         ) : (
           <div className="space-y-0">
-            {filtered.map((a) => {
+            {filtered.slice(0, shown).map((a) => {
               const impLabel = a.importance_label ?? 'LOW'
-              const impColor = impLabel === 'HIGH' ? '#FF9500' : impLabel === 'MEDIUM' ? '#929292' : '#3a3a3a'
+              const impColor = impLabel === 'HIGH' ? '#FF9500' : impLabel === 'MEDIUM' ? '#929292' : '#808080'
               return (
                 <div
                   key={a.id}
-                  className="flex gap-3 cursor-pointer"
-                  onClick={() => setSelected(a)}
+                  className="relative flex gap-3"
                   style={{ borderBottom: '1px solid #1a1a1a', paddingTop: 12, paddingBottom: 12 }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = '#101010')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
@@ -179,7 +183,7 @@ export default function NewsPage() {
                       />
                     ) : (
                       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <span style={{ fontFamily: 'monospace', fontSize: 8, color: '#262626' }}>NO IMG</span>
+                        <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#808080' }}>NO IMG</span>
                       </div>
                     )}
                   </div>
@@ -188,29 +192,30 @@ export default function NewsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <span
-                        className="font-mono text-[9px] tracking-widest uppercase px-1.5 py-0.5"
+                        className="font-mono text-[11px] tracking-widest uppercase px-1.5 py-0.5"
                         style={{ color: impColor, border: `1px solid ${impColor}22` }}
                       >
                         {impLabel}
                       </span>
-                      <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
+                      <span className="font-mono text-[11px]" style={{ color: '#808080' }}>
                         {a.published_at ? new Date(a.published_at).toLocaleDateString('fr-FR') : '—'}
                       </span>
-                      <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>·</span>
-                      <span className="font-mono text-[10px]" style={{ color: '#606060' }}>{a.source_name}</span>
+                      <span className="font-mono text-[11px]" style={{ color: '#808080' }}>·</span>
+                      <span className="font-mono text-[11px]" style={{ color: '#8c8c8c' }}>{a.source_name}</span>
                     </div>
                     <div className="text-[13px] line-clamp-2 mb-1.5" style={{ color: '#F5F5F5', lineHeight: 1.4 }}>
-                      {a.title}
+                      {/* The ::after stretches this link over the whole row. */}
+                      <Link href={`/france/news/story?id=${a.id}`} className="after:absolute after:inset-0">{a.title}</Link>
                     </div>
                     {a.ai?.summary && (
                       <div className="text-[11px] mb-1.5 line-clamp-1" style={{ color: '#929292' }}>
-                        <span className="font-mono text-[9px] mr-1.5" style={{ color: '#606060' }}>AI</span>
+                        <span className="font-mono text-[11px] mr-1.5" style={{ color: '#8c8c8c' }}>AI</span>
                         {a.ai.summary}
                       </div>
                     )}
                     <div className="flex gap-1 flex-wrap items-center">
                       {a.topic_tags?.slice(0, 3).map((tag) => (
-                        <span key={tag} className="font-mono text-[9px] tracking-wide uppercase px-1 py-0.5" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+                        <span key={tag} className="font-mono text-[11px] tracking-wide uppercase px-1 py-0.5" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
                           {tag}
                         </span>
                       ))}
@@ -222,8 +227,8 @@ export default function NewsPage() {
                     href={a.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    style={{ color: '#3a3a3a', flexShrink: 0, alignSelf: 'center' }}
+                    aria-label={`Open original article: ${a.title}`}
+                    style={{ color: '#808080', flexShrink: 0, alignSelf: 'center', position: 'relative', zIndex: 1, padding: 8 }}
                   >
                     <ExternalLink size={12} />
                   </a>
@@ -232,103 +237,14 @@ export default function NewsPage() {
             })}
           </div>
         )}
+        {!loading && filtered.length > shown && (
+          <button onClick={() => setShown(shown + PAGE)} className="mt-4 w-full rounded border border-sys-border py-2 text-[13px] text-sys-muted hover:text-sys-text">
+            Show more ({filtered.length - shown} left)
+          </button>
+        )}
+        <p className="mt-4 text-[12px] text-sys-muted">International coverage and official releases are on <Link href="/intelligence" className="text-[#7db6f5] hover:underline">Today&apos;s Intelligence</Link>.</p>
       </div>
 
-      {/* Detail modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 flex items-center justify-center z-50 p-4"
-          style={{ background: 'rgba(0,0,0,0.8)' }}
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="w-full max-w-2xl max-h-[80vh] overflow-auto p-6"
-            style={{ background: '#101010', border: '1px solid #262626' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal image */}
-            {selected.image_url && (
-              <div style={{ margin: '-24px -24px 20px', height: 180, overflow: 'hidden', position: 'relative' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={selected.image_url}
-                  alt={selected.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.6)' }}
-                  onError={(e) => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }}
-                />
-              </div>
-            )}
-            <div className="flex items-start justify-between gap-3 mb-4">
-              <h2 className="text-[15px] font-medium leading-snug" style={{ color: '#F5F5F5' }}>
-                {selected.title}
-              </h2>
-              <button onClick={() => setSelected(null)} style={{ color: '#606060' }}>
-                <X size={16} />
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2 mb-4">
-              <InfoTypeLabel type={selected.information_type} />
-              {selected.is_synthetic && (
-                <span className="font-mono text-[10px] tracking-widest uppercase px-1.5 py-0.5" style={{ color: '#606060', border: '1px solid #262626' }}>
-                  SYNTHETIC
-                </span>
-              )}
-            </div>
-            <p className="text-[13px] mb-5" style={{ color: '#929292', lineHeight: '1.6' }}>
-              {selected.content_snippet}
-            </p>
-            {selected.ai && (
-              <div className="mb-5 p-3" style={{ border: '1px solid #1a1a1a' }}>
-                <div className="font-mono text-[9px] tracking-widest mb-2" style={{ color: '#606060' }}>
-                  AI EXTRACTION · MARKET RELEVANCE {(selected.ai.market_relevance ?? '—').toUpperCase()} · VERIFY AGAINST SOURCE
-                </div>
-                {selected.ai.summary && <div className="text-[12px] mb-2" style={{ color: '#F5F5F5' }}>{selected.ai.summary}</div>}
-                {selected.ai.scenario_signals && (
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                    {Object.entries(selected.ai.scenario_signals).map(([k, v]) => (
-                      <div key={k} className="flex items-center gap-2 font-mono text-[9px]">
-                        <span className="w-28" style={{ color: '#606060' }}>{k.replace('_', ' ').toUpperCase()}</span>
-                        <div style={{ flex: 1, height: 2, background: '#1a1a1a' }}>
-                          <div style={{ width: `${Math.min(Number(v) || 0, 1) * 100}%`, height: '100%', background: '#929292' }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-            <div className="grid grid-cols-2 gap-4 font-mono text-[11px]">
-              <div>
-                <div className="mb-1" style={{ color: '#606060' }}>SOURCE</div>
-                <div style={{ color: '#F5F5F5' }}>{selected.source_name}</div>
-              </div>
-              <div>
-                <div className="mb-1" style={{ color: '#606060' }}>PUBLISHED</div>
-                <div style={{ color: '#F5F5F5' }}>
-                  {selected.published_at ? new Date(selected.published_at).toLocaleString() : '—'}
-                </div>
-              </div>
-              <div>
-                <div className="mb-1" style={{ color: '#606060' }}>ENTITIES</div>
-                <div style={{ color: '#F5F5F5' }}>{selected.entities?.join(', ') || '—'}</div>
-              </div>
-              <div>
-                <div className="mb-1" style={{ color: '#606060' }}>SECTORS</div>
-                <div style={{ color: '#F5F5F5' }}>{selected.affected_sectors?.join(', ') || '—'}</div>
-              </div>
-            </div>
-            <a
-              href={selected.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] tracking-wide"
-              style={{ color: '#929292' }}
-            >
-              <ExternalLink size={10} /> VIEW SOURCE
-            </a>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

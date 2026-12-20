@@ -52,7 +52,7 @@ function signed(v: number | null | undefined, digits = 1): string {
 // --- Colour helpers ---
 function impactColor(v: number): string {
   if (v >= 2) return '#34C759'
-  if (v >= 0) return '#606060'
+  if (v >= 0) return '#8c8c8c'
   if (v >= -5) return '#929292'
   if (v >= -10) return '#FF9500'
   return '#FF3B30'
@@ -82,12 +82,12 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
         style={{ paddingRight: 8 }}
       >
-        <div className="font-mono text-[10px] w-6 text-right flex-shrink-0" style={{ color: '#3a3a3a' }}>
+        <div className="font-mono text-[11px] w-6 text-right flex-shrink-0" style={{ color: '#808080' }}>
           {String(index + 1).padStart(2, '0')}
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-[13px] font-medium" style={{ color: '#F5F5F5' }}>{s.display_name}</div>
-          <div className="text-[11px] mt-0.5 line-clamp-1" style={{ color: '#606060' }}>{s.description}</div>
+          <div className="text-[11px] mt-0.5 line-clamp-1" style={{ color: '#8c8c8c' }}>{s.description}</div>
         </div>
         <div className="flex items-center gap-4 flex-shrink-0">
           <div className="flex items-center gap-2">
@@ -99,12 +99,12 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
             </span>
           </div>
           <div
-            className="font-mono text-[10px] tracking-wide uppercase px-1.5 py-0.5 w-20 text-center"
-            style={{ color: '#606060', border: '1px solid #262626', borderRadius: 2 }}
+            className="font-mono text-[11px] tracking-wide uppercase px-1.5 py-0.5 w-20 text-center"
+            style={{ color: '#8c8c8c', border: '1px solid #262626', borderRadius: 2 }}
           >
             {s.implementation_feasibility?.toUpperCase() ?? 'UNKNOWN'}
           </div>
-          <div style={{ color: '#606060' }}>
+          <div style={{ color: '#8c8c8c' }}>
             {open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
           </div>
         </div>
@@ -143,7 +143,7 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
                     padding: '6px 10px',
                     background: 'linear-gradient(transparent, rgba(0,0,0,0.8))',
                     fontFamily: 'monospace',
-                    fontSize: 10,
+                    fontSize: 11,
                     color: '#929292',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -151,7 +151,7 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
                   }}
                 >
                   <span>{img.caption}</span>
-                  <a href={img.source} target="_blank" rel="noopener noreferrer" style={{ color: '#606060' }}>
+                  <a href={img.source} target="_blank" rel="noopener noreferrer" style={{ color: '#8c8c8c' }}>
                     {img.credit}
                   </a>
                 </div>
@@ -162,10 +162,10 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             {Object.keys(s.policy_assumptions ?? {}).length > 0 && (
               <div>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>POLICY</div>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>POLICY</div>
                 {Object.entries(s.policy_assumptions ?? {}).map(([k, v]) => (
                   <div key={k} className="py-1.5 flex gap-3" style={{ borderBottom: '1px solid #1a1a1a' }}>
-                    <span className="font-mono text-[10px] uppercase w-28 flex-shrink-0" style={{ color: '#606060' }}>{k}</span>
+                    <span className="font-mono text-[11px] uppercase w-28 flex-shrink-0" style={{ color: '#8c8c8c' }}>{k}</span>
                     <span className="text-[12px]" style={{ color: '#929292' }}>{v}</span>
                   </div>
                 ))}
@@ -173,10 +173,10 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
             )}
             {Object.keys(s.political_assumptions ?? {}).length > 0 && (
               <div>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>POLITICAL</div>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>POLITICAL</div>
                 {Object.entries(s.political_assumptions ?? {}).map(([k, v]) => (
                   <div key={k} className="py-1.5 flex gap-3" style={{ borderBottom: '1px solid #1a1a1a' }}>
-                    <span className="font-mono text-[10px] uppercase w-28 flex-shrink-0" style={{ color: '#606060' }}>{k}</span>
+                    <span className="font-mono text-[11px] uppercase w-28 flex-shrink-0" style={{ color: '#8c8c8c' }}>{k}</span>
                     <span className="text-[12px]" style={{ color: '#929292' }}>{v}</span>
                   </div>
                 ))}
@@ -184,10 +184,10 @@ function ScenarioRow({ s, index }: { s: Scenario; index: number }) {
             )}
             {(s.invalidating_assumptions?.length ?? 0) > 0 && (
               <div className="md:col-span-2">
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>INVALIDATING CONDITIONS</div>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>INVALIDATING CONDITIONS</div>
                 {s.invalidating_assumptions.map((a, j) => (
                   <div key={j} className="py-1.5 flex gap-2" style={{ borderBottom: '1px solid #1a1a1a' }}>
-                    <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>—</span>
+                    <span className="font-mono text-[11px]" style={{ color: '#808080' }}>—</span>
                     <span className="text-[12px]" style={{ color: '#929292' }}>{a}</span>
                   </div>
                 ))}
@@ -226,11 +226,11 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
             {company.ticker.replace(/\.(PA|MI|AS)$/, '')}
           </div>
           <div className="text-[12px] mt-0.5" style={{ color: '#929292' }}>{company.name}</div>
-          <div className="font-mono text-[10px] mt-1" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] mt-1" style={{ color: '#8c8c8c' }}>
             {company.sector}{company.subsector ? ` · ${company.subsector}` : ''}
           </div>
         </div>
-        <button onClick={onClose} style={{ color: '#606060', background: 'none', border: 'none', cursor: 'pointer', padding: 4 }}>
+        <button onClick={onClose} style={{ color: '#8c8c8c', background: 'none', border: 'none', cursor: 'pointer', padding: 4 }}>
           <X size={14} />
         </button>
       </div>
@@ -238,7 +238,7 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
       {/* Live price + CAC40 weight */}
       <div className="mb-4 grid grid-cols-2 gap-2">
         <div className="p-3" style={{ background: '#101010', border: '1px solid #1a1a1a' }}>
-          <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3a' }}>LIVE PRICE</div>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-1" style={{ color: '#808080' }}>LIVE PRICE</div>
           {company.live_price != null ? (
             <>
               <div className="font-mono text-[16px]" style={{ color: '#F5F5F5' }}>
@@ -247,11 +247,11 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
               <div className="font-mono text-[8px] mt-0.5" style={{ color: '#34C759' }}>LIVE · Yahoo Finance</div>
             </>
           ) : (
-            <div className="font-mono text-[12px]" style={{ color: '#3a3a3a' }}>—</div>
+            <div className="font-mono text-[12px]" style={{ color: '#808080' }}>—</div>
           )}
         </div>
         <div className="p-3" style={{ background: '#101010', border: '1px solid #1a1a1a' }}>
-          <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3a' }}>CAC40 WEIGHT</div>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-1" style={{ color: '#808080' }}>CAC40 WEIGHT</div>
           <div className="font-mono text-[16px]" style={{ color: '#F5F5F5' }}>
             {company.cac_weight?.toFixed(1) ?? '—'}%
           </div>
@@ -260,25 +260,25 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
 
       {/* Revenue geography */}
       <div className="mb-4">
-        <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: '#3a3a3a' }}>REVENUE GEOGRAPHY (2023)</div>
+        <div className="font-mono text-[11px] tracking-widest uppercase mb-2" style={{ color: '#808080' }}>REVENUE GEOGRAPHY (2023)</div>
         {[
           { label: 'France', pct: company.french_revenue_pct, color: '#4a90d9' },
           { label: 'Europe (ex-FR)', pct: 100 - (company.french_revenue_pct ?? 0) - (company.global_revenue_pct ?? 0), color: '#8b6dd9' },
           { label: 'Global', pct: company.global_revenue_pct, color: '#929292' },
         ].map(({ label, pct, color }) => (
           <div key={label} className="flex items-center gap-2 mb-1.5">
-            <div className="font-mono text-[10px] w-24 flex-shrink-0" style={{ color: '#606060' }}>{label}</div>
+            <div className="font-mono text-[11px] w-24 flex-shrink-0" style={{ color: '#8c8c8c' }}>{label}</div>
             <div style={{ flex: 1, height: 4, background: '#1a1a1a' }}>
               <div style={{ width: `${pct ?? 0}%`, height: '100%', background: color }} />
             </div>
-            <div className="font-mono text-[10px] w-8 text-right" style={{ color: '#929292' }}>{(pct ?? 0).toFixed(0)}%</div>
+            <div className="font-mono text-[11px] w-8 text-right" style={{ color: '#929292' }}>{(pct ?? 0).toFixed(0)}%</div>
           </div>
         ))}
       </div>
 
       {/* Scenario impact breakdown */}
       <div className="mb-4">
-        <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: '#3a3a3a' }}>
+        <div className="font-mono text-[11px] tracking-widest uppercase mb-2" style={{ color: '#808080' }}>
           SCENARIO IMPACTS · {method === 'historical' ? 'HISTORICAL ANALOG' : 'FACTOR MODEL'}
         </div>
         {sortedScenarios.map((sc) => {
@@ -295,9 +295,9 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
               <div style={{ position: 'relative', height: 4, background: '#1a1a1a' }}>
                 <div style={{ width: `${barW}%`, height: '100%', background: v >= 0 ? '#34C759' : '#FF3B30', opacity: 0.8 }} />
               </div>
-              <div className="font-mono text-[9px] mt-0.5" style={{ color: '#3a3a3a' }}>
-                FACTOR <span style={{ color: method === 'factor' ? '#929292' : '#3a3a3a' }}>{signed(company.impacts_factor?.[sc.slug])}</span>
-                {' · '}HISTORICAL <span style={{ color: method === 'historical' ? '#929292' : '#3a3a3a' }}>{signed(company.impacts_historical?.[sc.slug])}</span>
+              <div className="font-mono text-[11px] mt-0.5" style={{ color: '#808080' }}>
+                FACTOR <span style={{ color: method === 'factor' ? '#929292' : '#808080' }}>{signed(company.impacts_factor?.[sc.slug])}</span>
+                {' · '}HISTORICAL <span style={{ color: method === 'historical' ? '#929292' : '#808080' }}>{signed(company.impacts_historical?.[sc.slug])}</span>
               </div>
             </div>
           )
@@ -306,18 +306,18 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
 
       {/* Expected impact */}
       <div className="p-3" style={{ background: '#101010', border: '1px solid #1a1a1a' }}>
-        <div className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3a' }}>PROBABILITY-WEIGHTED EXPECTED</div>
+        <div className="font-mono text-[11px] tracking-widest uppercase mb-1" style={{ color: '#808080' }}>PROBABILITY-WEIGHTED EXPECTED</div>
         <div className="font-mono text-[18px]" style={{ color: impactColor(company.expected_impact_pct) }}>
           {company.expected_impact_pct >= 0 ? '+' : ''}{company.expected_impact_pct.toFixed(2)}%
         </div>
-        <div className="font-mono text-[9px] mt-1" style={{ color: '#3a3a3a' }}>
+        <div className="font-mono text-[11px] mt-1" style={{ color: '#808080' }}>
           Weighted by current scenario probabilities. Not a forecast.
         </div>
       </div>
 
       {episodes.length > 0 && (
         <div className="mt-4">
-          <div className="font-mono text-[9px] tracking-widest uppercase mb-2" style={{ color: '#3a3a3a' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-2" style={{ color: '#808080' }}>
             REAL EPISODES — ACTUAL MOVE (DAX-ADJUSTED)
           </div>
           {episodes.map((e) => {
@@ -326,11 +326,11 @@ function CompanyDetail({ company, scenarios, episodes, method, onClose }: {
               <div key={e.id} className="flex justify-between gap-3 py-1.5" style={{ borderBottom: '1px solid #1a1a1a' }}>
                 <div className="min-w-0">
                   <div className="text-[11px]" style={{ color: '#929292' }}>{e.label}</div>
-                  <div className="font-mono text-[9px]" style={{ color: '#3a3a3a' }}>{e.trading_start} → {e.trading_end}</div>
+                  <div className="font-mono text-[11px]" style={{ color: '#808080' }}>{e.trading_start} → {e.trading_end}</div>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <div className="font-mono text-[11px]" style={{ color: r ? impactColor(r.raw_pct) : '#3a3a3a' }}>{r ? signed(r.raw_pct) : '—'}</div>
-                  <div className="font-mono text-[9px]" style={{ color: '#606060' }}>{r ? `adj ${signed(r.abnormal_pct)}` : 'not listed'}</div>
+                  <div className="font-mono text-[11px]" style={{ color: r ? impactColor(r.raw_pct) : '#808080' }}>{r ? signed(r.raw_pct) : '—'}</div>
+                  <div className="font-mono text-[11px]" style={{ color: '#8c8c8c' }}>{r ? `adj ${signed(r.abnormal_pct)}` : 'not listed'}</div>
                 </div>
               </div>
             )
@@ -365,7 +365,7 @@ function WeightMap({ matrix, selectedSlug, method }: { matrix: Cac40Matrix; sele
         />
       )}
 
-      <div className="mb-3 font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
+      <div className="mb-3 font-mono text-[11px]" style={{ color: '#808080' }}>
         TILE SIZE = CAC40 INDEX WEIGHT · COLOUR = {selectedSlug === 'all' ? 'PROBABILITY-WEIGHTED EXPECTED IMPACT' : selectedSlug.toUpperCase().replace('_', ' ') + ' SCENARIO IMPACT'} · CLICK TO DRILL DOWN
       </div>
 
@@ -401,7 +401,7 @@ function WeightMap({ matrix, selectedSlug, method }: { matrix: Cac40Matrix; sele
                 overflow: 'hidden',
                 flexShrink: 0,
               }}
-              onMouseEnter={(e) => { if (selected?.ticker !== c.ticker) e.currentTarget.style.borderColor = '#606060' }}
+              onMouseEnter={(e) => { if (selected?.ticker !== c.ticker) e.currentTarget.style.borderColor = '#8c8c8c' }}
               onMouseLeave={(e) => { if (selected?.ticker !== c.ticker) e.currentTarget.style.borderColor = '#1a1a1a' }}
               title={`${c.name} — ${c.ticker}\n${v >= 0 ? '+' : ''}${v.toFixed(2)}% — CAC40 weight: ${(c.cac_weight ?? 0).toFixed(1)}%`}
             >
@@ -418,7 +418,7 @@ function WeightMap({ matrix, selectedSlug, method }: { matrix: Cac40Matrix; sele
                 <div
                   style={{
                     position: 'absolute', bottom: 3, right: 5,
-                    fontFamily: 'monospace', fontSize: 8, color: '#3a3a3a',
+                    fontFamily: 'monospace', fontSize: 11, color: '#808080',
                   }}
                 >
                   {(c.cac_weight ?? 0).toFixed(1)}%
@@ -435,10 +435,10 @@ function WeightMap({ matrix, selectedSlug, method }: { matrix: Cac40Matrix; sele
         })}
       </div>
 
-      <div className="mt-3 flex gap-4 flex-wrap font-mono text-[9px]" style={{ color: '#3a3a3a' }}>
+      <div className="mt-3 flex gap-4 flex-wrap font-mono text-[11px]" style={{ color: '#808080' }}>
         {[
           { color: '#34C759', label: '> +2%' },
-          { color: '#606060', label: '0 to +2%' },
+          { color: '#8c8c8c', label: '0 to +2%' },
           { color: '#929292', label: '0 to −5%' },
           { color: '#FF9500', label: '−5% to −10%' },
           { color: '#FF3B30', label: '< −10%' },
@@ -493,7 +493,7 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
 
   return (
     <div>
-      <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+      <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
         {method === 'historical'
           ? 'HISTORICAL ANALOG — EACH STOCK’S ACTUAL MOVE VS THE DAX IN REAL FRENCH POLITICAL EPISODES, AVERAGED PER SCENARIO AND SCALED AS SHOWN IN EACH COLUMN.'
           : 'FACTOR MODEL — SECTOR SENSITIVITIES × ILLUSTRATIVE MACRO SHOCKS, SCALED BY EACH COMPANY’S REVENUE GEOGRAPHY.'}
@@ -504,7 +504,7 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
           value={filterSector}
           onChange={(e) => setFilterSector(e.target.value)}
           className="font-mono text-[11px] px-3 py-1.5 outline-none"
-          style={{ background: '#101010', border: '1px solid #262626', borderRadius: 2, color: filterSector ? '#F5F5F5' : '#606060', appearance: 'none' }}
+          style={{ background: '#101010', border: '1px solid #262626', borderRadius: 2, color: filterSector ? '#F5F5F5' : '#8c8c8c', appearance: 'none' }}
         >
           <option value="">ALL SECTORS</option>
           {sectors.map((s) => <option key={s} value={s}>{s.toUpperCase()}</option>)}
@@ -522,37 +522,37 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
           ))}
         </select>
 
-        <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>{totalCompanies} companies · click row to drill down</span>
+        <span className="font-mono text-[11px]" style={{ color: '#808080' }}>{totalCompanies} companies · click row to drill down</span>
       </div>
 
       {/* Column headers */}
       <div className="flex mb-1" style={{ borderBottom: '1px solid #262626' }}>
-        <div className="flex-shrink-0 font-mono text-[9px] tracking-widest uppercase pb-2 pr-3" style={{ width: 180, color: '#3a3a3a' }}>
+        <div className="flex-shrink-0 font-mono text-[11px] tracking-widest uppercase pb-2 pr-3" style={{ width: 180, color: '#808080' }}>
           COMPANY / {totalCompanies}
         </div>
         {matrix.scenarios.map((s) => (
           <div key={s.slug} className="flex-1 min-w-0 pb-2 px-2" style={{ borderLeft: '1px solid #1a1a1a' }}>
-            <div className="font-mono text-[10px] tracking-wide uppercase" style={{ color: '#F5F5F5' }}>
+            <div className="font-mono text-[11px] tracking-wide uppercase" style={{ color: '#F5F5F5' }}>
               {s.display_name}
               {s.probability !== null && (
-                <span className="ml-2 px-1 py-0.5 font-mono text-[9px]" style={{ color: '#606060', border: '1px solid #262626', borderRadius: 2 }}>
+                <span className="ml-2 px-1 py-0.5 font-mono text-[11px]" style={{ color: '#8c8c8c', border: '1px solid #262626', borderRadius: 2 }}>
                   {(s.probability * 100).toFixed(0)}%
                 </span>
               )}
             </div>
             {method === 'historical' && matrix.analogs[s.slug] ? (
-              <div className="font-mono text-[9px] mt-1" style={{ color: '#3a3a3a' }} title={matrix.analogs[s.slug].rationale}>
+              <div className="font-mono text-[11px] mt-1" style={{ color: '#808080' }} title={matrix.analogs[s.slug].rationale}>
                 {Object.values(matrix.analogs[s.slug].episode_labels).map((l) => <div key={l}>{l}</div>)}
-                <div style={{ color: '#606060' }}>×{matrix.analogs[s.slug].scale} · {matrix.analogs[s.slug].confidence} confidence</div>
+                <div style={{ color: '#8c8c8c' }}>×{matrix.analogs[s.slug].scale} · {matrix.analogs[s.slug].confidence} confidence</div>
               </div>
             ) : (
-              <div className="font-mono text-[9px] mt-1" style={{ color: '#3a3a3a' }}>
-                <div>SPR <span style={{ color: '#606060' }}>+{s.macro_shocks.sovereign_spread_bps}bp</span></div>
+              <div className="font-mono text-[11px] mt-1" style={{ color: '#808080' }}>
+                <div>SPR <span style={{ color: '#8c8c8c' }}>+{s.macro_shocks.sovereign_spread_bps}bp</span></div>
                 <div>EUR <span style={{ color: s.macro_shocks.eur_pct >= 0 ? '#34C759' : '#FF9500' }}>{s.macro_shocks.eur_pct >= 0 ? '+' : ''}{s.macro_shocks.eur_pct}%</span></div>
                 <div>NRG <span style={{ color: s.macro_shocks.energy_pct >= 0 ? '#34C759' : '#FF9500' }}>{s.macro_shocks.energy_pct >= 0 ? '+' : ''}{s.macro_shocks.energy_pct}%</span></div>
               </div>
             )}
-            <div className="font-mono text-[9px] mt-1" style={{ color: '#606060' }}>
+            <div className="font-mono text-[11px] mt-1" style={{ color: '#8c8c8c' }}>
               CAC40 <span style={{ color: impactColor(matrix.index_impact[method]?.[s.slug] ?? 0) }}>{signed(matrix.index_impact[method]?.[s.slug])}</span>
             </div>
           </div>
@@ -568,13 +568,13 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
           return (
             <div key={sector}>
               <div className="flex items-center" style={{ background: '#0a0a0a', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}>
-                <div className="flex-shrink-0 font-mono text-[9px] tracking-widest uppercase py-1.5 pr-3" style={{ width: 180, color: '#606060' }}>
+                <div className="flex-shrink-0 font-mono text-[11px] tracking-widest uppercase py-1.5 pr-3" style={{ width: 180, color: '#8c8c8c' }}>
                   {sector}
                 </div>
                 {slugs.map((slug) => {
                   const avg = sectorAvg(rawRows, slug)
                   return (
-                    <div key={slug} className="flex-1 min-w-0 py-1.5 px-2 font-mono text-[9px] tabular-nums" style={{ borderLeft: '1px solid #1a1a1a', color: impactColor(avg) }}>
+                    <div key={slug} className="flex-1 min-w-0 py-1.5 px-2 font-mono text-[11px] tabular-nums" style={{ borderLeft: '1px solid #1a1a1a', color: impactColor(avg) }}>
                       avg {avg >= 0 ? '+' : ''}{avg.toFixed(1)}%
                     </div>
                   )
@@ -593,9 +593,9 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
                   <div className="flex-shrink-0 py-2 pr-3" style={{ width: 180, borderRight: '1px solid #1a1a1a' }}>
                     <div className="font-mono text-[11px]" style={{ color: '#F5F5F5' }}>
                       {c.ticker.replace(/\.(PA|MI|AS)$/, '')}
-                      <span className="ml-2 font-mono text-[9px]" style={{ color: '#3a3a3a' }}>{(c.cac_weight ?? 0).toFixed(1)}%</span>
+                      <span className="ml-2 font-mono text-[11px]" style={{ color: '#808080' }}>{(c.cac_weight ?? 0).toFixed(1)}%</span>
                     </div>
-                    <div className="text-[10px] truncate hidden sm:block" style={{ color: '#606060' }} title={c.name}>{c.name}</div>
+                    <div className="text-[11px] truncate hidden sm:block" style={{ color: '#8c8c8c' }} title={c.name}>{c.name}</div>
                   </div>
 
                   {slugs.map((slug) => {
@@ -620,10 +620,10 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
         })}
       </div>
 
-      <div className="flex gap-4 flex-wrap mt-4 font-mono text-[9px]" style={{ color: '#3a3a3a' }}>
+      <div className="flex gap-4 flex-wrap mt-4 font-mono text-[11px]" style={{ color: '#808080' }}>
         {[
           { color: '#34C759', label: '> +2%' },
-          { color: '#606060', label: '0 to +2%' },
+          { color: '#8c8c8c', label: '0 to +2%' },
           { color: '#929292', label: '0 to −5%' },
           { color: '#FF9500', label: '−5% to −10%' },
           { color: '#FF3B30', label: '< −10%' },
@@ -633,9 +633,9 @@ function HeatmapGrid({ matrix, method, onSelectCompany }: {
             {label}
           </span>
         ))}
-        <span style={{ color: '#262626' }}>· WEIGHT % = CAC40 INDEX WEIGHT · BAR = IMPACT MAGNITUDE (MAX 20%)</span>
+        <span style={{ color: '#808080' }}>· WEIGHT % = CAC40 INDEX WEIGHT · BAR = IMPACT MAGNITUDE (MAX 20%)</span>
       </div>
-      <div className="mt-2 font-mono text-[9px]" style={{ color: '#3a3a3a' }}>{matrix.disclaimer}</div>
+      <div className="mt-2 font-mono text-[11px]" style={{ color: '#808080' }}>{matrix.disclaimer}</div>
     </div>
   )
 }
@@ -662,13 +662,13 @@ function SentimentTab() {
 
   const SOURCE_LABELS: Record<string, string> = {
     polls: 'Presidential poll simulation',
-    news: 'News (Groq extraction / keywords)',
+    news: 'News (AI extraction / keywords)',
     reddit: 'Reddit',
     trends: 'Google Trends',
   }
 
   if (loading) return (
-    <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+    <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
       <Spinner />
       <span className="font-mono text-[11px] tracking-widest uppercase">FETCHING SIGNALS</span>
     </div>
@@ -686,13 +686,13 @@ function SentimentTab() {
 
   return (
     <div>
-      <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+      <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
         BLENDED SIGNAL — {activeCount}/{sources.length} SOURCES ACTIVE · NOT AN ELECTION FORECAST
       </div>
 
       {/* Blended probability bars */}
       <div className="mb-6">
-        <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>BLENDED SCENARIO PROBABILITIES</div>
+        <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>BLENDED SCENARIO PROBABILITIES</div>
         {slugs.map((slug) => {
           const pct = (data.probabilities[slug] ?? 0) * 100
           return (
@@ -713,18 +713,18 @@ function SentimentTab() {
 
       {/* Source signals */}
       <div className="mb-5">
-        <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>SOURCE SIGNALS</div>
+        <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>SOURCE SIGNALS</div>
         {sources.map(([key, src]) => (
           <div key={key} className="mb-4 p-3" style={{ border: '1px solid #1a1a1a' }}>
             <div className="flex items-center gap-2 mb-2">
-              <span className="font-mono text-[10px] tracking-wide uppercase" style={{ color: '#929292' }}>
+              <span className="font-mono text-[11px] tracking-wide uppercase" style={{ color: '#929292' }}>
                 {SOURCE_LABELS[key] ?? key}
               </span>
-              <span className="font-mono text-[9px]" style={{ color: '#606060' }}>WEIGHT {Math.round((src.weight ?? 0) * 100)}%</span>
+              <span className="font-mono text-[11px]" style={{ color: '#8c8c8c' }}>WEIGHT {Math.round((src.weight ?? 0) * 100)}%</span>
               <span
-                className="font-mono text-[9px] px-1.5 py-0.5"
+                className="font-mono text-[11px] px-1.5 py-0.5"
                 style={{
-                  color: src.available ? '#34C759' : '#3a3a3a',
+                  color: src.available ? '#34C759' : '#808080',
                   border: `1px solid ${src.available ? '#34C75933' : '#1a1a1a'}`,
                 }}
               >
@@ -738,13 +738,13 @@ function SentimentTab() {
                   if (v === undefined) return null
                   return (
                     <div key={slug} className="flex items-center gap-2">
-                      <span className="font-mono text-[9px] w-28 flex-shrink-0" style={{ color: '#3a3a3a' }}>
+                      <span className="font-mono text-[11px] w-28 flex-shrink-0" style={{ color: '#808080' }}>
                         {SCENARIO_NAMES[slug]}
                       </span>
                       <div style={{ flex: 1, height: 2, background: '#1a1a1a' }}>
-                        <div style={{ width: `${Math.min(v * 100, 100)}%`, height: '100%', background: '#606060' }} />
+                        <div style={{ width: `${Math.min(v * 100, 100)}%`, height: '100%', background: '#8c8c8c' }} />
                       </div>
-                      <span className="font-mono text-[9px] w-8 text-right" style={{ color: '#606060' }}>
+                      <span className="font-mono text-[11px] w-8 text-right" style={{ color: '#8c8c8c' }}>
                         {(v * 100).toFixed(0)}%
                       </span>
                     </div>
@@ -757,7 +757,7 @@ function SentimentTab() {
       </div>
 
       {/* Methodology note */}
-      <div className="font-mono text-[10px]" style={{ color: '#3a3a3a', borderTop: '1px solid #1a1a1a', paddingTop: 12 }}>
+      <div className="font-mono text-[11px]" style={{ color: '#808080', borderTop: '1px solid #1a1a1a', paddingTop: 12 }}>
         {data.methodology}
       </div>
     </div>
@@ -853,7 +853,7 @@ export default function ScenariosPage() {
               onClick={() => setActiveTab(tab)}
               className="font-mono text-[11px] tracking-widest uppercase px-4 py-2"
               style={{
-                color: activeTab === tab ? '#F5F5F5' : '#606060',
+                color: activeTab === tab ? '#F5F5F5' : '#8c8c8c',
                 borderBottom: activeTab === tab ? '1px solid #F5F5F5' : '1px solid transparent',
                 marginBottom: -1,
                 background: 'transparent',
@@ -867,8 +867,9 @@ export default function ScenariosPage() {
         {/* ── Scenarios tab ── */}
         {activeTab === 'scenarios' && (
           <>
-            <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+            <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
               ANALYTICAL FRAMEWORKS — NOT PREDICTIONS. PROBABILITIES BLEND A FIXED ANALYST PRIOR WITH THE PRESIDENTIAL POLL SIMULATION AND NEWS SIGNALS (SEE SIGNALS TAB).
+              <span className="block mt-2">These are about who governs, so they differ from the presidential win odds on the Election 2027 page. “Feasibility” rates how hard the programme would be to carry out, not how likely the scenario is.</span>
             </div>
 
             {Math.abs(probSum - 1) > 0.01 && scenarios.length > 0 && (
@@ -878,7 +879,7 @@ export default function ScenariosPage() {
             )}
 
             {loading ? (
-              <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+              <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
                 <Spinner />
                 <span className="font-mono text-[11px] tracking-widest uppercase">LOADING</span>
               </div>
@@ -886,10 +887,10 @@ export default function ScenariosPage() {
               <div>
                 <div className="flex items-center gap-4 pb-2" style={{ borderBottom: '1px solid #262626' }}>
                   <div className="w-6" />
-                  <div className="flex-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>SCENARIO</div>
+                  <div className="flex-1 font-mono text-[11px] tracking-widest uppercase" style={{ color: '#8c8c8c' }}>SCENARIO</div>
                   <div className="flex items-center gap-4 flex-shrink-0">
-                    <div className="font-mono text-[10px] tracking-widest uppercase w-[88px] text-right" style={{ color: '#606060' }}>PROBABILITY</div>
-                    <div className="font-mono text-[10px] tracking-widest uppercase w-20 text-center" style={{ color: '#606060' }}>FEASIBILITY</div>
+                    <div className="font-mono text-[11px] tracking-widest uppercase w-[88px] text-right" style={{ color: '#8c8c8c' }}>PROBABILITY</div>
+                    <div className="font-mono text-[11px] tracking-widest uppercase w-20 text-center" style={{ color: '#8c8c8c' }}>FEASIBILITY</div>
                     <div className="w-4" />
                   </div>
                 </div>
@@ -904,7 +905,7 @@ export default function ScenariosPage() {
         {/* ── Heatmap tab ── */}
         {activeTab === 'heatmap' && (
           matrixLoading ? (
-            <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+            <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
               <Spinner />
               <span className="font-mono text-[11px] tracking-widest uppercase">LOADING HEATMAP</span>
             </div>
@@ -918,10 +919,10 @@ export default function ScenariosPage() {
                       key={m}
                       onClick={() => setMethod(m)}
                       disabled={m === 'historical' && !viewMatrix.historical_available}
-                      className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5"
+                      className="font-mono text-[11px] tracking-widest uppercase px-3 py-1.5"
                       style={{
                         background: method === m ? '#F5F5F5' : 'transparent',
-                        color: method === m ? '#090909' : '#606060',
+                        color: method === m ? '#090909' : '#8c8c8c',
                         border: '1px solid #262626',
                         cursor: 'pointer',
                       }}
@@ -935,11 +936,11 @@ export default function ScenariosPage() {
                   <button
                     key={v}
                     onClick={() => setHeatmapView(v)}
-                    className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5"
+                    className="font-mono text-[11px] tracking-widest uppercase px-3 py-1.5"
                     style={{
                       background: heatmapView === v ? '#1a1a1a' : 'transparent',
                       border: `1px solid ${heatmapView === v ? '#262626' : '#1a1a1a'}`,
-                      color: heatmapView === v ? '#F5F5F5' : '#606060',
+                      color: heatmapView === v ? '#F5F5F5' : '#8c8c8c',
                       cursor: 'pointer',
                       borderRadius: 2,
                     }}
@@ -952,7 +953,7 @@ export default function ScenariosPage() {
                   <select
                     value={weightSlug}
                     onChange={(e) => setWeightSlug(e.target.value)}
-                    className="font-mono text-[10px] px-3 py-1.5 outline-none"
+                    className="font-mono text-[11px] px-3 py-1.5 outline-none"
                     style={{ background: '#101010', border: '1px solid #262626', borderRadius: 2, color: '#929292', appearance: 'none' }}
                   >
                     <option value="all">EXPECTED (PROB-WEIGHTED)</option>
@@ -970,7 +971,7 @@ export default function ScenariosPage() {
               )}
             </div>
           ) : (
-            <div className="font-mono text-[11px] py-8" style={{ color: '#606060' }}>HEATMAP UNAVAILABLE</div>
+            <div className="font-mono text-[11px] py-8" style={{ color: '#8c8c8c' }}>HEATMAP UNAVAILABLE</div>
           )
         )}
 

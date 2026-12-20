@@ -14,6 +14,7 @@ export interface Manifest {
 }
 
 export interface Story {
+  story?: StoryInsight
   id: string
   title: string
   url: string
@@ -43,6 +44,9 @@ export interface Intelligence {
 export interface HistDate { year: number; month?: number; day?: number; precision?: string }
 
 export interface CaseCard {
+  image?: CaseImage | null
+  reading?: Reading[]
+
   slug: string
   title: string
   period: { start: HistDate; end: HistDate; display: string }
@@ -72,6 +76,9 @@ export interface Match {
 }
 
 export interface CaseDetail extends CaseCard {
+  image?: CaseImage | null
+  reading?: Reading[]
+
   affected_economies?: string[]
   attributes: Record<string, string>
   evidence_overall: Evidence
@@ -330,4 +337,17 @@ export interface HistoryIndex {
   mechanisms: MechanismDetail[]
   families: Record<string, string>
   matching_method: string
+}
+
+export interface CaseImage { url: string; page: string; license: string; credit: string; caption: string }
+export interface Reading { title: string; url: string }
+export interface StoryInsight {
+  economic: boolean
+  summary: string
+  why_it_matters: string
+  themes: { slug: string; title: string }[]
+  other_themes: string[]
+  named: { ticker: string; name: string; sector: string }[]
+  exposure: { sector: string; direction: 'positive' | 'negative' | 'unclear'; reason: string; basis: 'ai' | 'keyword'; companies: { ticker: string; name: string }[] }[]
+  history: { slug: string; title: string; period: string; summary: string; differs: string; shared: string[]; via_theme?: string; image?: CaseImage | null; reading: Reading[] }[]
 }

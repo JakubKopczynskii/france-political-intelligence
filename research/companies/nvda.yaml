@@ -1,0 +1,83 @@
+ticker: NVDA
+series: nvda
+name: NVIDIA Corporation
+exchange: NASDAQ
+currency: USD
+benchmarks: {primary: spx, sector: sox, other: [ndx]}
+factors: [spx, sox, us_10y, vix]
+factor_rationale: >
+  S&P 500 for the general market, the PHLX Semiconductor index for the industry, the US 10-year yield for
+  valuation of long-duration growth, and the VIX for risk appetite. Chosen for NVIDIA specifically; not shared with the other two.
+summary: >
+  Designs GPUs and networking for AI training and inference. Its revenue depends on a small number of very large
+  cloud customers, on advanced-chip manufacturing in Taiwan, and on which markets US export rules let it sell to.
+exposures:
+  - channel: export_controls
+    mechanism: >
+      A US licence requirement or ban removes a market, or forces a lower-performance product, so revenue from the
+      restricted customers falls and inventory and purchase commitments may be written down.
+    direction_hint: adverse
+    confidence: medium
+    evidence:
+      - {fact: "China including Hong Kong revenue was $19.7bn in fiscal 2026, about 9% of $215.9bn total (customer-headquarters basis).", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm", as_of: "FY2026 (to 25 Jan 2026)", status: verified_secondary}
+      - {fact: "Fiscal 2025 China including Hong Kong revenue was $25.0bn on the same basis, so the exposure fell by about $5.4bn in a year.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm", as_of: "FY2025", status: verified_secondary}
+      - {fact: "In August 2022 NVIDIA said a new US licence requirement for A100 and H100 exports to China could cost about $400m of sales in the quarter.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000151/nvda-20220831.htm", as_of: "2022-08-31", status: verified_secondary}
+      - {fact: "In April 2025 NVIDIA said it would record about $5.5bn of charges linked to H20 inventory and purchase commitments after the US required a licence for China.", url: "https://www.nbcconnecticut.com/news/business/money-report/nvidia-says-it-will-record-5-5-billion-quarterly-charge-tied-to-h20-processors-exported-to-china/3544633/", as_of: "2025-04-15", status: verified_secondary}
+    evidence_against:
+      - "China is now a smaller share of revenue than in earlier years, so the same rule can matter less."
+      - "After the October 2023 rules NVIDIA said it complied and did not expect a meaningful hit to near-term results."
+    missing: ["Exact share of Data Center revenue that is exposed to restricted markets today.", "Value of licences granted since 2025."]
+  - channel: ai_capex
+    mechanism: >
+      Spending by cloud and AI companies on accelerators is the main driver of Data Center revenue; news that raises
+      or cuts expected spending, or makes AI cheaper to run, changes expected demand.
+    direction_hint: mixed
+    confidence: medium
+    evidence:
+      - {fact: "Revenue to customers headquartered in the US was about 69% in fiscal 2026 (customers outside the US 31%).", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm", as_of: "FY2026", status: verified_secondary}
+      - {fact: "Data Center revenue is reported by one secondary source as $193.7bn in fiscal 2026; not yet confirmed against the filing's table.", url: "https://www.midgardfinance.com/research/nvidia/", as_of: "FY2026", status: to_verify}
+    evidence_against: ["Customer concentration and the size of any single customer's budget are not quantified here."]
+    missing: ["Top-customer concentration from the 10-K.", "Hyperscaler capex guidance (company reports)."]
+  - channel: taiwan_supply
+    mechanism: >
+      NVIDIA designs chips but relies on outside foundries and advanced packaging, largely in Taiwan, so disruption or
+      geopolitical escalation would limit supply of its products.
+    direction_hint: adverse
+    confidence: low
+    evidence:
+      - {fact: "The 10-K reports that 76% of Data Center revenue from Taiwan-headquartered customers is attributed to end customers in the US and Europe (a sign of supply-chain routing, not of supplier dependence).", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm", as_of: "FY2026", status: verified_secondary}
+      - {fact: "Dependence on third-party foundries and packaging is a standard 10-K risk factor; the exact wording and percentages have not been extracted yet.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm", as_of: "FY2026", status: to_verify}
+    evidence_against: ["Capacity diversification outside Taiwan is under way but its pace is not quantified here."]
+    missing: ["Share of wafers and packaging made outside Taiwan.", "Inventory cover in weeks."]
+  - channel: us_china_trade
+    mechanism: "Tariffs and retaliation raise costs and can reduce sales in China; rare-earth and component supply can also be affected."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Tariff cost estimate from company disclosures."]
+  - channel: rates_valuation
+    mechanism: "Higher long-term yields lower the present value of expected growth, so high-multiple stocks tend to be more sensitive."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Measured sensitivity: see the factor model on this page (US 10-year yield)."]
+  - channel: guidance_earnings
+    mechanism: "Quarterly results and next-quarter guidance reset expectations for demand and margins."
+    direction_hint: mixed
+    confidence: medium
+    evidence:
+      - {fact: "On 24 May 2023 NVIDIA guided second-quarter revenue to about $11bn against analyst expectations of about $7.15bn (reported by a secondary source), and the shares rose roughly a quarter the next day.", url: "https://www.cnbc.com/amp/2023/05/24/nvidia-nvda-earnings-report-q1-2024.html", as_of: "2023-05-24", status: verified_secondary}
+    evidence_against: []
+    missing: ["Next scheduled results date (check NVIDIA investor relations)."]
+  - channel: corporate_governance
+    mechanism: "NVIDIA's valuation rests partly on investors' confidence in its founder-led strategy, so leadership changes move the shares."
+    direction_hint: mixed
+    confidence: low
+    evidence:
+      - {fact: "On 23 November 2026 the shares closed up about 31% at $165.05 after the board reinstated Jensen Huang as chief executive.", url: "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-surge-after-nvidia-reinstates-jensen-huang-182039397.html", as_of: "2026-11-23", status: verified_secondary}
+    evidence_against: ["One episode; not a repeatable pattern."]
+    missing: ["Details of the removal and the national-security inquiry mentioned in coverage."]
+not_exposed_or_unknown:
+  - "Direct exposure to European automotive policy: none identified."

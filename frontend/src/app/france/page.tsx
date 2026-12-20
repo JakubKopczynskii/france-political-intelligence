@@ -10,8 +10,9 @@ import {
   ResponsiveContainer,
   Cell,
 } from 'recharts'
+import Link from 'next/link'
 import { api } from '@/lib/api'
-import type { Event, HealthResponse, Portfolio, Scenario } from '@/lib/types'
+import type { Article, HealthResponse, Portfolio, Scenario } from '@/lib/types'
 import { Header } from '@/components/layout/Header'
 
 function Spinner() {
@@ -35,7 +36,7 @@ function StatRow({ label, value }: { label: string; value: string | number }) {
       className="flex items-center justify-between py-3"
       style={{ borderBottom: '1px solid #262626' }}
     >
-      <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>
+      <span className="font-mono text-[11px] tracking-widest uppercase" style={{ color: '#8c8c8c' }}>
         {label}
       </span>
       <span className="font-mono text-[13px] font-medium" style={{ color: '#F5F5F5' }}>
@@ -48,7 +49,7 @@ function StatRow({ label, value }: { label: string; value: string | number }) {
 export default function OverviewPage() {
   const [health, setHealth] = useState<HealthResponse | null>(null)
   const [scenarios, setScenarios] = useState<Scenario[]>([])
-  const [events, setEvents] = useState<Event[]>([])
+  const [latest, setLatest] = useState<Article[]>([])
   const [portfolio, setPortfolio] = useState<Portfolio | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -58,13 +59,15 @@ export default function OverviewPage() {
     Promise.all([
       api.health().catch(() => null),
       api.getScenarios().catch(() => [] as Scenario[]),
-      api.getEvents({ limit: 5 }).catch(() => [] as Event[]),
+      api.getNews({ limit: 200 }).catch(() => [] as Article[]),
       api.getDemoPortfolio().catch(() => null),
     ])
       .then(([h, s, e, p]) => {
         setHealth(h)
         setScenarios(s)
-        setEvents(e)
+        // Real articles only, newest first, most relevant ones.
+        setLatest(e.filter(a => !a.is_synthetic && ((a.story?.themes.length ?? 0) > 0 || (a.story?.other_themes.length ?? 0) > 0))
+          .sort((x, y) => (y.published_at ?? '').localeCompare(x.published_at ?? '')).slice(0, 6))
         setPortfolio(p)
         setError(null)
       })
@@ -77,7 +80,7 @@ export default function OverviewPage() {
 
   const sectorData = portfolio?.holdings.reduce<Record<string, number>>(
     (acc, h) => {
-      const sec = h.sector ?? 'Unknown'
+      const sec = h.sector ?? (h.symbol === 'CASH' ? 'Cash' : 'Unclassified')
       acc[sec] = (acc[sec] ?? 0) + h.weight
       return acc
     },
@@ -109,7 +112,7 @@ export default function OverviewPage() {
         )}
 
         {loading ? (
-          <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+          <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
             <Spinner />
             <span className="font-mono text-[11px] tracking-widest uppercase">SCANNING</span>
           </div>
@@ -117,7 +120,7 @@ export default function OverviewPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left column */}
             <div className="lg:col-span-1">
-              <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+              <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
                 SYSTEM STATUS
               </div>
               <div>
@@ -133,7 +136,7 @@ export default function OverviewPage() {
 
               {scenarios.length > 0 && Math.abs(probSum - 1) > 0.01 && (
                 <div
-                  className="mt-4 px-3 py-2 font-mono text-[10px]"
+                  className="mt-4 px-3 py-2 font-mono text-[11px]"
                   style={{ color: '#FF3B30', border: '1px solid #2a1a1a' }}
                 >
                   PROB SUM = {(probSum * 100).toFixed(1)}% — MUST BE 100%
@@ -141,7 +144,7 @@ export default function OverviewPage() {
               )}
 
               <div className="mt-8">
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
                   POLITICAL SCENARIOS
                 </div>
                 {scenarios.map((s) => (
@@ -160,7 +163,7 @@ export default function OverviewPage() {
                 ))}
                 {scenarios.length > 0 && (
                   <div className="pt-2">
-                    <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
+                    <span className="font-mono text-[11px]" style={{ color: '#808080' }}>
                       ILLUSTRATIVE ANALYST INPUT
                     </span>
                   </div>
@@ -172,20 +175,20 @@ export default function OverviewPage() {
             <div className="lg:col-span-2 flex flex-col gap-8">
               {/* Sector exposure */}
               <div>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-4" style={{ color: '#606060' }}>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-4" style={{ color: '#8c8c8c' }}>
                   PORTFOLIO SECTOR EXPOSURE
                 </div>
                 {sectorChart.length === 0 ? (
-                  <div className="font-mono text-[11px] py-4" style={{ color: '#3a3a3a' }}>
+                  <div className="font-mono text-[11px] py-4" style={{ color: '#808080' }}>
                     NO PORTFOLIO LOADED
                   </div>
                 ) : (
-                  <div style={{ height: 160 }}>
+                  <div style={{ height: 210 }}>
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={sectorChart} layout="vertical" margin={{ left: 0, right: 8 }}>
                         <XAxis
                           type="number"
-                          tick={{ fill: '#606060', fontSize: 10, fontFamily: 'Geist Mono' }}
+                          tick={{ fill: '#8c8c8c', fontSize: 11, fontFamily: 'Geist Mono' }}
                           unit="%"
                           axisLine={false}
                           tickLine={false}
@@ -193,7 +196,8 @@ export default function OverviewPage() {
                         <YAxis
                           type="category"
                           dataKey="sector"
-                          tick={{ fill: '#929292', fontSize: 10, fontFamily: 'Geist Mono' }}
+                          interval={0}
+                          tick={{ fill: '#929292', fontSize: 11, fontFamily: 'Geist Mono' }}
                           width={110}
                           axisLine={false}
                           tickLine={false}
@@ -224,40 +228,19 @@ export default function OverviewPage() {
                 )}
               </div>
 
-              {/* Latest events */}
+              {/* Latest news */}
               <div>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
-                  LATEST EVENTS
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
+                  LATEST RELEVANT NEWS
                 </div>
-                {events.length === 0 ? (
-                  <div className="font-mono text-[11px] py-4" style={{ color: '#3a3a3a' }}>
-                    NO EVENTS — REFRESH FEEDS
-                  </div>
-                ) : (
-                  <div>
-                    {events.slice(0, 5).map((e) => (
-                      <div
-                        key={e.id}
-                        className="py-3"
-                        style={{ borderBottom: '1px solid #262626' }}
-                      >
-                        <div className="text-[13px]" style={{ color: '#F5F5F5' }}>
-                          {e.headline}
-                        </div>
-                        <div className="flex items-center gap-3 mt-1">
-                          <span className="font-mono text-[10px]" style={{ color: '#606060' }}>
-                            {e.source_name}
-                          </span>
-                          {e.is_synthetic && (
-                            <span className="font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
-                              SYNTHETIC
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {latest.length === 0 ? (
+                  <div className="font-mono text-[11px] py-4" style={{ color: '#8c8c8c' }}>No news yet — refresh the feeds.</div>
+                ) : latest.map((a) => (
+                  <Link key={a.id} href={`/france/news/story?id=${a.id}`} className="block py-3 hover:underline" style={{ borderBottom: '1px solid #262626' }}>
+                    <div className="text-[13px]" style={{ color: '#F5F5F5' }}>{a.title}</div>
+                    <div className="mt-1 font-mono text-[11px]" style={{ color: '#8c8c8c' }}>{a.source_name}</div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

@@ -13,7 +13,7 @@ const SCENARIOS: Record<string, { label: string; color: string }> = {
 }
 const COLORS = ['#4C7BD9', '#D9488B', '#D9A441', '#8B6DD9', '#5FB8A6', '#E07A3F', '#9AA5B1', '#C2C25A']
 
-const axis = { fill: '#606060', fontSize: 9, fontFamily: 'monospace' }
+const axis = { fill: '#8c8c8c', fontSize: 11, fontFamily: 'monospace' }
 const tooltip = { contentStyle: { background: '#101010', border: '1px solid #262626', fontSize: 11, fontFamily: 'monospace' }, labelStyle: { color: '#929292' } }
 
 function Chart({ title, data, keys, colors, unit, note }: {
@@ -26,9 +26,9 @@ function Chart({ title, data, keys, colors, unit, note }: {
 }) {
   return (
     <div className="p-4 mb-4" style={{ background: '#101010', border: '1px solid #262626' }}>
-      <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>{title}</div>
+      <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>{title}</div>
       {data.length < 2 ? (
-        <div className="font-mono text-[11px] py-6" style={{ color: '#606060' }}>
+        <div className="font-mono text-[11px] py-6" style={{ color: '#8c8c8c' }}>
           {data.length === 1 ? 'First data point recorded today — the chart fills in as the daily job runs.' : 'No data recorded yet.'}
         </div>
       ) : (
@@ -39,7 +39,7 @@ function Chart({ title, data, keys, colors, unit, note }: {
               <XAxis dataKey="date" tick={axis} stroke="#262626" tickFormatter={(d: string) => d.slice(2, 10)} minTickGap={30} />
               <YAxis tick={axis} stroke="#262626" unit={unit} />
               <Tooltip {...tooltip} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'monospace' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'monospace' }} />
               {keys.map((k) => (
                 <Line key={k} type="monotone" dataKey={k} stroke={colors[k]} dot={data.length < 15} strokeWidth={1.5} connectNulls />
               ))}
@@ -47,7 +47,7 @@ function Chart({ title, data, keys, colors, unit, note }: {
           </ResponsiveContainer>
         </div>
       )}
-      {note && <div className="font-mono text-[9px] mt-2" style={{ color: '#3a3a3a' }}>{note}</div>}
+      {note && <div className="font-mono text-[11px] mt-2" style={{ color: '#808080' }}>{note}</div>}
     </div>
   )
 }
@@ -108,7 +108,7 @@ export function HistoryTab() {
   }, [hist])
 
   if (error) return <div className="font-mono text-[11px] px-3 py-2" style={{ color: '#FF3B30', border: '1px solid #2a1a1a' }}>{error}</div>
-  if (!hist) return <div className="font-mono text-[11px] py-8" style={{ color: '#606060' }}>LOADING</div>
+  if (!hist) return <div className="font-mono text-[11px] py-8" style={{ color: '#8c8c8c' }}>LOADING</div>
 
   const scenarioColors = Object.fromEntries(Object.values(SCENARIOS).map((s) => [s.label, s.color]))
   const idx = (keys: string[]) => Object.fromEntries(keys.map((k, i) => [k, COLORS[i % COLORS.length]]))
@@ -141,13 +141,13 @@ export function HistoryTab() {
       />
       {hist.revisions.length > 0 && (
         <div className="p-4" style={{ background: '#101010', border: '1px solid #262626' }}>
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>PROBABILITY AUDIT LOG (LATEST 15)</div>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>PROBABILITY AUDIT LOG (LATEST 15)</div>
           {[...hist.revisions].reverse().slice(0, 15).map((r, i) => (
-            <div key={i} className="flex gap-3 py-1 font-mono text-[10px]" style={{ borderBottom: '1px solid #1a1a1a' }}>
-              <span className="w-24 flex-shrink-0" style={{ color: '#606060' }}>{r.date?.slice(0, 10)}</span>
+            <div key={i} className="flex gap-3 py-1 font-mono text-[11px]" style={{ borderBottom: '1px solid #1a1a1a' }}>
+              <span className="w-24 flex-shrink-0" style={{ color: '#8c8c8c' }}>{r.date?.slice(0, 10)}</span>
               <span className="w-32 flex-shrink-0" style={{ color: '#929292' }}>{SCENARIOS[r.scenario]?.label ?? r.scenario}</span>
               <span className="w-28 flex-shrink-0" style={{ color: '#F5F5F5' }}>{(r.old * 100).toFixed(1)}% → {(r.new * 100).toFixed(1)}%</span>
-              <span className="truncate" style={{ color: '#3a3a3a' }}>{r.rationale}</span>
+              <span className="truncate" style={{ color: '#808080' }}>{r.rationale}</span>
             </div>
           ))}
         </div>

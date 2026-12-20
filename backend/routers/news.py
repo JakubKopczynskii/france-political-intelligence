@@ -24,9 +24,12 @@ def _importance_label(score: float | None) -> str:
     return "LOW"
 
 
-def _serialize_article(a: Article, source_name: str = "Unknown", ai: dict | None = None) -> dict:
+def _serialize_article(a: Article, source_name: str = "Unknown", ai: dict | None = None,
+                       analysis: dict | None = None) -> dict:
+    from services.story_analysis import enrich
     score = a.relevance_score or 0.0
     return {
+        "story": enrich(a.title, a.content_snippet, analysis) if analysis else None,
         "ai": {
             "summary": ai.get("summary_one_line"),
             "market_relevance": ai.get("market_relevance"),
@@ -102,6 +105,8 @@ def list_articles(
     sources = {s.id: s for s in db.query(Source).filter(Source.id.in_(source_ids)).all()} if source_ids else {}
     from services.groq_extractor import load_extractions
     ai = load_extractions(db, [a.id for a in articles])
+    from services import story_analysis
+    stories = story_analysis.load(db, [a.id for a in articles])
 
     def _source_name(a: Article) -> str:
         feed = feeds.get(a.feed_id)
@@ -113,7 +118,8 @@ def list_articles(
         "total": total,
         "offset": offset,
         "limit": limit,
-        "articles": [_serialize_article(a, source_name=_source_name(a), ai=ai.get(a.id)) for a in articles],
+        "articles": [_serialize_article(a, source_name=_source_name(a), ai=ai.get(a.id),
+                                        analysis=stories.get(a.id)) for a in articles],
     }
 
 
@@ -129,7 +135,10 @@ def get_article(article_id: int, db: Session = Depends(get_db)):
             src = db.query(Source).filter(Source.id == feed.source_id).first()
             if src:
                 source_name = src.name
-    return _serialize_article(a, source_name=source_name)
+    from services import story_analysis
+    from services.groq_extractor import load_extractions
+    return _serialize_article(a, source_name=source_name, ai=load_extractions(db, [a.id]).get(a.id),
+                              analysis=story_analysis.load(db, [a.id]).get(a.id))
 
 
 @router.get("/api/events")

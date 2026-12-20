@@ -16,7 +16,7 @@ const config: Config = {
           border: '#262626',
           text: '#F5F5F5',
           muted: '#929292',
-          dim: '#606060',
+          dim: '#8c8c8c',
         },
       },
       fontFamily: {

@@ -42,6 +42,10 @@ export function HistoryList({ cases, mechanisms, families }: { cases: CaseCard[]
                 <span>· {ERA_LABEL[c.era] ?? c.era}</span>
                 <span>· {c.regions.join(', ')}</span>
               </div>
+              {c.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.image.url} alt="" loading="lazy" className="float-right mb-2 ml-3 h-16 w-20 rounded object-cover md:h-24 md:w-36" />
+              )}
               <h3 className="text-[15px] font-medium text-sys-text">{c.title}</h3>
               <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-sys-muted">{c.summary}</p>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">

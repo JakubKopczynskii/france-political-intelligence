@@ -73,6 +73,11 @@ export const api = {
             .slice(params?.offset ?? 0, (params?.offset ?? 0) + (params?.limit ?? 200))
         : r.articles),
 
+  getArticle: (id: number) =>
+    STATIC_MODE
+      ? req<{ articles: Article[] }>('/api/news').then(r => r.articles.find(a => a.id === id) ?? null)
+      : req<Article>(`/api/news/${id}`),
+
   getEvents: (params?: { limit?: number }) =>
     req<{ events: Event[] }>(`/api/events${qs(params ?? {})}`).then(r => r.events),
 

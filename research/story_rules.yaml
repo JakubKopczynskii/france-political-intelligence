@@ -1,0 +1,27 @@
+# Keyword rules that add to what the local model finds. Whole words, matched on headline and text. Edit freely.
+# mechanisms: the story shares this causal mechanism with history cases.
+mechanisms:
+  tariff_escalation: [tariff, tariffs, "droits de douane", "trade war", "guerre commerciale"]
+  energy_supply_shock: ["oil supply", "oil prices", "prix du pétrole", "Strait of Hormuz", "détroit d’Ormuz", "gas supply", "energy crisis", "crise énergétique"]
+  sovereign_default: ["debt restructuring", "sovereign default", "défaut souverain", "restructuration de la dette"]
+  bond_market_revolt: ["bond vigilantes", "gilt yields", "borrowing costs", "taux d’emprunt", "spread OAT"]
+  banking_panic: ["bank run", "bank failure", "faillite bancaire"]
+  pandemic_shock: [pandemic, pandémie]
+  asset_speculation: ["AI bubble", "AI valuations", "market bubble", "bulle spéculative"]
+  austerity_shock: [austerity, austérité, "spending cuts", "coupes budgétaires"]
+  property_bust: ["property crisis", "housing crash", "crise immobilière"]
+  high_inflation: [hyperinflation, "surging inflation", "flambée des prix"]
+  monetary_tightening_shock: ["rate hike", "raises rates", "hausse des taux"]
+
+# sectors: the usual channel by which such news reaches CAC 40 companies. No direction is claimed.
+sectors:
+  - {sector: Energy, channel: Oil and gas prices move revenue., keywords: ["oil prices", "crude oil", pétrole, OPEC, OPEP, Hormuz, Ormuz, "natural gas", "gaz naturel"]}
+  - {sector: Financials, channel: Interest rates and government bond yields affect banks and insurers., keywords: ["interest rates", "taux directeurs", FOMC, "bond yields", "dette publique", "French debt", "budget 2027"]}
+  - {sector: Real Estate, channel: Property values and financing costs depend on interest rates., keywords: ["interest rates", "taux d’intérêt", mortgage]}
+  - {sector: Consumer Discretionary, channel: Luxury and car makers depend on export demand and trade terms., keywords: [tariff, tariffs, "droits de douane", luxury, luxe, automobile, carmakers, "Chinese economy", "économie chinoise"]}
+  - {sector: Industrials, channel: Defence, aerospace and infrastructure orders., keywords: [defence, défense, rearmament, réarmement, "military spending", Airbus, ferroviaire]}
+  - {sector: Information Technology, channel: Demand for chips and technology services., keywords: [semiconductor, semiconductors, "semi-conducteurs", chips, AI, "intelligence artificielle"]}
+  - {sector: Utilities, channel: Power prices and energy policy., keywords: [nuclear, nucléaire, "electricity prices", électricité]}
+  - {sector: Materials, channel: Demand and trade terms for steel and industrial materials., keywords: [steel, acier, aluminium]}
+  - {sector: Healthcare, channel: Drug pricing and health policy., keywords: ["drug prices", médicament, médicaments, pharmaceutical]}
+  - {sector: Communication Services, channel: Telecom and media regulation., keywords: [telecom, télécoms]}

@@ -12,12 +12,14 @@ const PRIMARY = [
   { href: '/intelligence', label: "Today's Intelligence", short: 'Today', icon: Newspaper },
   { href: '/radar', label: 'Probability Radar', short: 'Radar', icon: Target },
   { href: '/history', label: 'Historical Echoes', short: 'History', icon: History },
+  { href: '/coverage', label: 'Stocks in the News', short: 'Stocks', icon: LineChart },
   { href: '/markets', label: 'Market Impact', short: 'Markets', icon: LineChart },
   { href: '/scenarios', label: 'Economic Scenarios', short: 'Scenarios', icon: GitBranch },
   { href: '/tracker', label: 'Prediction Tracker', short: 'Tracker', icon: Gauge },
 ]
 
 const SECONDARY = [
+  { href: '/france/news', label: 'French news', icon: Newspaper },
   { href: '/themes', label: 'Themes', icon: Compass },
   { href: '/france', label: 'France 2027 module', icon: Flag },
   { href: '/methodology', label: 'Methodology', icon: BookOpen },
@@ -45,7 +47,7 @@ export function AppNav() {
           <Link href="/" className="flex shrink-0 items-center gap-2">
             <Activity size={16} className="text-sys-text" aria-hidden />
             <span className="text-[14px] font-medium tracking-tight text-sys-text">Meridian</span>
-            <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-sys-dim">Economic intelligence</span>
+            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-sys-dim">Economic intelligence</span>
           </Link>
           <nav aria-label="Main" className="hidden lg:flex flex-1 items-center gap-1 overflow-x-auto">
             {PRIMARY.slice(1).map(({ href, short, label }) => (
@@ -73,13 +75,13 @@ export function AppNav() {
           {MOBILE.map(({ href, short, icon: Icon }) => {
             const active = isActive(pathname, href)
             return (
-              <Link key={href} href={href} className={`flex flex-col items-center gap-1 py-2 text-[10px] ${active ? 'text-sys-text' : 'text-sys-dim'}`} aria-current={active ? 'page' : undefined}>
+              <Link key={href} href={href} className={`flex flex-col items-center gap-1 py-2 text-[11px] ${active ? 'text-sys-text' : 'text-sys-dim'}`} aria-current={active ? 'page' : undefined}>
                 <Icon size={18} aria-hidden />
                 {short}
               </Link>
             )
           })}
-          <button onClick={() => setOpen(true)} className="flex flex-col items-center gap-1 py-2 text-[10px] text-sys-dim" aria-label="More sections">
+          <button onClick={() => setOpen(true)} className="flex flex-col items-center gap-1 py-2 text-[11px] text-sys-dim" aria-label="More sections">
             <MoreHorizontal size={18} aria-hidden />
             More
           </button>

@@ -224,14 +224,14 @@ async def extract_news_ai(db: Session = Depends(get_db)):
     Run Groq extraction on up to 20 recent articles that have not been analysed yet and store the results.
     Only article title + snippet is sent to Groq — no user/portfolio data.
     """
-    from services.groq_extractor import groq_available, run_extraction, _MODEL
+    from services.groq_extractor import PROVIDER_LABEL, groq_available, run_extraction, _MODEL
 
     if not groq_available():
-        return {"error": "GROQ_API_KEY not configured", "available": False}
+        return {"error": "Set OLLAMA_MODEL or GROQ_API_KEY in backend/.env", "available": False}
     result = await run_extraction(db, limit=20)
     return {
         **result,
-        "model": f"{_MODEL} (Groq)",
+        "model": f"{_MODEL} ({PROVIDER_LABEL})",
         "disclaimer": "AI extraction. Verify claims against primary sources.",
     }
 

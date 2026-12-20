@@ -67,7 +67,7 @@ function ShockSlider({
         className="w-full"
         style={{ accentColor: '#F5F5F5' }}
       />
-      <div className="flex justify-between mt-0.5 font-mono text-[9px]" style={{ color: '#3a3a3a' }}>
+      <div className="flex justify-between mt-0.5 font-mono text-[11px]" style={{ color: '#808080' }}>
         <span>{min}{unit}</span>
         <span>{max}{unit}</span>
       </div>
@@ -147,14 +147,14 @@ export default function StressTestPage() {
           </div>
         )}
 
-        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
           HYPOTHETICAL STRESS INPUTS — NOT A FORECAST. IMPACT = Σ(WEIGHT × SENSITIVITY × SHOCK).
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Shock inputs */}
           <div className="p-5" style={{ border: '1px solid #262626', background: '#101010' }}>
-            <div className="font-mono text-[10px] tracking-widest uppercase mb-5" style={{ color: '#606060' }}>
+            <div className="font-mono text-[11px] tracking-widest uppercase mb-5" style={{ color: '#8c8c8c' }}>
               SHOCK INPUTS
             </div>
             <div className="space-y-5">
@@ -213,7 +213,7 @@ export default function StressTestPage() {
               ) : 'RUN STRESS TEST'}
             </button>
             {!portfolio && (
-              <p className="mt-2 font-mono text-[10px] text-center" style={{ color: '#FF9500' }}>
+              <p className="mt-2 font-mono text-[11px] text-center" style={{ color: '#FF9500' }}>
                 NO PORTFOLIO — GO TO PORTFOLIO SCREEN
               </p>
             )}
@@ -226,10 +226,10 @@ export default function StressTestPage() {
                 {/* P&L summary */}
                 <div className="p-5" style={{ border: '1px solid #262626', background: '#101010' }}>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>
+                    <span className="font-mono text-[11px] tracking-widest uppercase" style={{ color: '#8c8c8c' }}>
                       PORTFOLIO P&amp;L
                     </span>
-                    <span className="font-mono text-[10px] tracking-wide" style={{ color: '#3a3a3a' }}>
+                    <span className="font-mono text-[11px] tracking-wide" style={{ color: '#808080' }}>
                       DETERMINISTIC · LINEAR FACTOR
                     </span>
                   </div>
@@ -255,7 +255,7 @@ export default function StressTestPage() {
                       ['METHOD', result.methodology, '#929292'],
                     ] as [string, string, string][]).map(([label, val, color]) => (
                       <div key={label}>
-                        <div className="font-mono text-[9px] tracking-widest mb-1" style={{ color: '#606060' }}>
+                        <div className="font-mono text-[11px] tracking-widest mb-1" style={{ color: '#8c8c8c' }}>
                           {label}
                         </div>
                         <div className="font-mono text-[11px]" style={{ color }}>
@@ -269,7 +269,7 @@ export default function StressTestPage() {
                 {/* Holding contributions chart */}
                 {holdingChart.length > 0 && (
                   <div className="p-5" style={{ border: '1px solid #262626', background: '#101010' }}>
-                    <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+                    <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
                       HOLDING CONTRIBUTIONS
                     </div>
                     <div style={{ height: 220 }}>
@@ -277,7 +277,7 @@ export default function StressTestPage() {
                         <BarChart data={holdingChart} layout="vertical" margin={{ left: 4, right: 8 }}>
                           <XAxis
                             type="number"
-                            tick={{ fill: '#606060', fontSize: 10, fontFamily: 'monospace' }}
+                            tick={{ fill: '#8c8c8c', fontSize: 11, fontFamily: 'monospace' }}
                             unit="%"
                             axisLine={false}
                             tickLine={false}
@@ -285,7 +285,7 @@ export default function StressTestPage() {
                           <YAxis
                             type="category"
                             dataKey="symbol"
-                            tick={{ fill: '#606060', fontSize: 10, fontFamily: 'monospace' }}
+                            tick={{ fill: '#8c8c8c', fontSize: 11, fontFamily: 'monospace' }}
                             width={60}
                             axisLine={false}
                             tickLine={false}
@@ -316,7 +316,7 @@ export default function StressTestPage() {
                 {/* Sector contributions chart */}
                 {sectorChart.length > 0 && (
                   <div className="p-5" style={{ border: '1px solid #262626', background: '#101010' }}>
-                    <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+                    <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
                       SECTOR CONTRIBUTIONS
                     </div>
                     <div style={{ height: 160 }}>
@@ -324,7 +324,7 @@ export default function StressTestPage() {
                         <BarChart data={sectorChart} layout="vertical" margin={{ left: 4, right: 8 }}>
                           <XAxis
                             type="number"
-                            tick={{ fill: '#606060', fontSize: 10, fontFamily: 'monospace' }}
+                            tick={{ fill: '#8c8c8c', fontSize: 11, fontFamily: 'monospace' }}
                             unit="%"
                             axisLine={false}
                             tickLine={false}
@@ -332,7 +332,7 @@ export default function StressTestPage() {
                           <YAxis
                             type="category"
                             dataKey="sector"
-                            tick={{ fill: '#606060', fontSize: 10, fontFamily: 'monospace' }}
+                            tick={{ fill: '#8c8c8c', fontSize: 11, fontFamily: 'monospace' }}
                             width={90}
                             axisLine={false}
                             tickLine={false}
@@ -361,14 +361,14 @@ export default function StressTestPage() {
                 )}
 
                 {/* Disclaimer */}
-                <div className="font-mono text-[9px] px-1" style={{ color: '#3a3a3a' }}>
+                <div className="font-mono text-[11px] px-1" style={{ color: '#808080' }}>
                   {result.disclaimer}
                 </div>
               </>
             ) : (
               <div
                 className="p-8 text-center font-mono text-[11px]"
-                style={{ border: '1px solid #262626', color: '#606060' }}
+                style={{ border: '1px solid #262626', color: '#8c8c8c' }}
               >
                 CONFIGURE SHOCKS AND CLICK RUN STRESS TEST TO SEE RESULTS
               </div>

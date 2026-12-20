@@ -24,10 +24,10 @@ export function FranceNav() {
         <div className="flex items-center gap-3 pt-3">
           <span className="sys-label">France 2027 module</span>
           {STATIC_MODE && (
-            <span className="font-mono text-[10px] uppercase tracking-wider text-sys-dim">Read-only snapshot · demo portfolio only</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-sys-dim">Read-only snapshot · demo portfolio only</span>
           )}
         </div>
-        <nav aria-label="France module" className="-mx-1 flex gap-1 overflow-x-auto py-2">
+        <nav aria-label="France module" className="-mx-1 flex flex-wrap gap-1 py-2">
           {ITEMS.map(i => {
             const active = i.href === '/france' ? pathname === '/france' : pathname.startsWith(i.href)
             return (

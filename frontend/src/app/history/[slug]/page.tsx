@@ -59,7 +59,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
       <Section title="Summary"><p className="max-w-3xl text-[15px] leading-[1.7] text-[#e5e5e5]">{c.summary}</p></Section>
       {c.key_facts && c.key_facts.length > 0 && (
         <Section title="Key facts">
-          <div className="max-w-xl">{c.key_facts.map(k => <KV key={k.label} k={k.label} v={<span className="font-sans">{k.value}{k.citation && <a href={`#ref-${k.citation}`} className="ml-1 font-mono text-[10px] text-sys-dim">[{refNum[k.citation]}]</a>}</span>} />)}</div>
+          <div className="max-w-xl">{c.key_facts.map(k => <KV key={k.label} k={k.label} v={<span className="font-sans">{k.value}{k.citation && <a href={`#ref-${k.citation}`} className="ml-1 font-mono text-[11px] text-sys-dim">[{refNum[k.citation]}]</a>}</span>} />)}</div>
         </Section>
       )}
       {GLANCE.map(sec)}
@@ -101,7 +101,21 @@ export default function CasePage({ params }: { params: { slug: string } }) {
         <div className="mt-3 flex flex-wrap gap-2"><EvidenceBadge level={c.evidence_overall} /></div>
       </PageHeader>
       <DraftNotice review={c.review} />
+      {c.image && (
+        <figure className="mb-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={c.image.url} alt={c.image.caption} className="max-h-[360px] w-full rounded-md object-cover" />
+          <figcaption className="mt-1.5 text-[11px] text-sys-dim">{c.image.caption}. <ExtLink href={c.image.page}>{c.image.credit}, {c.image.license}</ExtLink></figcaption>
+        </figure>
+      )}
       <Layers glance={glance} investor={investor} research={research} />
+      {c.reading && c.reading.length > 0 && (
+        <Section title="Further reading">
+          <ul className="grid list-disc gap-1.5 pl-5 text-[13px] text-sys-muted">
+            {c.reading.map(r => <li key={r.url}><ExtLink href={r.url}>{r.title}</ExtLink></li>)}
+          </ul>
+        </Section>
+      )}
       {refsBlock}
     </div>
   )

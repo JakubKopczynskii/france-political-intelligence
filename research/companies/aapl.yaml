@@ -1,0 +1,71 @@
+ticker: AAPL
+series: aapl
+name: Apple Inc.
+exchange: NASDAQ
+currency: USD
+benchmarks: {primary: spx, sector: ndx, other: []}
+factors: [ndx, us_10y, usdcny, vix]
+factor_rationale: >
+  NASDAQ-100 for the market Apple trades with, the US 10-year yield for valuation, USD/CNY because China is both a
+  manufacturing base and a large market, and the VIX for risk appetite. Chosen for Apple specifically.
+summary: >
+  Sells iPhones, Macs and other hardware plus a growing Services business. It makes its products mainly through
+  contract manufacturers in Asia and sells them worldwide, so trade policy and China demand matter in both directions.
+exposures:
+  - channel: china_demand
+    mechanism: "Weak Chinese consumer demand or share loss to local brands reduces iPhone, Mac and iPad sales in Greater China."
+    direction_hint: adverse
+    confidence: high
+    evidence:
+      - {fact: "Greater China net sales were $82.4bn in fiscal 2026, up 28%, about 17% of $478.8bn total.", url: "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm", as_of: "FY2026 (to 26 Sep 2026)", status: verified_secondary}
+      - {fact: "In January 2019 Apple cut its quarterly revenue guidance to about $84bn, saying the shortfall was mainly iPhone revenue in Greater China.", url: "https://www.apple.com/newsroom/2019/01/letter-from-tim-cook-to-apple-investors/", as_of: "2019-01-02", status: verified_primary}
+    evidence_against: ["Greater China was Apple's fastest-growing segment in fiscal 2026, so the exposure is currently working in its favour."]
+    missing: ["Share of iPhone units in China versus rival brands.", "Segment operating margin by region."]
+  - channel: tariffs
+    mechanism: "Import duties on China, India and Vietnam, where Apple's products are assembled, raise costs or prices; retaliation can hit sales."
+    direction_hint: adverse
+    confidence: medium
+    evidence:
+      - {fact: "When the US announced reciprocal tariffs on 2 April 2025 (34% for China on top of an existing 20%; 46% for Vietnam; 26% for India), Apple shares fell sharply the next day.", url: "https://www.macrumors.com/2025/04/02/apple-stock-trump-tariffs/", as_of: "2025-04-02", status: verified_secondary}
+    evidence_against: ["Exemptions and later rate changes have altered the effective cost; the current effective tariff rate on Apple is not established here."]
+    missing: ["Apple's own estimate of tariff costs (earnings calls).", "Share of US-bound iPhones assembled in India and Vietnam."]
+  - channel: us_china_trade
+    mechanism: "Escalation between the US and China affects both manufacturing and the Chinese market for Apple at the same time."
+    direction_hint: adverse
+    confidence: medium
+    evidence:
+      - {fact: "Apple fell 2.4% on 10 May 2019 in a five-day slide after the US announced higher tariffs on Chinese goods; the AP noted several companies with large China revenue fell.", url: "https://www.pbs.org/newshour/economy/stocks-plummet-on-fears-of-u-s-china-trade-war", as_of: "2019-05", status: verified_secondary}
+    evidence_against: []
+    missing: ["Quantified supply-chain share located in China."]
+  - channel: antitrust_regulation
+    mechanism: "Rulings or rules on the App Store and platform practices can cut fees or force changes to services revenue."
+    direction_hint: adverse
+    confidence: medium
+    evidence:
+      - {fact: "Services net sales were $123.3bn in fiscal 2026, about 26% of revenue.", url: "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm", as_of: "FY2026", status: verified_secondary}
+      - {fact: "The US Justice Department and 16 state attorneys general sued Apple on 21 March 2024 alleging an illegal smartphone monopoly.", url: "https://www.nbcnewyork.com/news/business/money-report/doj-sues-apple-over-iphone-monopoly/", as_of: "2024-03-21", status: verified_secondary}
+    evidence_against: ["Only part of Services revenue depends on App Store fees; the split is not disclosed here."]
+    missing: ["App Store share of Services revenue.", "Status of the case."]
+  - channel: consumer_demand
+    mechanism: "iPhone is the largest product line, so household spending on phones drives results."
+    direction_hint: mixed
+    confidence: medium
+    evidence:
+      - {fact: "iPhone net sales were $254.1bn in fiscal 2026, about 53% of total.", url: "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm", as_of: "FY2026", status: verified_secondary}
+    evidence_against: []
+    missing: ["Replacement-cycle data."]
+  - channel: rates_valuation
+    mechanism: "Valuation multiples fall when long-term yields rise; consumer financing costs also matter for demand."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Measured sensitivity: see the factor model on this page."]
+  - channel: guidance_earnings
+    mechanism: "Quarterly guidance and demand commentary reset expectations."
+    direction_hint: mixed
+    confidence: medium
+    evidence:
+      - {fact: "On 17 February 2020 Apple said it would miss its March-quarter guidance because of iPhone supply constraints and weaker demand in China during the coronavirus outbreak.", url: "https://www.apple.com/newsroom/2020/02/investor-update-on-quarterly-guidance/", as_of: "2020-02-17", status: verified_primary}
+    evidence_against: []
+    missing: ["Next scheduled results date (check Apple investor relations)."]

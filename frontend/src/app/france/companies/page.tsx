@@ -23,7 +23,7 @@ function Spinner() {
 
 const fmt = (v: number | null) =>
   v === null || v === undefined ? (
-    <span style={{ color: '#3a3a3a' }}>—</span>
+    <span style={{ color: '#808080' }}>—</span>
   ) : (
     <span className="font-mono">{v.toFixed(0)}%</span>
   )
@@ -65,7 +65,7 @@ export default function CompaniesPage() {
           </div>
         )}
 
-        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
           REVENUE GEOGRAPHY: null = UNKNOWN, NOT ZERO. EXPOSURE DATA LABELLED SYNTHETIC WHERE APPLICABLE.
         </div>
 
@@ -93,7 +93,7 @@ export default function CompaniesPage() {
               background: '#101010',
               border: '1px solid #262626',
               borderRadius: '2px',
-              color: sector ? '#F5F5F5' : '#606060',
+              color: sector ? '#F5F5F5' : '#8c8c8c',
               appearance: 'none',
             }}
           >
@@ -102,13 +102,13 @@ export default function CompaniesPage() {
               <option key={s} value={s}>{s.toUpperCase()}</option>
             ))}
           </select>
-          <span className="font-mono text-[10px] self-center" style={{ color: '#3a3a3a' }}>
+          <span className="font-mono text-[11px] self-center" style={{ color: '#808080' }}>
             {filtered.length}/{companies.length}
           </span>
         </div>
 
         {loading ? (
-          <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+          <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
             <Spinner />
             <span className="font-mono text-[11px] tracking-widest uppercase">LOADING</span>
           </div>
@@ -119,8 +119,8 @@ export default function CompaniesPage() {
                 {['TICKER', 'NAME', 'SECTOR', 'SUBSECTOR', 'FR%', 'EU%', 'DATA'].map((h) => (
                   <th
                     key={h}
-                    className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase pr-4"
-                    style={{ color: '#606060' }}
+                    className="text-left pb-2 font-mono text-[11px] tracking-widest uppercase pr-4"
+                    style={{ color: '#8c8c8c' }}
                   >
                     {h}
                   </th>
@@ -143,10 +143,10 @@ export default function CompaniesPage() {
                   <td className="py-2.5 pr-4 text-[13px]" style={{ color: '#929292' }}>
                     {c.name}
                   </td>
-                  <td className="py-2.5 pr-4 text-[12px]" style={{ color: '#606060' }}>
+                  <td className="py-2.5 pr-4 text-[12px]" style={{ color: '#8c8c8c' }}>
                     {c.sector}
                   </td>
-                  <td className="py-2.5 pr-4 text-[12px]" style={{ color: '#3a3a3a' }}>
+                  <td className="py-2.5 pr-4 text-[12px]" style={{ color: '#808080' }}>
                     {c.subsector ?? '—'}
                   </td>
                   <td className="py-2.5 pr-4 font-mono text-[12px]" style={{ color: '#929292' }}>
@@ -157,11 +157,11 @@ export default function CompaniesPage() {
                   </td>
                   <td className="py-2.5 pr-4">
                     {c.is_synthetic_exposure ? (
-                      <span className="font-mono text-[9px] tracking-wide uppercase px-1.5 py-0.5" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+                      <span className="font-mono text-[11px] tracking-wide uppercase px-1.5 py-0.5" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
                         SYNTH
                       </span>
                     ) : (
-                      <span className="font-mono text-[9px] tracking-wide uppercase px-1.5 py-0.5" style={{ color: '#34C759', border: '1px solid #1a2a1a' }}>
+                      <span className="font-mono text-[11px] tracking-wide uppercase px-1.5 py-0.5" style={{ color: '#34C759', border: '1px solid #1a2a1a' }}>
                         SRC
                       </span>
                     )}
@@ -193,16 +193,16 @@ export default function CompaniesPage() {
                 <h2 className="text-[16px] font-medium mt-0.5" style={{ color: '#F5F5F5' }}>
                   {selected.name}
                 </h2>
-                <div className="font-mono text-[11px] mt-0.5" style={{ color: '#606060' }}>
+                <div className="font-mono text-[11px] mt-0.5" style={{ color: '#8c8c8c' }}>
                   {selected.sector}
                 </div>
               </div>
-              <button onClick={() => setSelected(null)} style={{ color: '#606060' }}>
+              <button onClick={() => setSelected(null)} style={{ color: '#8c8c8c' }}>
                 <X size={16} />
               </button>
             </div>
             {selected.is_synthetic_exposure && (
-              <div className="mb-4 font-mono text-[10px] tracking-widest uppercase px-2 py-1.5" style={{ color: '#606060', border: '1px solid #262626' }}>
+              <div className="mb-4 font-mono text-[11px] tracking-widest uppercase px-2 py-1.5" style={{ color: '#8c8c8c', border: '1px solid #262626' }}>
                 SYNTHETIC EXPOSURE DATA
               </div>
             )}
@@ -218,13 +218,13 @@ export default function CompaniesPage() {
                 ['REVENUE SOURCE', selected.revenue_source ?? '—'],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <div style={{ color: '#606060' }}>{k}</div>
+                  <div style={{ color: '#8c8c8c' }}>{k}</div>
                   <div className="mt-0.5" style={{ color: '#F5F5F5' }}>{v}</div>
                 </div>
               ))}
             </div>
             {selected.data_quality_note && (
-              <div className="mt-4 font-mono text-[10px]" style={{ color: '#3a3a3a' }}>
+              <div className="mt-4 font-mono text-[11px]" style={{ color: '#808080' }}>
                 {selected.data_quality_note}
               </div>
             )}

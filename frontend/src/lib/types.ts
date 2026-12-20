@@ -1,3 +1,4 @@
+import type { StoryInsight } from './meridian/types'
 export interface HealthResponse {
   status: string
   version: string
@@ -56,6 +57,7 @@ export interface Article {
   is_synthetic: boolean
   information_type: string
   event_id: number | null
+  story?: StoryInsight | null
 }
 
 export interface Event {

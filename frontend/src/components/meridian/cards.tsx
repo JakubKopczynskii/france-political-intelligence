@@ -14,18 +14,21 @@ export function StoryRow({ s, categories, themeTitles }: { s: Story; categories:
           : <Pill title="Reported by a publisher: a claim, not a verified fact">Reported</Pill>}
       </div>
       <h3 className="text-[15px] font-medium leading-snug text-sys-text">
-        <ExtLink href={s.url}>{s.title}</ExtLink>
+        {s.story
+          ? <Link href={`/intelligence/story?id=${s.id}`} className="hover:underline">{s.title}</Link>
+          : <ExtLink href={s.url}>{s.title}</ExtLink>}
       </h3>
       {s.summary && !s.summary.trim().toLowerCase().startsWith(s.title.trim().toLowerCase()) && <p className="mt-1.5 text-[13px] leading-relaxed text-sys-muted">{s.summary}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {s.categories.slice(0, 2).map(c => <Pill key={c}>{categories[c] ?? c}</Pill>)}
         {s.regions.map(r => <Pill key={r}>{r}</Pill>)}
         {s.themes.map(t => (
-          <Link key={t} href={`/themes/${t}`} className="font-mono text-[10px] uppercase tracking-wider text-[#7db6f5] hover:underline">
+          <Link key={t} href={`/themes/${t}`} className="font-mono text-[11px] uppercase tracking-wider text-[#7db6f5] hover:underline">
             → {themeTitles?.[t] ?? t}
           </Link>
         ))}
-        <span className="ml-auto font-mono text-[10px] text-sys-dim" title={Object.entries(s.significance_parts).map(([k, v]) => `${k}: ${v}`).join('\n')}>
+        {s.story && <span className="text-[11px] text-sys-muted"><ExtLink href={s.url}>source</ExtLink></span>}
+        <span className="ml-auto font-mono text-[11px] text-sys-dim" title={Object.entries(s.significance_parts).map(([k, v]) => `${k}: ${v}`).join('\n')}>
           significance {Math.round(s.significance)}
         </span>
       </div>
@@ -43,7 +46,7 @@ export function ThemeTile({ t }: { t: ThemeCard }) {
     <Card href={`/themes/${t.slug}`} className="flex h-full flex-col">
       <div className="mb-2 flex items-center gap-2">
         {t.regions.map(r => <Pill key={r}>{r}</Pill>)}
-        {t.n_stories > 0 && <span className="font-mono text-[10px] text-sys-dim">{t.n_stories} new item{t.n_stories > 1 ? 's' : ''}</span>}
+        {t.n_stories > 0 && <span className="font-mono text-[11px] text-sys-dim">{t.n_stories} new item{t.n_stories > 1 ? 's' : ''}</span>}
       </div>
       <h3 className="text-[15px] font-medium leading-snug text-sys-text">{t.short_title}</h3>
       <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-sys-muted">{t.at_a_glance}</p>
@@ -68,18 +71,18 @@ export function ForecastRow({ f }: { f: Forecast }) {
         <Pill>{f.horizon}</Pill>
         {f.experimental && <Pill tone="warning" title="Does not beat its baseline in backtests">Experimental</Pill>}
         {f.status && f.status !== 'open' && <Pill tone="strong">{f.status}</Pill>}
-        <span className="ml-auto font-mono text-[10px] text-sys-dim">{f.forecast_id}</span>
+        <span className="ml-auto font-mono text-[11px] text-sys-dim">{f.forecast_id}</span>
       </div>
       <div className="flex items-start gap-4">
         <p className="flex-1 text-[14px] leading-snug text-sys-text">{f.question}</p>
         <div className="text-right">
           <div className="font-mono text-[22px] leading-none text-sys-text">{fmtProb(f.probability)}</div>
-          {moved !== null && <div className="mt-1 font-mono text-[10px] text-sys-dim">{fmtChange(moved * 100, 'pp', 0)} since first</div>}
+          {moved !== null && <div className="mt-1 font-mono text-[11px] text-sys-dim">{fmtChange(moved * 100, 'pp', 0)} since first</div>}
         </div>
       </div>
       <div className="mt-3"><ProbBar p={f.probability} baseline={f.baseline?.probability} /></div>
       <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-sys-dim">
-        <span>Baseline {fmtProb(f.baseline?.probability)} <span className="text-[#4a4a4a]">(tick)</span></span>
+        <span>Baseline {fmtProb(f.baseline?.probability)} <span className="text-sys-dim">(tick)</span></span>
         <span>Resolves by {fmtDate(f.resolution_deadline)}</span>
       </div>
     </Link>
@@ -107,20 +110,20 @@ export function SeriesTile({ s, compact = false }: { s: SeriesEntry; compact?: b
         <div>
           {derived ? (
             <div className="font-mono text-[18px] leading-none text-sys-text" title="Licence allows changes only, not levels">
-              {fmtChange(s.change_1m, s.change_unit)}<span className="ml-1 text-[10px] text-sys-dim">1m</span>
+              {fmtChange(s.change_1m, s.change_unit)}<span className="ml-1 text-[11px] text-sys-dim">1m</span>
             </div>
           ) : (
             <div className="font-mono text-[18px] leading-none text-sys-text">{fmtValue(s.value, s.unit)}</div>
           )}
           {!compact && (
-            <div className="mt-1.5 font-mono text-[10px] text-sys-dim">
+            <div className="mt-1.5 font-mono text-[11px] text-sys-dim">
               {!derived && <>1m {fmtChange(s.change_1m, s.change_unit)} · </>}1y {fmtChange(s.change_1y, s.change_unit)}
             </div>
           )}
         </div>
         <Sparkline points={pts.slice(-60)} label={s.label} width={compact ? 70 : 90} height={28} />
       </div>
-      <div className="mt-1.5 font-mono text-[10px] text-sys-dim">{fmtDate(s.last_date)}</div>
+      <div className="mt-1.5 font-mono text-[11px] text-sys-dim">{fmtDate(s.last_date)}</div>
     </div>
   )
 }

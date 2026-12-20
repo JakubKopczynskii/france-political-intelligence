@@ -34,7 +34,7 @@ function ImpactRow({ label, value, unit }: { label: string; value: number; unit:
   const positive = value >= 0
   return (
     <div className="flex justify-between items-center py-2" style={{ borderBottom: '1px solid #1a1a1a' }}>
-      <span className="font-mono text-[10px] tracking-wide uppercase" style={{ color: '#606060' }}>{label}</span>
+      <span className="font-mono text-[11px] tracking-wide uppercase" style={{ color: '#8c8c8c' }}>{label}</span>
       <span
         className="font-mono text-[12px]"
         style={{ color: positive ? '#34C759' : '#FF3B30' }}
@@ -63,7 +63,7 @@ export default function ECBPage() {
       <Header title="ECB Module" showDemoLabel />
 
       <div className="flex-1 p-6 overflow-auto">
-        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
           HYPOTHETICAL PROFILES — NOT PREDICTIONS. SCENARIO EXERCISE AROUND ECB LEADERSHIP SUCCESSION.
           NO SUCCESSOR IS ASSUMED OR NAMED. THIS MODULE IS SEPARATE FROM FRENCH POLITICAL SCENARIOS.
         </div>
@@ -76,12 +76,12 @@ export default function ECBPage() {
 
         {/* Scenario grid */}
         <div className="mb-8">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-4" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-4" style={{ color: '#8c8c8c' }}>
             LAGARDE SUCCESSION — POLICY PROFILE SCENARIOS
           </div>
 
           {loading ? (
-            <div className="flex items-center gap-2 py-8" style={{ color: '#606060' }}>
+            <div className="flex items-center gap-2 py-8" style={{ color: '#8c8c8c' }}>
               <Spinner />
               <span className="font-mono text-[11px] tracking-widest uppercase">LOADING</span>
             </div>
@@ -97,7 +97,7 @@ export default function ECBPage() {
                     <div className="text-[13px] font-medium capitalize" style={{ color: '#F5F5F5' }}>
                       {s.profile_name}
                     </div>
-                    <p className="text-[11px] mt-1 leading-relaxed" style={{ color: '#606060' }}>
+                    <p className="text-[11px] mt-1 leading-relaxed" style={{ color: '#8c8c8c' }}>
                       {s.description}
                     </p>
                   </div>
@@ -120,16 +120,16 @@ export default function ECBPage() {
 
         {/* Transmission channels */}
         <div>
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
             MONETARY POLICY TRANSMISSION CHANNELS
           </div>
           <table className="w-full">
             <thead>
               <tr style={{ borderBottom: '1px solid #262626' }}>
-                <th className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase pr-6" style={{ color: '#606060' }}>
+                <th className="text-left pb-2 font-mono text-[11px] tracking-widest uppercase pr-6" style={{ color: '#8c8c8c' }}>
                   CHANNEL
                 </th>
-                <th className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>
+                <th className="text-left pb-2 font-mono text-[11px] tracking-widest uppercase" style={{ color: '#8c8c8c' }}>
                   MECHANISM
                 </th>
               </tr>
@@ -140,7 +140,7 @@ export default function ECBPage() {
                   <td className="py-3 pr-6 font-mono text-[11px] whitespace-nowrap" style={{ color: '#F5F5F5' }}>
                     {c.channel}
                   </td>
-                  <td className="py-3 text-[13px]" style={{ color: '#606060' }}>
+                  <td className="py-3 text-[13px]" style={{ color: '#8c8c8c' }}>
                     {c.description}
                   </td>
                 </tr>

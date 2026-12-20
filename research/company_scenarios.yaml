@@ -1,0 +1,128 @@
+# Analytical scenario templates by channel. AI-assisted drafts for review. They describe possible developments and what
+# would confirm or rule them out; they carry no probabilities and no price targets. Company-specific evidence for and
+# against is attached from research/companies/*.yaml when a story is built.
+# kind: conditional = depends on a decision or event that has not happened; speculative = no known trigger.
+scenarios:
+  export_controls:
+    chain:
+      first_order: ["A new or tightened rule restricts which products can be sold to which countries, or requires a licence."]
+      second_order: ["The company redesigns products for the permitted market, writes down inventory, or stops shipments.", "Customers in the restricted market switch to local suppliers or stockpile before the rule bites."]
+      third_order: ["Competitors, including domestic ones in the restricted market, gain share and investment.", "Governments respond with their own supply-chain measures; earnings expectations are reset."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "The rule is narrower than feared or licences are granted quickly, so lost sales are small.", trigger: "Official clarification, licence approvals or a negotiated easing.", confirm: ["Company says licences are granted", "Guidance not cut"], invalidate: ["Further tightening is published"], timeframe: "Weeks to a quarter", implication: "The library has three NVIDIA export-control cases with first-day moves of about -5% to -8%; a narrower rule would likely reduce the loss."}
+      - {name: Central, kind: conditional, description: "A defined slice of sales is lost for several quarters and partly replaced elsewhere.", trigger: "The rule takes effect as written.", confirm: ["Company quantifies a charge or lost sales", "Customers re-route orders"], invalidate: ["Large new demand elsewhere is not visible in guidance"], timeframe: "One to four quarters", implication: "Effect depends on the share of revenue exposed; see the company's exposure figures."}
+      - {name: Downside, kind: conditional, description: "Controls widen to more products or countries, or the restricted market retaliates.", trigger: "A second rule, an allied rule or a retaliatory measure.", confirm: ["New Federal Register notices", "Retaliation announced"], invalidate: ["Rule withdrawn or narrowed"], timeframe: "Months", implication: "Several past episodes show stepwise tightening rather than a single shock."}
+      - {name: Tail risk, kind: speculative, description: "A near-total cut-off of trade in advanced chips between the US and China.", trigger: "No known trigger.", confirm: ["Broad bans on both sides"], invalidate: ["Negotiated settlement"], timeframe: "Unknown", implication: "Would affect the whole supply chain; not estimated here."}
+    watch:
+      - {type: scheduled, item: "Federal Register notices from the Bureau of Industry and Security", source: "https://www.federalregister.gov/agencies/industry-and-security-bureau"}
+      - {type: scheduled, item: "Company quarterly filings (10-Q, 8-K) for quantified effects", source: "https://www.sec.gov/edgar"}
+      - {type: conditional, item: "Retaliation or licence decisions announced by either government", source: null}
+  tariffs:
+    chain:
+      first_order: ["Import duties rise on goods the company makes, sources or sells."]
+      second_order: ["The company absorbs the cost, raises prices or shifts production; trading partners retaliate."]
+      third_order: ["Demand weakens as prices rise; supply chains reorganise over years; margins and guidance are revised."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "Tariffs are paused, cut or exempted for the company's products.", trigger: "A deal, an exemption or a court ruling.", confirm: ["Official notice of exemption"], invalidate: ["New tariff dates announced"], timeframe: "Days to months", implication: "In April 2025 a pause reversed a large part of the first reaction."}
+      - {name: Central, kind: conditional, description: "Tariffs stay for a period and the company absorbs part of the cost.", trigger: "Rates take effect as announced.", confirm: ["Company quantifies a tariff cost", "Margin guidance lowered"], invalidate: ["Exemptions appear"], timeframe: "Two to four quarters", implication: "Mercedes-Benz reported about 1.1 points of Cars margin lost to tariffs in 2025."}
+      - {name: Downside, kind: conditional, description: "Rates rise further or retaliation hits the company's sales in other markets.", trigger: "Escalation by either side.", confirm: ["Retaliatory tariffs", "New product lists"], invalidate: ["Talks produce a standstill"], timeframe: "Months", implication: "Windows of 30 to 90 days after past tariff shocks were weaker than the market for several of the observed cases."}
+      - {name: Tail risk, kind: speculative, description: "A broad collapse of trade between major blocs.", trigger: "No known trigger.", confirm: ["Multiple blocs raise rates at once"], invalidate: ["Rates reversed"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: scheduled, item: "US Trade Representative and Federal Register notices", source: "https://www.federalregister.gov/agencies/trade-representative-office-of-united-states"}
+      - {type: scheduled, item: "European Commission press releases on trade", source: "https://ec.europa.eu/commission/presscorner/"}
+      - {type: conditional, item: "Retaliation by the targeted country", source: null}
+  us_china_trade:
+    chain:
+      first_order: ["Escalation or de-escalation between the US and China changes tariffs, controls or market access."]
+      second_order: ["Companies with large China sales or Chinese manufacturing revalue; Chinese demand reacts to nationalist sentiment."]
+      third_order: ["Supply chains shift to other countries; Chinese competitors gain protected share."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "A truce lowers tariffs and controls.", trigger: "A signed agreement.", confirm: ["Official text published"], invalidate: ["Talks collapse"], timeframe: "Weeks to months", implication: "Not estimated; on 9 April 2025 a tariff pause lifted Apple and NVIDIA sharply in a single day."}
+      - {name: Central, kind: conditional, description: "Measures persist with periodic escalation and pauses.", trigger: "Status quo.", confirm: ["Alternating announcements"], invalidate: ["Comprehensive deal or break"], timeframe: "Quarters", implication: "Volatility around announcements; exposure differs by company."}
+      - {name: Downside, kind: conditional, description: "Broader controls and retaliation on rare earths, components or services.", trigger: "A new package from either side.", confirm: ["Export bans on inputs", "Customs delays"], invalidate: ["Standstill agreement"], timeframe: "Months", implication: "Both manufacturing and sales are exposed at once for Apple."}
+      - {name: Tail risk, kind: speculative, description: "A military or blockade crisis around Taiwan.", trigger: "No known trigger.", confirm: ["Military escalation"], invalidate: ["De-escalation"], timeframe: "Unknown", implication: "Would affect chip supply for all three companies; not estimated here."}
+    watch:
+      - {type: conditional, item: "Announcements by the White House, USTR or China's Ministry of Commerce", source: null}
+  china_demand:
+    chain:
+      first_order: ["Chinese consumer demand or local competition changes unit sales."]
+      second_order: ["The company adjusts prices, production and guidance."]
+      third_order: ["Share is lost or regained for several years; investment priorities shift."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "Demand recovers or new products sell well.", trigger: "Stimulus or successful launches.", confirm: ["Monthly sales data improve"], invalidate: ["Competitor price cuts"], timeframe: "Quarters", implication: "Greater China was Apple's fastest-growing segment in fiscal 2026."}
+      - {name: Central, kind: conditional, description: "Demand stays uneven with ongoing price competition.", trigger: "Status quo.", confirm: ["Flat or falling unit sales"], invalidate: ["Sharp recovery"], timeframe: "Quarters", implication: "Mercedes-Benz sold 19% fewer cars in China in 2025."}
+      - {name: Downside, kind: conditional, description: "Further weakness or a boycott.", trigger: "Property downturn deepens or political tension rises.", confirm: ["Company cuts guidance citing China"], invalidate: ["Official data improve"], timeframe: "Months", implication: "Mercedes-Benz's 2018 and 2024 warnings were followed by weaker-than-market windows at 90 days; Apple's two earnings shocks were not."}
+      - {name: Tail risk, kind: speculative, description: "Loss of market access.", trigger: "No known trigger.", confirm: ["Formal restrictions"], invalidate: ["Reversal"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: scheduled, item: "Monthly China car and phone sales data (industry associations)", source: null}
+      - {type: scheduled, item: "Company quarterly results and guidance", source: null}
+  ai_capex:
+    chain:
+      first_order: ["Expectations for AI infrastructure spending rise or fall, or a technology change alters how much computing is needed."]
+      second_order: ["Cloud and AI customers revise orders; suppliers revise guidance."]
+      third_order: ["Capacity investment, power demand and competition from custom chips and rivals change."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "Spending plans rise and new uses expand demand.", trigger: "Customer capex guidance increases.", confirm: ["Hyperscaler capex raised", "Order backlog grows"], invalidate: ["Capex cut"], timeframe: "Quarters", implication: "The May 2023 guidance shock is the strongest favourable case in the library."}
+      - {name: Central, kind: conditional, description: "Spending continues with more focus on cost efficiency.", trigger: "Status quo.", confirm: ["Capex in line"], invalidate: ["Sharp change in plans"], timeframe: "Quarters", implication: "Valuation, not demand, drives most day-to-day moves."}
+      - {name: Downside, kind: conditional, description: "Efficiency gains or weak returns reduce planned spending.", trigger: "Customers cut budgets or a cheaper technique spreads.", confirm: ["Capex cut", "Order delays"], invalidate: ["Orders accelerate"], timeframe: "Months", implication: "The January 2025 DeepSeek episode fell about 17% in one day."}
+      - {name: Tail risk, kind: speculative, description: "A sharp end to the investment cycle.", trigger: "No known trigger.", confirm: ["Several customers cut at once"], invalidate: ["Demand rebounds"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: scheduled, item: "Hyperscaler quarterly capex guidance", source: null}
+      - {type: scheduled, item: "NVIDIA quarterly results", source: "https://investor.nvidia.com/"}
+  taiwan_supply:
+    chain:
+      first_order: ["Geopolitical escalation or a natural or industrial disruption affects Taiwan-based chip manufacturing."]
+      second_order: ["Supply of advanced chips tightens; delivery times lengthen."]
+      third_order: ["Customers diversify suppliers; prices and capacity investment rise."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "Tension eases and capacity outside Taiwan grows.", trigger: "Diplomatic progress or new plants opening.", confirm: ["Plant ramp-up announced"], invalidate: ["Renewed tension"], timeframe: "Years", implication: "Not estimated."}
+      - {name: Central, kind: conditional, description: "Periodic tension without disruption.", trigger: "Status quo.", confirm: ["Headline risk only"], invalidate: ["Blockade or outage"], timeframe: "Ongoing", implication: "Not estimated."}
+      - {name: Downside, kind: conditional, description: "Disruption lasting weeks.", trigger: "Blockade, outage or sanctions.", confirm: ["Shipping disruption"], invalidate: ["Rapid resolution"], timeframe: "Weeks to months", implication: "Supply, not demand, would limit sales."}
+      - {name: Tail risk, kind: speculative, description: "Prolonged loss of Taiwan production.", trigger: "No known trigger.", confirm: ["Military conflict"], invalidate: ["Peaceful resolution"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: conditional, item: "Official statements and shipping notices around Taiwan", source: null}
+  antitrust_regulation:
+    chain:
+      first_order: ["A competition authority files, wins or settles a case, or a platform rule is adopted."]
+      second_order: ["The company must change app-store terms, fees or default settings."]
+      third_order: ["Services revenue growth and the cost of compliance change over several years."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "The case is dismissed or remedies are mild.", trigger: "Court ruling or settlement.", confirm: ["Dismissal"], invalidate: ["Appeal succeeds"], timeframe: "Years", implication: "Not estimated."}
+      - {name: Central, kind: conditional, description: "Long litigation with limited near-term effect.", trigger: "Status quo.", confirm: ["Procedural rulings"], invalidate: ["Early settlement"], timeframe: "Years", implication: "Apple fell about 4% on the day the 2024 suit was filed."}
+      - {name: Downside, kind: conditional, description: "Remedies change fees or force new distribution channels.", trigger: "Court order or regulatory decision.", confirm: ["Formal remedy"], invalidate: ["Overturned"], timeframe: "Years", implication: "Services is about a quarter of revenue."}
+      - {name: Tail risk, kind: speculative, description: "Structural separation of businesses.", trigger: "No known trigger.", confirm: ["Court-ordered breakup"], invalidate: ["Rejected"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: scheduled, item: "Court dockets and European Commission decisions", source: null}
+  ev_policy:
+    chain:
+      first_order: ["Governments change subsidies, duties on imported EVs or emissions rules."]
+      second_order: ["Prices and demand for EVs shift; Chinese exporters redirect volume; retaliation risk rises."]
+      third_order: ["Manufacturers change product and plant plans; margins on combustion and electric models change."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "Protection from low-priced rivals without retaliation.", trigger: "Duties on Chinese EVs without a Chinese response.", confirm: ["Duties in force", "No retaliation"], invalidate: ["Chinese counter-measures"], timeframe: "Quarters", implication: "Direction was ambiguous in the 2023 EU probe case."}
+      - {name: Central, kind: conditional, description: "Measures are modest and partly offset.", trigger: "Negotiated price undertakings.", confirm: ["Minimum prices agreed"], invalidate: ["Talks fail"], timeframe: "Quarters", implication: "Not estimated."}
+      - {name: Downside, kind: conditional, description: "Retaliation against European premium brands in China.", trigger: "Chinese measures on European goods.", confirm: ["Chinese duties on European cars"], invalidate: ["Talks"], timeframe: "Months", implication: "China is Mercedes-Benz's largest market by units."}
+      - {name: Tail risk, kind: speculative, description: "A trade conflict that closes the Chinese market.", trigger: "No known trigger.", confirm: ["Broad bans"], invalidate: ["Settlement"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: scheduled, item: "European Commission trade decisions", source: "https://ec.europa.eu/commission/presscorner/"}
+  guidance_earnings:
+    chain:
+      first_order: ["The company reports results or changes its outlook."]
+      second_order: ["Analysts revise estimates; investors reprice growth and margins."]
+      third_order: ["Cost programmes, capital allocation or strategy change."]
+    scenarios:
+      - {name: Upside, kind: conditional, description: "Results and guidance beat expectations.", trigger: "A scheduled report.", confirm: ["Guidance above consensus"], invalidate: ["Guidance in line or lower"], timeframe: "Days", implication: "May 2023 NVIDIA guidance is the strongest favourable case in the library."}
+      - {name: Central, kind: conditional, description: "Results are close to expectations.", trigger: "A scheduled report.", confirm: ["In-line figures"], invalidate: ["Large surprise"], timeframe: "Days", implication: "Most reports move shares by a few percent."}
+      - {name: Downside, kind: conditional, description: "Guidance is cut or a warning is issued.", trigger: "A report or ad hoc notice.", confirm: ["Lower outlook"], invalidate: ["Reaffirmed outlook"], timeframe: "Days", implication: "Adverse earnings events in the library fell about 2% to 10% on the first day."}
+      - {name: Tail risk, kind: speculative, description: "Accounting or regulatory problems.", trigger: "No known trigger.", confirm: ["Restatement"], invalidate: ["Clean audit"], timeframe: "Unknown", implication: "Not estimated here."}
+    watch:
+      - {type: scheduled, item: "Company investor-relations calendar", source: null}
+  corporate_governance:
+    chain:
+      first_order: ["The board or chief executive changes."]
+      second_order: ["Investors reassess strategy and execution risk."]
+      third_order: ["Strategy and hiring change over quarters."]
+    scenarios:
+      - {name: Central, kind: conditional, description: "The change is absorbed without a change in strategy.", trigger: "Status quo.", confirm: ["Strategy reaffirmed"], invalidate: ["Departures follow"], timeframe: "Months", implication: "One episode in the library; not generalisable."}
+    watch:
+      - {type: conditional, item: "Company filings on leadership changes", source: null}

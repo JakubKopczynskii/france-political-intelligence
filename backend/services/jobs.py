@@ -42,7 +42,9 @@ def sync_companies(db) -> int:
 
 
 # Feeds that no longer exist upstream. Disabled on start-up so older databases stop polling them.
-DEAD_FEEDS = {"https://feeds.reuters.com/reuters/businessNews"}  # discontinued by Reuters in 2020
+# Discontinued, or refusing automated readers (HTTP 403).
+DEAD_FEEDS = {"https://feeds.reuters.com/reuters/businessNews", "https://www.lesechos.fr/rss/rss_une.xml",
+              "https://services.lesechos.fr/rss/les-echos-economie.xml", "https://www.gouvernement.fr/flux-rss"}
 
 
 def retire_dead_feeds(db) -> int:
@@ -52,6 +54,53 @@ def retire_dead_feeds(db) -> int:
         row.health_status = "disabled"
     db.commit()
     return len(rows)
+
+
+# (source name, language, feed url)
+EXTRA_FEEDS = [
+    ("Franceinfo", "fr", "https://www.francetvinfo.fr/economie.rss"),
+    ("Franceinfo", "fr", "https://www.francetvinfo.fr/politique.rss"),
+    ("Le Figaro", "fr", "https://www.lefigaro.fr/rss/figaro_economie.xml"),
+    ("Le Figaro", "fr", "https://www.lefigaro.fr/rss/figaro_politique.xml"),
+    ("RFI", "fr", "https://www.rfi.fr/fr/%C3%A9conomie/rss"),
+    ("France 24", "en", "https://www.france24.com/en/france/rss"),
+    ("Politico Europe", "en", "https://www.politico.eu/feed/"),
+]
+
+
+def sync_feeds(db) -> int:
+    """Add the extra press feeds to an existing database (idempotent)."""
+    from models import Feed, Source
+    added = 0
+    for name, language, url in EXTRA_FEEDS:
+        if db.query(Feed).filter(Feed.feed_url == url).first():
+            continue
+        source = db.query(Source).filter(Source.name == name).first()
+        if source is None:
+            source = Source(name=name, url="https://" + url.split("/")[2], source_type="news",
+                            quality_tier=1, language=language)
+            db.add(source)
+            db.flush()
+        db.add(Feed(source_id=source.id, feed_url=url, health_status="unchecked"))
+        added += 1
+    db.commit()
+    return added
+
+
+def retag_articles(db) -> int:
+    """Re-apply the current tagging rules to stored articles (idempotent)."""
+    import json
+    from models import Article
+    from services.rss_ingestion import apply_topic_tags, is_off_topic, rank_score
+    changed = 0
+    for a in db.query(Article).filter(Article.is_synthetic == False).all():  # noqa: E712
+        tags = [] if is_off_topic(a.url, a.title) else apply_topic_tags(a.title or "", a.content_snippet or "")
+        score = rank_score(a.title or "", tags)
+        if json.dumps(tags) != a.topic_tags or score != a.relevance_score:
+            a.topic_tags, a.relevance_score = json.dumps(tags), score
+            changed += 1
+    db.commit()
+    return changed
 
 
 def restore_priors(db) -> None:
@@ -81,12 +130,26 @@ async def run_presidential_update() -> dict:
 async def run_ai_extraction() -> None:
     from services.groq_extractor import groq_available, run_extraction
     if not groq_available():
-        print("[jobs] AI extraction skipped — GROQ_API_KEY not set")
+        print("[jobs] AI extraction skipped — set OLLAMA_MODEL or GROQ_API_KEY in .env")
         return
     with SessionLocal() as db:
         result = await run_extraction(db, limit=30)
-        cache_guard.record_fetch(db, "ai_extraction", result["saved"])
+        # If every article failed, record an error so the next run today retries.
+        failed = result["processed"] and not result["saved"]
+        cache_guard.record_fetch(db, "ai_extraction", result["saved"], "error" if failed else "ok")
     print(f"[jobs] AI extraction: saved {result['saved']}/{result['processed']} articles")
+
+
+async def run_story_analysis() -> None:
+    from services import story_analysis
+    from services.groq_extractor import groq_available
+    if not groq_available():
+        return
+    with SessionLocal() as db:
+        result = await story_analysis.run(db, limit=40)
+        failed = result["processed"] and not result["saved"]
+        cache_guard.record_fetch(db, "story_analysis", result["saved"], "error" if failed else "ok")
+    print(f"[jobs] Story analysis: saved {result['saved']}/{result['processed']} articles")
 
 
 async def run_signal_blend() -> None:
@@ -176,6 +239,7 @@ async def _political_pipeline() -> None:
     await _guarded("presidential_polls", run_presidential_update)
     await _guarded("ai_extraction", run_ai_extraction)
     await _guarded("signal_blend", run_signal_blend)
+    await _guarded("story_analysis", run_story_analysis)
 
 
 async def run_due_jobs() -> None:

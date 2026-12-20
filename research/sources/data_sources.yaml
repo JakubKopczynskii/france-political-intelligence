@@ -66,7 +66,7 @@ sources:
     redistribution: full
   - id: yahoo-finance
     provider: Yahoo Finance (via the open-source yfinance library)
-    data_type: Equity index levels, gold futures
+    data_type: Equity index levels, gold futures, and prices of the three covered companies (NVDA, AAPL, MBG.DE)
     url: https://finance.yahoo.com/
     access: Unofficial API via yfinance
     licence: Yahoo terms restrict redistribution of its data
@@ -141,6 +141,46 @@ sources:
     attribution: "Source: U.S. Department of the Treasury"
     limitations: Lists actions; economic significance varies widely.
     redistribution: full
+  - id: publisher-rss
+    provider: Commercial publishers' public RSS feeds (BBC, CNBC, FT and others)
+    data_type: Headline, link and publication time
+    url: https://en.wikipedia.org/wiki/RSS
+    access: RSS
+    licence: Each publisher's website terms; only headline and link are shown
+    terms_status: to_verify
+    refresh: every run
+    attribution: "Publisher named on each item"
+    redistribution: headline_link
+  - id: company-newsrooms
+    provider: NVIDIA and Apple newsroom RSS feeds
+    data_type: Company press releases (headline, link, time)
+    url: https://nvidianews.nvidia.com/
+    access: RSS
+    licence: Each company's website terms; only headline and link are shown
+    terms_status: to_verify
+    refresh: every run
+    attribution: "Source: the company's newsroom"
+    redistribution: headline_link
+  - id: federal-register
+    provider: US Federal Register (Bureau of Industry and Security and US Trade Representative notices)
+    data_type: Official notices, including export-control rules (headline, link, time, official abstract)
+    url: https://www.federalregister.gov/
+    access: RSS from the public API (no key)
+    licence: US government work, public domain
+    terms_status: checked
+    refresh: every run
+    attribution: "Source: Federal Register"
+    redistribution: full
+  - id: eu-commission
+    provider: European Commission press corner (RSS)
+    data_type: Official statements (headline, link, time)
+    url: https://ec.europa.eu/commission/presscorner/
+    access: RSS
+    licence: European Commission reuse policy (reuse allowed with attribution)
+    terms_status: to_verify
+    refresh: every run
+    attribution: "Source: European Commission"
+    redistribution: headline_link
   - id: gdelt
     provider: The GDELT Project (DOC 2.0 API)
     data_type: Index of worldwide news coverage (headline, URL, publisher, time)

@@ -18,7 +18,7 @@ def _serialize_portfolio(p: Portfolio, holdings: list) -> dict:
     total_value = sum(h.market_value for h in holdings)
     sector_map: dict = {}
     for h in holdings:
-        s = h.sector or "Unknown"
+        s = h.sector or ("Cash" if h.symbol == "CASH" else "Unclassified")
         sector_map.setdefault(s, 0.0)
         sector_map[s] += h.market_value
 

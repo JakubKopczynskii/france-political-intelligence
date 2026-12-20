@@ -1,0 +1,78 @@
+ticker: MBG.DE
+series: mbg
+name: Mercedes-Benz Group AG
+exchange: Xetra (Deutsche Börse)
+currency: EUR
+benchmarks: {primary: dax, sector: exv5, other: [stoxx600]}
+factors: [dax, exv5, eurusd, usdcny, ea_10y_aaa, brent]
+factor_rationale: >
+  DAX for the home market, the STOXX Europe 600 Automobiles & Parts ETF for the sector, EUR/USD and USD/CNY for
+  its two largest export markets, the euro-area 10-year yield for financing, and Brent for energy and input costs.
+  Chosen for Mercedes-Benz specifically.
+summary: >
+  Premium carmaker producing mostly in Europe and selling worldwide. China is its largest single market by cars sold,
+  and the US adds both sales and local production, so Chinese demand, US tariffs and EU trade policy all matter.
+exposures:
+  - channel: china_demand
+    mechanism: "Weaker Chinese demand and local competition lower sales of high-margin vehicles in its biggest market."
+    direction_hint: adverse
+    confidence: high
+    evidence:
+      - {fact: "In 2025 Mercedes-Benz Cars sold about 551,900 vehicles in China (down 19%), roughly 31% of its 1,801,291 total (Cars units).", url: "https://group.mercedes-benz.com/company/news/sales-2025.html", as_of: "FY2025", status: verified_secondary}
+      - {fact: "In September 2024 the company cut its margin outlook, citing weaker Chinese consumption and the property downturn.", url: "https://www.euronews.com/business/2024/09/20/mercedes-benz-shares-fall-as-german-carmaker-lowers-full-year-outlook", as_of: "2024-09-19", status: verified_secondary}
+    evidence_against: ["Competition from Chinese brands and demand weakness are separate causes; sales data alone do not separate them."]
+    missing: ["Revenue by region (Cars unit shares overstate or understate revenue shares).", "Share of China sales that are locally produced."]
+  - channel: tariffs
+    mechanism: "US import duties on cars made in Europe raise costs or prices in a major market; US-built SUVs are exposed to Chinese duties."
+    direction_hint: adverse
+    confidence: medium
+    evidence:
+      - {fact: "North America was about 320,600 Cars units in 2025 (down 12%), about 18% of total.", url: "https://group.mercedes-benz.com/company/news/sales-2025.html", as_of: "FY2025", status: verified_secondary}
+      - {fact: "Cars adjusted return on sales was 5.0% in 2025, or 6.1% excluding tariffs, so tariffs cost about 1.1 percentage points of margin.", url: "https://group.mercedes-benz.com/investors/reports-news/annual-reports/2025/", as_of: "FY2025", status: verified_secondary}
+      - {fact: "In June 2018 Daimler cut its outlook because Chinese tariffs on US-built vehicles would hurt Mercedes SUVs made in Alabama.", url: "https://www.cnbc.com/2018/06/20/daimler-predicts-lower-2018-profits-blames-trade-war-and-emissions-clampdown.html", as_of: "2018-06-20", status: verified_secondary}
+    evidence_against: ["Local US production can offset part of the exposure; the share is not quantified here."]
+    missing: ["Share of US sales produced in Alabama.", "Current effective tariff rate."]
+  - channel: ev_policy
+    mechanism: "EU measures on Chinese EV imports, subsidies and emissions rules change how fast EVs grow and how Chinese rivals compete."
+    direction_hint: mixed
+    confidence: low
+    evidence:
+      - {fact: "The European Commission opened an anti-subsidy investigation into Chinese electric vehicles on 13 September 2023; it can lead to duties but does not guarantee them.", url: "https://www.cnbc.com/2023/09/13/eu-launches-anti-subsidy-probe-in-chinese-evs.html", as_of: "2023-09-13", status: verified_secondary}
+    evidence_against: ["Duties on Chinese EVs may also provoke Chinese retaliation that hurts European premium brands."]
+    missing: ["EV share of Mercedes-Benz sales.", "Exposure to Chinese retaliation."]
+  - channel: guidance_earnings
+    mechanism: "Profit warnings reset expectations for margins; results have been sensitive to China and tariffs."
+    direction_hint: mixed
+    confidence: medium
+    evidence:
+      - {fact: "Group adjusted EBIT was €8.2bn in 2025 versus €13.7bn in 2024; group revenue €132.2bn versus €145.6bn.", url: "https://group.mercedes-benz.com/investors/reports-news/annual-reports/2025/", as_of: "FY2025", status: verified_secondary}
+    evidence_against: []
+    missing: ["Next scheduled results date (check Mercedes-Benz investor relations)."]
+  - channel: rates_valuation
+    mechanism: "Vehicle financing costs and the discount rate applied to cyclical earnings depend on interest rates."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Measured sensitivity: see the factor model on this page."]
+  - channel: fx
+    mechanism: "A stronger euro lowers the euro value of dollar and yuan revenue."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Company hedging policy and quantified currency sensitivity."]
+  - channel: energy_costs
+    mechanism: "Energy prices raise European production and supplier costs."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Quantified energy cost share."]
+  - channel: taiwan_supply
+    mechanism: "Cars use many chips, so a shortage can limit production."
+    direction_hint: adverse
+    confidence: low
+    evidence: []
+    evidence_against: []
+    missing: ["Current chip inventory and sourcing."]

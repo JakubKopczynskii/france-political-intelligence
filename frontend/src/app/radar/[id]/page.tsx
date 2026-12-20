@@ -29,7 +29,7 @@ function List({ title, items }: { title: string; items?: string[] }) {
 
 function render(v: unknown): string {
   if (v === null || v === undefined) return '—'
-  if (typeof v === 'object') return JSON.stringify(v)
+  if (typeof v === 'object') return Object.entries(v).map(([k, x]) => `${k.replace(/_/g, ' ')}: ${x}`).join(' · ')
   return String(v)
 }
 

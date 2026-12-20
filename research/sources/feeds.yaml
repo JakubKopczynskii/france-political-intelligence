@@ -1,7 +1,7 @@
 # News feeds used by Today's Intelligence.
 # Policy: official public-sector sources first. Their releases are published facts
 # ("official_release"). Commercial publishers are only shown as headline + link
-# (see data_sources.yaml), and only via the optional GDELT discovery index.
+# (see data_sources.yaml), from their public RSS feeds or the optional GDELT discovery index.
 # Every feed below was checked to respond on 2026-12-12. GOV.UK feeds use the
 # news-and-communications stream so routine guidance pages are excluded (2026-12-13).
 feeds:
@@ -41,3 +41,79 @@ feeds:
     source_id: us-treasury
     regions: [US]
     kind: official
+
+  # Publishers: headline + link only (terms not individually reviewed). Checked to respond 2026-12-13.
+  # The Guardian, Euronews and Les Echos refuse automated readers, so they are not fetched.
+  - id: bbc
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/news/business/rss.xml
+    source_id: publisher-rss
+    regions: [UK]
+    kind: publisher
+  - id: bbc-world
+    publisher: BBC
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+    source_id: publisher-rss
+    regions: []
+    kind: publisher
+  - id: cnbc
+    publisher: CNBC
+    url: https://www.cnbc.com/id/20910258/device/rss/rss.html
+    source_id: publisher-rss
+    regions: [US]
+    kind: publisher
+  - id: cnbc-top
+    publisher: CNBC
+    url: https://www.cnbc.com/id/100003114/device/rss/rss.html
+    source_id: publisher-rss
+    regions: [US]
+    kind: publisher
+  - id: ft
+    publisher: Financial Times
+    url: https://www.ft.com/world?format=rss
+    source_id: publisher-rss
+    regions: []
+    kind: publisher
+  - id: politico
+    publisher: Politico Europe
+    url: https://www.politico.eu/feed/
+    source_id: publisher-rss
+    regions: [EU]
+    kind: publisher
+  - id: aljazeera
+    publisher: Al Jazeera
+    url: https://www.aljazeera.com/xml/rss/all.xml
+    source_id: publisher-rss
+    regions: []
+    kind: publisher
+  - id: dw
+    publisher: Deutsche Welle
+    url: https://rss.dw.com/rdf/rss-en-bus
+    source_id: publisher-rss
+    regions: []
+    kind: publisher
+  - id: france24
+    publisher: France 24
+    url: https://www.france24.com/en/business/rss
+    source_id: publisher-rss
+    regions: []
+    kind: publisher
+  - id: npr
+    publisher: NPR
+    url: https://feeds.npr.org/1017/rss.xml
+    source_id: publisher-rss
+    regions: [US]
+    kind: publisher
+  - id: marketwatch
+    publisher: MarketWatch
+    url: https://feeds.content.dowjones.io/public/rss/mw_topstories
+    source_id: publisher-rss
+    regions: [US]
+    kind: publisher
+
+  # Company and regulator sources for the NVDA / AAPL / MBG.DE coverage (added 2026-12-20; each responded when tested).
+  - {id: nvidia-newsroom, publisher: NVIDIA, url: "https://nvidianews.nvidia.com/releases.xml", source_id: company-newsrooms, regions: [US], kind: official}
+  - {id: apple-newsroom, publisher: Apple, url: "https://www.apple.com/newsroom/rss-feed.rss", source_id: company-newsrooms, regions: [US], kind: official}
+  - {id: bis-federal-register, publisher: US Bureau of Industry and Security (Federal Register), url: "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau", source_id: federal-register, regions: [US], kind: official}
+  - {id: ustr-federal-register, publisher: US Trade Representative (Federal Register), url: "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=trade-representative-office-of-united-states", source_id: federal-register, regions: [US], kind: official}
+  - {id: eu-commission-press, publisher: European Commission press corner, url: "https://ec.europa.eu/commission/presscorner/api/rss?language=en", source_id: eu-commission, regions: [EU], kind: official}

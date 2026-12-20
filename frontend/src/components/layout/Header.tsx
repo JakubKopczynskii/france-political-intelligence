@@ -24,8 +24,8 @@ export function Header({
     >
       <div className="flex items-center gap-4">
         <span
-          className="font-mono text-[10px] tracking-widest uppercase"
-          style={{ color: '#606060' }}
+          className="font-mono text-[11px] tracking-widest uppercase"
+          style={{ color: '#8c8c8c' }}
         >
           INTEL
         </span>
@@ -40,9 +40,9 @@ export function Header({
         </h1>
         {showDemoLabel && (
           <span
-            className="font-mono text-[10px] tracking-widest uppercase px-2 py-0.5"
+            className="font-mono text-[11px] tracking-widest uppercase px-2 py-0.5"
             style={{
-              color: '#606060',
+              color: '#8c8c8c',
               border: '1px solid #262626',
               borderRadius: '2px',
             }}
@@ -54,7 +54,7 @@ export function Header({
 
       <div className="flex items-center gap-4">
         {lastRefresh && (
-          <span className="font-mono text-[10px]" style={{ color: '#606060' }}>
+          <span className="font-mono text-[11px]" style={{ color: '#8c8c8c' }}>
             {new Date(lastRefresh).toLocaleTimeString()}
           </span>
         )}
@@ -68,7 +68,7 @@ export function Header({
               background: connected ? '#F5F5F5' : '#3a3a3a',
             }}
           />
-          <span className="font-mono text-[10px]" style={{ color: '#606060' }}>
+          <span className="font-mono text-[11px]" style={{ color: '#8c8c8c' }}>
             {connected ? 'SYS OK' : 'OFFLINE'}
           </span>
         </div>

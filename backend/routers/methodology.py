@@ -3,7 +3,8 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from database import get_db
-from services.groq_extractor import _MODEL as GROQ_MODEL
+from services.groq_extractor import PROVIDER, PROVIDER_LABEL, groq_available
+from services.groq_extractor import _MODEL as AI_MODEL
 from models import Article, Event, PoliticalScenario, StressTest, PriceCache, DataFetchLog
 
 router = APIRouter()
@@ -27,8 +28,8 @@ def get_methodology(db: Session = Depends(get_db)):
         "methodology_name": "France Political Intelligence MVP",
         "data_cutoff": "2024-11-08",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "ai_provider": "groq" if os.environ.get("GROQ_API_KEY") else "none",
-        "model": f"{GROQ_MODEL} (Groq)" if os.environ.get("GROQ_API_KEY") else "keyword_extractor_v0.1",
+        "ai_provider": PROVIDER if groq_available() else "none",
+        "model": f"{AI_MODEL} ({PROVIDER_LABEL})" if groq_available() else "keyword_extractor_v0.1",
         "data_summary": {
             "total_articles": article_count,
             "synthetic_articles": synthetic_count,
@@ -82,7 +83,7 @@ def get_methodology(db: Session = Depends(get_db)):
             f"Market prices fetched daily via Yahoo Finance — {live_prices_count} tickers cached today" if live_prices_count > 0 else "Market prices not yet fetched today — restart backend to trigger",
             "Scenario probabilities: fixed prior + presidential poll simulation + news extraction + Reddit + Google Trends, refreshed daily",
             "OAT–Bund spread is monthly (ECB); no free daily French yield source is used",
-            f"AI news extraction: {'active via Groq ' + GROQ_MODEL if os.environ.get('GROQ_API_KEY') else 'set GROQ_API_KEY in backend/.env to enable'}",
+            f"AI news extraction: {f'active via {PROVIDER_LABEL} {AI_MODEL}' if groq_available() else 'set OLLAMA_MODEL or GROQ_API_KEY in backend/.env to enable'}",
             "No options/derivatives pricing — equity positions only",
             "No multi-user authentication — local use only",
             "Background jobs run in-process (6-hourly check, daily refresh) — no external job queue",

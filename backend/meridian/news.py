@@ -14,6 +14,7 @@ import calendar
 import hashlib
 import json
 import math
+import time
 import re
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timedelta, timezone
@@ -188,6 +189,7 @@ class Story:
     information_type: str         # "official_release" | "reported"
     also_reported_by: list[dict] = field(default_factory=list)
     themes: list[str] = field(default_factory=list)
+    snippet: str = ""             # publisher's own text: used for local analysis, never published
     significance: float = 0.0
     significance_parts: dict = field(default_factory=dict)
 
@@ -221,6 +223,10 @@ def _entry_time(entry) -> datetime | None:
     return None
 
 
+PUBLISHER_MAX_AGE_DAYS = 3
+PUBLISHER_MAX_ITEMS = 12
+
+
 def parse_feed(raw: bytes, feed: dict, redistribution: dict[str, str]) -> list[Story]:
     import feedparser
     parsed = feedparser.parse(raw)
@@ -234,15 +240,26 @@ def parse_feed(raw: bytes, feed: dict, redistribution: dict[str, str]) -> list[S
             continue
         summary = clean_text(e.get("summary") or "", 400) if allow_summary else None
         text = f"{title} {summary or ''}"
+        kind = feed.get("kind", "official")
+        if kind == "publisher":
+            if ts < datetime.now(timezone.utc) - timedelta(days=PUBLISHER_MAX_AGE_DAYS):
+                continue
+            # Publishers cover everything; keep only items with an economic category.
+            if not classify_categories(f"{title} {clean_text(e.get('summary'), 400)}"):
+                continue
         out.append(Story(
             id=_story_id(url), title=title, url=url, publisher=feed["publisher"], source_id=feed["source_id"],
             source_kind=feed.get("kind", "official"), published_at=ts.isoformat(), summary=summary or None,
             regions=classify_regions(text, feed.get("regions")), categories=classify_categories(text),
-            information_type="official_release" if feed.get("kind", "official") == "official" else "reported",
+            information_type="official_release" if kind == "official" else "reported",
+            snippet=clean_text(e.get("summary"), 400) if kind == "publisher" else "",
         ))
+        if kind == "publisher" and len(out) >= PUBLISHER_MAX_ITEMS:
+            break
     return out
 
 
+# Reuters and AP publish no free RSS feed, so this index is the only way their headlines appear.
 GDELT_DOMAINS = ["reuters.com", "apnews.com", "bbc.co.uk", "bbc.com", "ft.com", "cnbc.com", "theguardian.com",
                  "aljazeera.com", "scmp.com", "nikkei.com", "bloomberg.com", "wsj.com", "economist.com",
                  "lemonde.fr", "lesechos.fr", "dw.com", "france24.com", "japantimes.co.jp", "thehindu.com"]
@@ -250,13 +267,21 @@ GDELT_QUERY = ('(tariff OR tariffs OR inflation OR "central bank" OR recession O
                'OR "oil prices" OR "interest rates" OR "debt crisis")')
 
 
-def fetch_gdelt(timespan: str = "2d", max_records: int = 75) -> list[Story]:
+GDELT_COMPANY_QUERY = ('(Nvidia OR "Apple Inc" OR iPhone OR "Mercedes-Benz" OR "export controls" OR "chip ban" '
+                       'OR "auto tariffs" OR "Chinese electric vehicles")')
+
+
+def fetch_gdelt(timespan: str = "2d", max_records: int = 75, query: str | None = None) -> list[Story]:
     """Optional discovery of publisher coverage (headline + link only). Fails soft."""
     domains = " OR ".join(f"domain:{d}" for d in GDELT_DOMAINS)
-    q = quote(f"{GDELT_QUERY} ({domains}) sourcelang:english")
+    q = quote(f"{query or GDELT_QUERY} ({domains}) sourcelang:english")
     url = (f"https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode=artlist&format=json"
            f"&maxrecords={max_records}&timespan={timespan}&sort=hybridrel")
-    raw = fetch.get(url, ttl_hours=3)
+    try:
+        raw = fetch.get(url, ttl_hours=3)
+    except fetch.FetchError:
+        time.sleep(6)  # GDELT allows one request every 5 seconds
+        raw = fetch.get(url, ttl_hours=3)
     try:
         arts = json.loads(raw.decode("utf-8", errors="replace")).get("articles", [])
     except json.JSONDecodeError as exc:
@@ -351,14 +376,16 @@ def run(themes: list[dict], now: datetime | None = None, use_gdelt: bool = True,
             feed_status.append({"id": feed["id"], "publisher": feed["publisher"], "ok": False,
                                 "error": f"{type(exc).__name__}: {str(exc)[:160]}"})
     if use_gdelt:
-        try:
-            items = fetch_gdelt()
-            stories += items
-            feed_status.append({"id": "gdelt", "publisher": "GDELT discovery (optional)", "ok": True,
-                                "items": len(items)})
-        except Exception as exc:
-            feed_status.append({"id": "gdelt", "publisher": "GDELT discovery (optional)", "ok": False,
-                                "error": f"{type(exc).__name__}: {str(exc)[:160]}"})
+        for gid, label, q in (("gdelt", "GDELT discovery (optional)", None),
+                              ("gdelt-companies", "GDELT discovery, company topics (optional)", GDELT_COMPANY_QUERY)):
+            try:
+                items = fetch_gdelt(query=q)
+                stories += items
+                feed_status.append({"id": gid, "publisher": label, "ok": True, "items": len(items)})
+            except Exception as exc:
+                feed_status.append({"id": gid, "publisher": label, "ok": False,
+                                    "error": f"{type(exc).__name__}: {str(exc)[:160]}"})
+            time.sleep(6)   # GDELT allows one request every 5 seconds
 
     cutoff = now - timedelta(days=max_age_days)
     stories = [s for s in stories if datetime.fromisoformat(s.published_at) >= cutoff]

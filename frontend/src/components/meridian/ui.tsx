@@ -45,7 +45,7 @@ export function Pill({ children, tone = 'neutral', title }: { children: ReactNod
     info: 'border-[#338ced]/50 text-[#7db6f5]',
   }
   return (
-    <span title={title} className={`inline-flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${tones[tone]}`}>
+    <span title={title} className={`inline-flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider ${tones[tone]}`}>
       {children}
     </span>
   )
@@ -71,7 +71,7 @@ export function DraftNotice({ review }: { review?: { status: string; note?: stri
   if (!review || review.status !== 'ai_assisted_draft') return null
   return (
     <div className="mb-6 rounded-md border border-[#fbb315]/40 bg-[#fbb315]/[0.06] px-4 py-3 text-[13px] leading-relaxed text-[#e9d29a]">
-      <span className="font-mono text-[10px] uppercase tracking-wider text-[#fbc94f]">⚠ Draft — not yet reviewed</span>
+      <span className="font-mono text-[11px] uppercase tracking-wider text-[#fbc94f]">⚠ Draft — not yet reviewed</span>
       <p className="mt-1">{review.note ?? 'Drafted with AI assistance. Citations have not yet been independently checked.'}</p>
     </div>
   )

@@ -14,7 +14,7 @@ export default function IntelligencePage() {
   return (
     <div className="mx-auto max-w-[1280px] px-4 pt-6 md:px-6 md:pt-10">
       <PageHeader kicker="Today's Intelligence" title="Economic developments, ranked by significance"
-        intro="Items from official central-bank and government feeds over the last 14 days, grouped when several sources cover the same event and linked to the themes they bear on. Ranking is a transparent formula, not an editorial judgement — hover a score to see its parts.">
+        intro="Official central-bank and government releases from the last 14 days, plus economic headlines from news publishers from the last 3 days, grouped when several sources cover the same event. Open an item for its themes, exposed stocks and historical parallels. French press coverage is under France 2027 → News. Ranking is a transparent formula, not an editorial judgement — hover a score to see its parts.">
         {intel && <p className="mt-2 font-mono text-[11px] text-sys-dim">Collected {fmtDateTime(intel.generated_at)}</p>}
       </PageHeader>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">

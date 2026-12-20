@@ -1,0 +1,74 @@
+# The ways news can reach NVDA, AAPL and MBG.DE. A channel is a transmission mechanism, not a topic:
+# every channel must be backed by an exposure in research/companies/*.yaml before it counts for a company.
+# `keywords` are matched as whole words on headline and snippet (research/company_channels.yaml is the only place).
+channels:
+  - id: export_controls
+    label: Export controls on advanced chips
+    kind: policy
+    description: Government licences or bans on selling advanced semiconductors or chip tools to certain countries.
+    keywords: ["export controls", "export restrictions", "export licence", "export license", "chip ban", "entity list", "H20", "H100", "A100", "BIS rule", "Bureau of Industry and Security", "AI diffusion"]
+  - id: us_china_trade
+    label: US–China trade conflict
+    kind: policy
+    description: Tariffs, retaliation and trade-deal news between the US and China that change costs, access or demand.
+    keywords: ["US-China", "trade war", "China tariffs", "tariffs on China", "Chinese tariffs", "retaliatory tariffs", "rare earth", "rare earths", "trade truce"]
+  - id: tariffs
+    label: Tariffs and trade barriers
+    kind: policy
+    description: Import duties announced or changed, wherever the company produces or sells.
+    keywords: [tariff, tariffs, "droits de douane", "reciprocal tariffs", "Section 232", "trade deal"]
+  - id: taiwan_supply
+    label: Taiwan and advanced-chip supply chain
+    kind: geopolitical
+    description: Geopolitical risk or disruption around Taiwan, TSMC and advanced packaging capacity.
+    keywords: [Taiwan, TSMC, "Taiwan Strait", "advanced packaging", "CoWoS", "chip shortage", "semiconductor shortage", "foundry"]
+  - id: ai_capex
+    label: AI infrastructure spending
+    kind: demand
+    description: Data-centre and AI capital expenditure by large customers, and shocks to expectations about it.
+    keywords: ["AI spending", "AI capex", "capital expenditure", "data centre", "data center", "hyperscaler", "hyperscalers", "AI infrastructure", "AI bubble", "DeepSeek", "GPU", "GPUs", "AI chips", "AI accelerator"]
+  - id: china_demand
+    label: China consumer and auto demand
+    kind: demand
+    description: Sales, competition and consumer sentiment in China.
+    keywords: ["China demand", "China sales", "Chinese consumers", "Greater China", "China slowdown", "chinese economy", "BYD", "Chinese carmakers", "price war"]
+  - id: antitrust_regulation
+    label: Antitrust and platform regulation
+    kind: regulation
+    description: Competition-law cases and app-store or platform rules that affect services revenue and business practices.
+    keywords: [antitrust, "App Store", "Digital Markets Act", "DMA", "monopoly", "Justice Department", "competition authority", "Epic Games"]
+  - id: ev_policy
+    label: EV, emissions and industrial policy
+    kind: policy
+    description: Subsidies, CO2 rules, EU measures on Chinese EVs and other policy shaping vehicle demand and competition.
+    keywords: ["electric vehicle", "electric vehicles", "EV subsidy", "EV subsidies", "emissions rules", "CO2 targets", "combustion ban", "anti-subsidy", "countervailing duties", "EU automotive"]
+  - id: guidance_earnings
+    label: Company results and guidance
+    kind: earnings
+    description: Earnings, guidance and profit warnings from the covered company.
+    keywords: ["profit warning", "guidance", "earnings", "quarterly results", "revenue forecast", "outlook", "ad hoc"]
+  - id: rates_valuation
+    label: Interest rates and valuation
+    kind: macro
+    description: Policy rates and bond yields that change valuation multiples and financing costs.
+    keywords: ["interest rates", "rate cut", "rate hike", "bond yields", "Federal Reserve", "FOMC", "ECB", "Treasury yields", "Bund yields"]
+  - id: fx
+    label: Currency moves
+    kind: macro
+    description: EUR/USD and Asian currencies that change reported revenue and competitiveness.
+    keywords: ["EUR/USD", "euro dollar", "dollar strength", "strong dollar", "weak dollar", "yuan", "renminbi"]
+  - id: energy_costs
+    label: Energy and input costs
+    kind: macro
+    description: Power, gas and commodity prices for production and data centres.
+    keywords: ["energy prices", "power prices", "electricity prices", "gas prices", "oil prices", "lithium", "battery metals", "nickel", "copper"]
+  - id: consumer_demand
+    label: Consumer spending
+    kind: demand
+    description: Household demand for phones and cars.
+    keywords: ["consumer spending", "consumer confidence", "retail sales", "car sales", "smartphone sales", "iPhone sales", "vehicle registrations"]
+  - id: corporate_governance
+    label: Leadership and governance
+    kind: corporate
+    description: Changes of chief executive or board decisions that change how investors judge strategy and execution.
+    keywords: ["chief executive", CEO, "board of directors", ousted, reinstated, succession, "steps down", resigns]

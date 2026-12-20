@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from datetime import datetime, timezone
+from functools import lru_cache
 from typing import Optional
 
 import aiohttp
@@ -22,13 +23,14 @@ _TOPIC_KEYWORDS = {
         "election", "parlement", "président", "ministre", "parti", "vote",
         "assemblée", "sénat", "premier ministre", "politique", "gouvernement",
         "president", "parliament", "minister", "party", "government", "political",
-        "coalition", "majorité", "majority", "élection",
+        "coalition", "majorité", "majority", "élection", "présidentielle", "présidentiel", "législatives",
+        "electoral",
     ],
     "fiscal": [
         "budget", "impôt", "taxe", "déficit", "dette", "fiscal",
         "dépenses", "recettes", "pib", "gdp", "tax", "deficit", "spending",
         "dette publique", "public debt", "austerity", "austérité",
-        "financement", "emprunt", "oat", "obligat",
+        "financement", "emprunt", "oat", "obligation", "obligataire",
     ],
     "ecb": [
         "bce", "ecb", "lagarde", "taux directeur", "inflation", "banque centrale",
@@ -64,10 +66,11 @@ _TOPIC_KEYWORDS = {
 }
 
 
+# 0.9 and above is shown as HIGH: only fiscal and central-bank stories reach it on keywords alone.
 TOPIC_WEIGHTS = {
-    "politics": 1.0,
+    "politics": 0.75,
     "fiscal": 0.9,
-    "ecb": 0.85,
+    "ecb": 0.9,
     "defence": 0.8,
     "energy": 0.7,
     "trade": 0.65,
@@ -82,6 +85,38 @@ def compute_relevance_score(tags: list) -> float:
     return min(1.0, max(TOPIC_WEIGHTS.get(t, 0.3) for t in tags))
 
 
+# Newspaper sections and headline words that are never economic news.
+_OFF_TOPIC_URL = re.compile(
+    r"/(sport|sports|football|rugby|tennis|handball|culture|cinema|musiques|livres|gastronomie|m-le-mag|m-styles|"
+    r"m-perso|vous|recettes|jeux|le-monde-des-livres|disparitions|televisions-radio)/", re.I)
+_OFF_TOPIC_TITLE = re.compile(
+    r"(?<!\w)(handball|football|rugby|tennis|miss france|coffrets|blu-ray|nba|ligue 1|roland-garros)(?!\w)", re.I)
+
+
+def is_off_topic(url: str, title: str) -> bool:
+    return bool(_OFF_TOPIC_URL.search(url or "") or _OFF_TOPIC_TITLE.search(title or ""))
+
+
+@lru_cache(maxsize=None)
+def _keyword_pattern(keyword: str) -> re.Pattern:
+    # Whole words only (with a simple plural), so "parti" does not match "participation".
+    return re.compile(rf"(?<!\w){re.escape(keyword.lower())}(?:s|es)?(?!\w)")
+
+
+# "Christine Lagarde: ..." is a speech or interview, not an event.
+_SPEECH = re.compile(r"^[A-ZÉ][\w.’'-]+(?: [A-ZÉ][\w.’'-]*){1,3}\s?:|(?<!\w)(speech|interview|remarks|entretien|tribune)(?!\w)")
+
+
+def rank_score(title: str, tags: list) -> float:
+    """Relevance used for ordering. HIGH (0.9+) needs a fiscal or central-bank word in the headline itself."""
+    score = compute_relevance_score(tags)
+    if score >= 0.9 and compute_relevance_score(apply_topic_tags(title, "")) < 0.9:
+        score = 0.75
+    if _SPEECH.search(title or ""):
+        score = min(score, 0.6)
+    return score
+
+
 def apply_topic_tags(title: str, content: str) -> list:
     """
     Deterministic keyword-based tagging.
@@ -91,7 +126,7 @@ def apply_topic_tags(title: str, content: str) -> list:
     tags = []
     for tag, keywords in _TOPIC_KEYWORDS.items():
         for kw in keywords:
-            if kw.lower() in text:
+            if _keyword_pattern(kw).search(text):
                 tags.append(tag)
                 break
     return tags
@@ -152,7 +187,7 @@ def normalize_entry(entry: dict, source_name: str) -> dict:
         except Exception:
             pass
 
-    tags = apply_topic_tags(title, content)
+    tags = [] if is_off_topic(url, title) else apply_topic_tags(title, content)
 
     return {
         "title": title,
@@ -166,7 +201,7 @@ def normalize_entry(entry: dict, source_name: str) -> dict:
         "affected_sectors": json.dumps([]),
         "affected_companies": json.dumps([]),
         "image_url": image_url,
-        "relevance_score": compute_relevance_score(tags),
+        "relevance_score": rank_score(title, tags),
         "source_name": source_name,
     }
 

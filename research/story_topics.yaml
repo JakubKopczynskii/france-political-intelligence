@@ -1,0 +1,33 @@
+# Which bigger story a news item belongs to, matched on whole words in its headline and text.
+# Edit freely. `theme:` entries point at a full theme in research/themes/. The others are lighter topics:
+# `cases` lists history cases shown as background reading (never as a direct parallel).
+- theme: euro-spreads-france
+  keywords: [budget 2027, "règle d’or", "règle d'or", dette publique, déficit, French debt, French budget, sovereign spread, OAT]
+- theme: us-inflation-fed
+  keywords: [Federal Reserve, FOMC]
+- theme: uk-fiscal-gilts
+  keywords: [gilt, gilts, Office for Budget Responsibility, Autumn Budget]
+- theme: us-tariffs-trade
+  keywords: [tariff, tariffs, droits de douane, trade war, guerre commerciale]
+- theme: middle-east-energy
+  keywords: [Strait of Hormuz, détroit d’Ormuz, OPEC, OPEP, pétrole, oil prices, crude oil, Iran]
+- theme: china-property-deflation
+  keywords: [Evergrande, Chinese property, immobilier chinois, Chinese economy, économie chinoise]
+- title: French presidential race
+  keywords: [présidentielle, Le Pen, Mélenchon, Bardella, Edouard Philippe, Glucksmann, Lisnard]
+  cases: []
+- title: Russia–Ukraine war
+  keywords: [Ukraine, Russie, Russia, russe, Russian, Poutine, Putin]
+  cases: [oil-shocks-stagflation]
+- title: ECB and euro-area economy
+  keywords: [ECB, BCE, euro area, zone euro, Lagarde, EU’s economic governance, wage tracker, digital euro]
+  cases: [euro-sovereign-crisis]
+- title: Financial regulation and stability
+  keywords: [regulatory capital, capital framework, financial stability, macroprudential, insurers, tokenisation, bank resilience, financial markets]
+  cases: [global-financial-crisis, overend-gurney-1866]
+- title: Artificial intelligence
+  keywords: [AI, artificial intelligence, intelligence artificielle, IA]
+  cases: []
+- title: Climate and energy transition
+  keywords: [COP31, climat, climate, énergies fossiles, fossil fuels]
+  cases: []

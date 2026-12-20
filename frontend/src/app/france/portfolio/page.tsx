@@ -121,7 +121,7 @@ export default function PortfolioPage() {
       <Header title="Portfolio" showDemoLabel={portfolio?.is_demo} />
 
       <div className="flex-1 p-6 overflow-auto">
-        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#606060', border: '1px solid #1a1a1a' }}>
+        <div className="mb-4 font-mono text-[11px] px-3 py-2" style={{ color: '#8c8c8c', border: '1px solid #1a1a1a' }}>
           PORTFOLIO DATA STAYS LOCAL — NEVER SENT TO EXTERNAL SERVICES. EQUITY POSITIONS ONLY IN MVP.
         </div>
 
@@ -155,8 +155,8 @@ export default function PortfolioPage() {
             </button>
 
             <div
-              className="font-mono text-[10px] text-center my-4 tracking-widest"
-              style={{ color: '#3a3a3a' }}
+              className="font-mono text-[11px] text-center my-4 tracking-widest"
+              style={{ color: '#808080' }}
             >
               OR
             </div>
@@ -167,14 +167,14 @@ export default function PortfolioPage() {
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
               onClick={() => fileRef.current?.click()}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLDivElement).style.borderColor = '#606060')}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLDivElement).style.borderColor = '#8c8c8c')}
               onMouseLeave={(e) => ((e.currentTarget as HTMLDivElement).style.borderColor = '#262626')}
             >
-              <Upload className="w-6 h-6 mx-auto mb-3" style={{ color: '#3a3a3a' }} />
+              <Upload className="w-6 h-6 mx-auto mb-3" style={{ color: '#808080' }} />
               <div className="font-mono text-[11px]" style={{ color: '#929292' }}>
                 DRAG &amp; DROP CSV OR CLICK TO BROWSE
               </div>
-              <div className="font-mono text-[10px] mt-1" style={{ color: '#3a3a3a' }}>
+              <div className="font-mono text-[11px] mt-1" style={{ color: '#808080' }}>
                 COLUMNS: symbol · quantity · market_value · currency · asset_type
               </div>
               <input
@@ -191,8 +191,8 @@ export default function PortfolioPage() {
 
             <button
               onClick={downloadTemplate}
-              className="mt-3 flex items-center gap-1.5 font-mono text-[10px] tracking-wide"
-              style={{ color: '#606060' }}
+              className="mt-3 flex items-center gap-1.5 font-mono text-[11px] tracking-wide"
+              style={{ color: '#8c8c8c' }}
             >
               <Download className="w-3 h-3" /> DOWNLOAD CSV TEMPLATE
             </button>
@@ -205,10 +205,10 @@ export default function PortfolioPage() {
                 <div className="text-[15px] font-medium" style={{ color: '#F5F5F5' }}>
                   {portfolio.name}
                 </div>
-                <div className="font-mono text-[11px] mt-0.5" style={{ color: '#606060' }}>
+                <div className="font-mono text-[11px] mt-0.5" style={{ color: '#8c8c8c' }}>
                   {portfolio.holdings.length} HOLDINGS &nbsp;·&nbsp; €{portfolio.total_value.toLocaleString()} TOTAL
                   {portfolio.is_demo && (
-                    <span className="ml-2 px-1.5 py-0.5" style={{ border: '1px solid #262626', color: '#606060' }}>
+                    <span className="ml-2 px-1.5 py-0.5" style={{ border: '1px solid #262626', color: '#8c8c8c' }}>
                       DEMO
                     </span>
                   )}
@@ -226,7 +226,7 @@ export default function PortfolioPage() {
             {/* Sector bar */}
             {sectorChart.length > 0 && (
               <div className="mb-6">
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
                   SECTOR EXPOSURE
                 </div>
                 <div style={{ height: 160 }}>
@@ -234,7 +234,7 @@ export default function PortfolioPage() {
                     <BarChart data={sectorChart} layout="vertical" margin={{ left: 0, right: 8 }}>
                       <XAxis
                         type="number"
-                        tick={{ fill: '#606060', fontSize: 10, fontFamily: 'Geist Mono' }}
+                        tick={{ fill: '#8c8c8c', fontSize: 11, fontFamily: 'Geist Mono' }}
                         unit="%"
                         axisLine={false}
                         tickLine={false}
@@ -242,7 +242,7 @@ export default function PortfolioPage() {
                       <YAxis
                         type="category"
                         dataKey="sector"
-                        tick={{ fill: '#929292', fontSize: 10, fontFamily: 'Geist Mono' }}
+                        tick={{ fill: '#929292', fontSize: 11, fontFamily: 'Geist Mono' }}
                         width={110}
                         axisLine={false}
                         tickLine={false}
@@ -272,7 +272,7 @@ export default function PortfolioPage() {
 
             {/* Holdings table */}
             <div>
-              <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+              <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
                 HOLDINGS
               </div>
               <table className="w-full">
@@ -281,8 +281,8 @@ export default function PortfolioPage() {
                     {['SYMBOL', 'NAME', 'WEIGHT', 'VALUE', 'SECTOR', 'TYPE'].map((h) => (
                       <th
                         key={h}
-                        className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase pr-4"
-                        style={{ color: '#606060' }}
+                        className="text-left pb-2 font-mono text-[11px] tracking-widest uppercase pr-4"
+                        style={{ color: '#8c8c8c' }}
                       >
                         {h}
                       </th>
@@ -309,10 +309,10 @@ export default function PortfolioPage() {
                       <td className="py-2.5 pr-4 font-mono text-[12px]" style={{ color: '#929292' }}>
                         €{h.market_value.toLocaleString()}
                       </td>
-                      <td className="py-2.5 pr-4 text-[12px]" style={{ color: '#606060' }}>
+                      <td className="py-2.5 pr-4 text-[12px]" style={{ color: '#8c8c8c' }}>
                         {h.sector ?? '—'}
                       </td>
-                      <td className="py-2.5 pr-4 font-mono text-[11px]" style={{ color: '#3a3a3a' }}>
+                      <td className="py-2.5 pr-4 font-mono text-[11px]" style={{ color: '#808080' }}>
                         {h.asset_type.toUpperCase()}
                       </td>
                     </tr>

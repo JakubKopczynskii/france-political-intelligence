@@ -28,7 +28,7 @@ const LIMITATIONS = [
   'Market prices fetched daily from Yahoo Finance — live prices shown per company and in heatmap drill-down',
   'Scenario probabilities refreshed daily: fixed analyst prior + presidential poll simulation + news extraction + Reddit + Google Trends',
   'Presidential model parses Wikipedia poll tables; it inherits any errors or delays in that list',
-  'AI news extraction runs daily via Groq — only article title and snippet are sent, no user or portfolio data',
+  'AI news extraction runs daily via Groq or a local Ollama model — only article title and snippet are processed, no user or portfolio data',
   'Historical analogs assume markets react to future events as they did in 2017–2025; episode mapping and scaling are analyst choices',
   'OAT–Bund spread is a monthly ECB series; daily stress readings come from equity proxies (CAC vs DAX, French vs EU banks)',
   'Revenue geography data sourced from 2023 annual reports — used to give each company unique scenario sensitivities',
@@ -69,7 +69,7 @@ export default function MethodologyPage() {
             ['ANALYSIS', info?.timestamp ? new Date(info.timestamp).toLocaleDateString('fr-FR') : new Date().toLocaleDateString('fr-FR')],
           ].map(([k, v]) => (
             <div key={k}>
-              <div className="font-mono text-[10px] tracking-widest mb-1" style={{ color: '#606060' }}>{k}</div>
+              <div className="font-mono text-[11px] tracking-widest mb-1" style={{ color: '#8c8c8c' }}>{k}</div>
               <div className="font-mono text-[12px]" style={{ color: '#F5F5F5' }}>{v}</div>
             </div>
           ))}
@@ -77,16 +77,16 @@ export default function MethodologyPage() {
 
         {/* Information types */}
         <section className="mb-6">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
             SIX INFORMATION TYPES
           </div>
           <table className="w-full">
             <thead>
               <tr style={{ borderBottom: '1px solid #262626' }}>
-                <th className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase pr-6" style={{ color: '#606060' }}>
+                <th className="text-left pb-2 font-mono text-[11px] tracking-widest uppercase pr-6" style={{ color: '#8c8c8c' }}>
                   TYPE
                 </th>
-                <th className="text-left pb-2 font-mono text-[10px] tracking-widest uppercase" style={{ color: '#606060' }}>
+                <th className="text-left pb-2 font-mono text-[11px] tracking-widest uppercase" style={{ color: '#8c8c8c' }}>
                   DEFINITION
                 </th>
               </tr>
@@ -108,15 +108,15 @@ export default function MethodologyPage() {
 
         {/* Evidence hierarchy */}
         <section className="mb-6">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
             EVIDENCE HIERARCHY (MOST → LEAST AUTHORITATIVE)
           </div>
           <ol className="space-y-2">
             {EVIDENCE_HIERARCHY.map((item, i) => (
               <li key={i} className="flex items-start gap-3 p-3" style={{ border: '1px solid #1a1a1a' }}>
                 <span
-                  className="flex-shrink-0 w-5 h-5 flex items-center justify-center font-mono text-[10px]"
-                  style={{ color: '#606060', border: '1px solid #262626' }}
+                  className="flex-shrink-0 w-5 h-5 flex items-center justify-center font-mono text-[11px]"
+                  style={{ color: '#8c8c8c', border: '1px solid #262626' }}
                 >
                   {i + 1}
                 </span>
@@ -128,7 +128,7 @@ export default function MethodologyPage() {
 
         {/* Calculation */}
         <section className="mb-6">
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
             FINANCIAL CALCULATION METHOD
           </div>
           <div className="p-4 space-y-4" style={{ background: '#101010', border: '1px solid #262626' }}>
@@ -146,11 +146,11 @@ export default function MethodologyPage() {
               {
                 label: 'PROBABILITY PROVENANCE',
                 formula: null,
-                note: 'Blended signal: 40% fixed analyst prior + 35% presidential poll simulation (Wikipedia poll list, two-round Monte Carlo) + 15% news (Groq article extraction, keyword fallback) + 5% Reddit + 5% Google Trends. The prior is never overwritten, so the blend cannot drift on its own output.',
+                note: 'Blended signal: 40% fixed analyst prior + 35% presidential poll simulation (Wikipedia poll list, two-round Monte Carlo) + 15% news (AI article extraction, keyword fallback) + 5% Reddit + 5% Google Trends. The prior is never overwritten, so the blend cannot drift on its own output.',
               },
             ].map(({ label, formula, note }) => (
               <div key={label} style={{ borderBottom: '1px solid #1a1a1a', paddingBottom: 12 }}>
-                <div className="font-mono text-[10px] tracking-widest uppercase mb-1.5" style={{ color: '#606060' }}>
+                <div className="font-mono text-[11px] tracking-widest uppercase mb-1.5" style={{ color: '#8c8c8c' }}>
                   {label}
                 </div>
                 {formula && (
@@ -158,7 +158,7 @@ export default function MethodologyPage() {
                     {formula}
                   </code>
                 )}
-                <p className="text-[11px]" style={{ color: '#3a3a3a' }}>{note}</p>
+                <p className="text-[11px]" style={{ color: '#808080' }}>{note}</p>
               </div>
             ))}
           </div>
@@ -167,7 +167,7 @@ export default function MethodologyPage() {
         {/* Model warnings */}
         {(info?.model_warnings?.length ?? 0) > 0 && (
           <section className="mb-6">
-            <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+            <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
               MODEL WARNINGS
             </div>
             <div className="space-y-2">
@@ -186,7 +186,7 @@ export default function MethodologyPage() {
 
         {/* Limitations */}
         <section>
-          <div className="font-mono text-[10px] tracking-widest uppercase mb-3" style={{ color: '#606060' }}>
+          <div className="font-mono text-[11px] tracking-widest uppercase mb-3" style={{ color: '#8c8c8c' }}>
             MVP LIMITATIONS
           </div>
           <ul className="space-y-1.5">
@@ -196,7 +196,7 @@ export default function MethodologyPage() {
                 className="flex items-start gap-2 py-2.5 px-3"
                 style={{ borderBottom: '1px solid #1a1a1a' }}
               >
-                <span className="font-mono text-[10px] flex-shrink-0 mt-0.5" style={{ color: '#3a3a3a' }}>—</span>
+                <span className="font-mono text-[11px] flex-shrink-0 mt-0.5" style={{ color: '#808080' }}>—</span>
                 <span className="text-[13px]" style={{ color: '#929292' }}>{lim}</span>
               </li>
             ))}

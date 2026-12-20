@@ -61,7 +61,9 @@ def build_history(theme_matches: dict[str, list[dict]]) -> None:
     mech = research.mechanisms()
     bib = research.bibliography()
     cases = research.cases()
-    write("history/index.json", {"cases": [_case_card(c) for c in cases],
+    from services.story_analysis import media
+    write("history/index.json", {"cases": [{**_case_card(c), "image": media().get(c["slug"], {}).get("image")}
+                                            for c in cases],
                                   "mechanisms": list(mech["items"].values()), "families": mech["families"],
                                   "matching_method": research.MATCHING_DOC})
     for c in cases:
@@ -69,13 +71,75 @@ def build_history(theme_matches: dict[str, list[dict]]) -> None:
                        {f["citation"] for f in c.get("key_facts", [])})
         related = [{"theme": t, **m} for t, ms in theme_matches.items() for m in ms if m["case"] == c["slug"]]
         write(f"history/cases/{c['slug']}.json", {
-            **c, "section_labels": dict(research.CASE_SECTIONS),
+            **c, "section_labels": dict(research.CASE_SECTIONS), **media().get(c["slug"], {}),
             "references": [bib[cid] for cid in cited],
             "mechanism_details": [{**mech["items"][m["id"]], "role": m["role"]} for m in c["mechanisms"]],
             "attribute_labels": {k: research.attributes()["attributes"][k]["values"][v]
                                  for k, v in c.get("attributes", {}).items()},
             "related_themes": related,
         })
+
+
+def analyse_official(intel: dict) -> None:
+    from meridian.paths import BACKEND_DIR
+    from services import story_analysis
+    story_analysis.analyse_stories(intel["stories"], BACKEND_DIR.parent / "data" / "story_cache.json")
+
+
+def build_coverage(intel: dict) -> dict:
+    """NVDA / AAPL / MBG.DE: event studies, baselines, factor models, backtests and the relevant news."""
+    from meridian import coverage as C
+    from meridian import equity as E
+
+    problems = E.validate_research()
+    if problems:
+        raise RuntimeError("company research invalid: " + "; ".join(problems[:5]))
+    studies = E.all_event_studies()
+    baselines = {t: E.baseline(t) for t in E.companies()}
+    factors = {t: E.factor_report(t) for t in E.companies()}
+    bt_base = {t: E.backtest_baseline(t) for t in E.companies()}
+    bt_ref = E.backtest_reference_class(studies)
+    cov = C.build(intel["stories"], studies, baselines)
+    channels = E.channels()
+    write("coverage/stories.json", {"generated_at": cov["generated_at"], "regime_now": cov["regime_now"],
+                                    "stories": cov["stories"], "impacts": cov["impacts"],
+                                    "channels": {k: {"label": v["label"], "kind": v["kind"]} for k, v in channels.items()},
+                                    "scenarios": C.scenarios(), "disclaimer": DISCLAIMER})
+    by_event: dict[str, dict] = {}
+    for e in E.events():
+        by_event[e["id"]] = {"id": e["id"], "date": str(e["date"]), "title": e["title"], "kind": e["kind"],
+                             "summary": e["summary"].strip(), "context": e["context"], "confounders": e.get("confounders", []),
+                             "limits": e.get("limits", []), "sources": e["sources"], "observations": []}
+    for s in studies:
+        by_event[s["event_id"]]["observations"].append(s)
+    write("coverage/events.json", {"events": sorted(by_event.values(), key=lambda x: x["date"], reverse=True),
+                                   "windows": {"trading": E.TRADING_WINDOWS, "calendar": E.CALENDAR_WINDOWS},
+                                   "conventions": E.__doc__})
+    comp = {}
+    for t, c in E.companies().items():
+        comp[t] = {"ticker": t, "name": c["name"], "exchange": c["exchange"], "currency": c["currency"],
+                   "summary": c["summary"].strip(), "benchmarks": c["benchmarks"],
+                   "exposures": [{**x, "channel_label": channels[x["channel"]]["label"]} for x in c["exposures"]],
+                   "unknown": c.get("not_exposed_or_unknown", []),
+                   "events": [s["event_id"] for s in studies if s["ticker"] == t],
+                   "baseline": baselines[t], "factors": factors[t],
+                   "forecast_history": {"entries": 0, "note": "No equity forecast has been registered. The registry only holds macro forecasts; "
+                                                              "company forecasts will not be registered until the validation tests in this section pass."}}
+    write("coverage/companies.json", {"companies": comp, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    counts = {t: sum(1 for s in studies if s["ticker"] == t) for t in E.companies()}
+    write("coverage/validation.json", {
+        "baseline_backtests": bt_base, "reference_class_backtest": bt_ref, "observations": counts,
+        "distinct_events": len({s["event_id"] for s in studies}),
+        "data": {"last_price_dates": {t: E.prices(E.companies()[t]["series"]).index[-1].date().isoformat() for t in E.companies()},
+                 "flags": [{"event_id": s["event_id"], "ticker": s["ticker"], "flags": s["data_flags"]} for s in studies if s["data_flags"]],
+                 "notes": ["Prices are Yahoo Finance adjusted closes in local currency (unofficial source, prototype grade).",
+                           "NVDA's one-day move on 2026-11-23 (+31.5%) was checked against several news reports and is real.",
+                           "The S&P 500 contains NVDA and AAPL, so market-adjusted returns understate their own news effect slightly."]},
+        "tiers": {"A": "Validated out of sample. No model qualifies yet.", "B": "Reference-class estimate from at least 8 independent comparable events.",
+                  "C": "Unconditional statistical baseline: how the stock usually moves. Not a forecast of any news item.",
+                  "D": "Descriptive only: past comparable events are shown, no number is forecast."},
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    return {"stories": len(cov["stories"]), "events": len(by_event), "observations": len(studies)}
 
 
 def build_themes(intel: dict, forecasts_latest: list[dict]) -> dict[str, list[dict]]:
@@ -231,6 +295,8 @@ def build_france(run_jobs: bool) -> dict:
             seed_demo_data(db)
         jobs.restore_priors(db)
         jobs.retire_dead_feeds(db)
+        jobs.sync_feeds(db)
+        jobs.retag_articles(db)
         jobs.sync_companies(db)
     if run_jobs:
         try:
@@ -290,6 +356,10 @@ def run(update_forecasts: bool = True, use_gdelt: bool = True, france: bool = Tr
 
     forecasts_latest, fstatus = step("forecasts", build_forecasts, update_forecasts, today) or ([], {})
     intel = step("intelligence", news.run, research.themes(), use_gdelt=use_gdelt) or {"stories": [], "feeds": []}
+    step("story_analysis", analyse_official, intel)
+    coverage_info = step("coverage", build_coverage, intel) or {}   # needs the publishers' snippets, so before they are dropped
+    for s in intel["stories"]:
+        s.pop("snippet", None)
     write("intelligence.json", intel)
     matches = step("themes", build_themes, intel, forecasts_latest) or {}
     step("history", build_history, matches)
@@ -302,7 +372,7 @@ def run(update_forecasts: bool = True, use_gdelt: bool = True, france: bool = Tr
                 "france": france_status, "disclaimer": DISCLAIMER,
                 "counts": {"stories": len(intel.get("stories", [])), "themes": len(research.themes()),
                            "cases": len(research.cases()), "forecasts": len(forecasts_latest),
-                           "series": len(S.SERIES)},
+                           "series": len(S.SERIES), "coverage": coverage_info},
                 "stale_after_hours": 36}
     write("manifest.json", manifest)
     return manifest
